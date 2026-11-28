@@ -4,8 +4,16 @@ import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
-test("the public portal ships no runtime JavaScript", () => {
-  assert.doesNotMatch(html, /<script\b/i);
+test("the public portal runs only its self-contained galaxy canvas animation", () => {
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter((match) => !/type=["']application\/ld\+json["']/i.test(match[1]));
+  assert.equal(scripts.length, 1, "exactly one first-party animation script");
+  assert.doesNotMatch(scripts[0][1], /\bsrc\s*=/i, "no external runtime scripts");
+  assert.match(scripts[0][2], /getContext\(['"]2d['"]\)/i, "canvas rendering");
+  assert.match(scripts[0][2], /prefers-reduced-motion/i, "reduced-motion support");
+  assert.doesNotMatch(scripts[0][2], /\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|eval)\s*\(/i, "no runtime network or eval");
+  assert.match(html, /<canvas[^>]*id=["']galaxy-infinite["']/i);
+  assert.match(html, /id=["']galaxy-toggle["']/i);
 });
 
 test("page loads no third-party resources", () => {

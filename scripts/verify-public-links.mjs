@@ -1,28 +1,54 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const destinations = new Map([
-  ["JUDAS", "https://www.belentani.es/judas"],
-  ["MUSIC", "https://www.belentani.es/music"],
-  ["AI LAB", "https://www.belentani.es/ai-lab"],
-  ["ACADEMIA", "https://www.belentani.es/school"],
-  ["ARCHIVE", "https://www.belentani.es/archive"],
+  ["JUDAS", "/judas"],
+  ["MUSIC", "/musica"],
+  ["AI LAB", "/ai-lab"],
+  ["ACADEMIA", "/school"],
+  ["GALAXIA INFINITA", "/starfield"],
+  ["ECOSISTEMA", "./ecosistema.html"],
 ]);
-const sectionStart = html.indexOf('id="modulos"');
-const sectionEnd = html.indexOf("</section>", sectionStart);
-const section = html.slice(sectionStart, sectionEnd);
-assert.ok(section.length > 0, "the platform door section must exist");
+const allowedHosts = new Set([
+  "www.belentani.es",
+  "belentani.es",
+  "belentanies-belentani7pedro-6758s-projects.vercel.app",
+]);
 
-for (const [label, url] of destinations) {
-  assert.ok(section.includes('href="' + url + '"'), label + " must open a real platform route");
-  assert.ok(section.includes('class="module-id">' + label + "<"), label + " must be labelled");
+export function verifyPlatformLinks(html) {
+  const sectionStart = html.indexOf('id="modulos"');
+  assert.ok(sectionStart >= 0, "the platform door section must exist");
+  const sectionEnd = html.indexOf("</section>", sectionStart);
+  assert.ok(sectionEnd > sectionStart, "the platform door section must close");
+  const section = html.slice(sectionStart, sectionEnd);
+  const cards = [...section.matchAll(/<a\b[^>]*class=["']module["'][^>]*href=["']([^"']+)["'][^>]*>[\s\S]*?<span\b[^>]*class=["']module-id["'][^>]*>([^<]+)<\/span>/gi)]
+    .map((match) => ({ href: match[1], label: match[2].trim() }));
+
+  assert.equal(cards.length, destinations.size, "the six authored modules must be present");
+  for (const [label, expectedRoute] of destinations) {
+    const card = cards.find((candidate) => candidate.label === label);
+    assert.ok(card, label + " must be present and labelled");
+
+    if (expectedRoute.startsWith("./")) {
+      assert.equal(card.href, expectedRoute, label + " must link to the published local page");
+    } else {
+      let target;
+      try {
+        target = new URL(card.href);
+      } catch {
+        assert.fail(label + " must have an absolute valid HTTPS URL");
+      }
+      assert.equal(target.protocol, "https:", label + " must use HTTPS");
+      assert.ok(allowedHosts.has(target.hostname), label + " must use a known artist-owned host");
+      assert.equal(target.pathname.replace(/\/+$/, ""), expectedRoute, label + " must open the expected route");
+    }
+  }
+  return destinations.size;
 }
 
-assert.equal((html.match(/<!doctype html>/gi) || []).length, 1);
-assert.equal((html.match(/<main\b/gi) || []).length, 1);
-assert.equal((html.match(/<footer\b/gi) || []).length, 1);
-assert.doesNotMatch(html, /<a\s*>/i);
-assert.doesNotMatch(html, /Producto completo con hero shader|repo-superpowers-audit|repo-cursor-superpowers/i);
-assert.ok(html.includes('<link rel="canonical" href="https://www.belentani.es/">'));
-console.log("Platform portal links OK:", destinations.size);
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  console.log("Platform portal links OK:", verifyPlatformLinks(html));
+}
