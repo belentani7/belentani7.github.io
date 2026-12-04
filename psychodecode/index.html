@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>PsychoDecode AI — Análisis local de conversaciones</title>
+  <meta name="description" content="Analiza patrones observables de una conversación (temas, volumen, marcadores de conflicto y apoyo) y genera un informe con evidencia. Todo en tu equipo, sin diagnosticar.">
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="PsychoDecode AI — Análisis local de conversaciones">
+  <meta property="og:description" content="Patrones textuales observables, evidencia citada y un informe PDF. Sin subir tus conversaciones.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="hero.css?v=f4f735f2ee">
+  <script type="module" src="app.js?v=bf5dc33c06"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="PsychoDecode AI, volver al inicio">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M6 22c4-1 5-10 10-10s6 9 10 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="2.6" fill="currentColor"/>
+      </svg>
+      <span>PsychoDecode<span class="brand-ai"> AI</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="#que-hace">Qué mide</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#privacidad">Privacidad</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta" href="#demo">Probar el análisis</a>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-canvas-wrapper" id="hero-canvas-wrapper">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-fallback" aria-hidden="true"></div>
+      </div>
+      <div class="hero-overlay">
+        <p class="eyebrow">Análisis local · privacidad primero · licencia MIT</p>
+        <h1 id="hero-title">Entiende <span class="accent">cómo habláis</span>, no quién tiene razón.</h1>
+        <p class="lead">
+          PsychoDecode AI describe patrones observables de una conversación —temas,
+          volumen, marcadores de conflicto y de apoyo— y genera un informe con citas
+          textuales. Sin diagnosticar y sin subir tus datos.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">Probar la demo</a>
+          <a class="btn btn-secondary" href="#como-funciona">Ver el motor</a>
+          <button class="btn btn-quiet" id="motion-toggle" type="button" aria-pressed="false" hidden>
+            Pausar animación
+          </button>
+        </div>
+        <p class="hero-note">Se ejecuta en tu navegador · Sin cuenta · Sin telemetría</p>
+      </div>
+    </section>
+
+    <section class="section" id="que-hace" aria-labelledby="que-hace-title">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-dark">Qué mide</p>
+        <h2 id="que-hace-title">Indicadores descriptivos, con la evidencia delante</h2>
+        <p>
+          Cada cifra sale de reglas documentadas sobre el texto. El informe cita los
+          fragmentos que la sostienen para que puedas revisarla —y discrepar.
+        </p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Temas recurrentes</h3>
+          <p>Dinero, afecto, trabajo, ansiedad, espacio y salud, contados por mensaje y por participante.</p>
+        </article>
+        <article class="card">
+          <h3>Participación</h3>
+          <p>Mensajes, palabras y preguntas por interlocutor, con porcentajes de volumen.</p>
+        </article>
+        <article class="card">
+          <h3>Marcadores textuales</h3>
+          <p>Expresiones de conflicto, apoyo e instrucciones, con límites de palabra para evitar falsos positivos.</p>
+        </article>
+        <article class="card">
+          <h3>Evidencia citada</h3>
+          <p>Cada patrón incluye hasta dos citas del texto y un nivel de confianza declarado.</p>
+        </article>
+        <article class="card">
+          <h3>Incertidumbre explícita</h3>
+          <p>Con pocos mensajes, el informe lo dice y no extrae conclusiones: «datos insuficientes».</p>
+        </article>
+        <article class="card">
+          <h3>Privacidad por defecto</h3>
+          <p>El modo local no usa red. El PDF sustituye correos, teléfonos y URLs por etiquetas.</p>
+        </article>
+      </div>
+      <aside class="callout" aria-labelledby="limites-title">
+        <h3 id="limites-title">Lo que este análisis no hace</h3>
+        <p>
+          No diagnostica trastornos, no detecta mentiras, no infiere intenciones y no
+          puntúa personas. «Intensidad de conflicto» cuenta marcadores léxicos; no mide
+          peligro ni toxicidad. No sustituye a un profesional.
+        </p>
+      </aside>
+    </section>
+
+    <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-dark">Demo</p>
+        <h2 id="demo-title">Analiza una conversación en esta pestaña</h2>
+        <p>
+          Nada se envía a ningún servidor: el análisis se ejecuta en tu navegador con
+          las mismas reglas que el motor Python.
+        </p>
+      </div>
+
+      <form class="demo-grid" id="demo-form" novalidate>
+        <div class="demo-input">
+          <label for="conversation">Conversación</label>
+          <textarea id="conversation" name="conversation" rows="12" spellcheck="false"
+            aria-describedby="demo-help demo-error">Ana: ¿Has podido mirar el recibo de la luz?
+Beto: Sí, lo pagué ayer. Te paso el justificante.
+Ana: Gracias. Me preocupaba que se acumulara otra deuda.
+Beto: Entiendo, no quería preocuparte.
+Ana: Me sentó mal que no me avisaras. Siento que me echas la culpa y que esto es una mentira.
+Beto: No es una mentira, se me olvidó. Te pido perdón.
+Ana: Vale, ¿lo revisamos juntos el jueves en casa?
+Beto: Perfecto, gracias por escucharme.</textarea>
+          <p class="help" id="demo-help">
+            Formato «Nombre: mensaje» o una exportación de WhatsApp. Máximo 5.000 mensajes.
+          </p>
+          <div class="demo-controls">
+            <button class="btn btn-primary" type="submit">Analizar</button>
+            <button class="btn btn-secondary" type="button" id="load-sample">Cargar ejemplo</button>
+            <label class="checkbox">
+              <input type="checkbox" id="redact">
+              <span>Ocultar datos personales</span>
+            </label>
+            <button class="btn btn-quiet" type="button" id="copy-json" disabled>Copiar JSON</button>
+          </div>
+          <p class="form-error" id="demo-error" role="alert" hidden></p>
+          <noscript>
+            <p class="help">La demo interactiva necesita JavaScript. El motor Python y el CLI funcionan sin él.</p>
+          </noscript>
+        </div>
+
+        <div class="demo-output">
+          <p class="sr-status" id="demo-status" role="status" aria-live="polite"></p>
+          <div id="demo-output">
+            <p class="placeholder">
+              Aún no hay resultados. Pulsa «Analizar» para ver temas, participación y evidencia.
+            </p>
+            <ul class="placeholder-list">
+              <li>Un resumen con cifras del propio texto.</li>
+              <li>Participación e intensidad de conflicto por persona.</li>
+              <li>Temas recurrentes y citas que respaldan cada patrón.</li>
+              <li>Avisos cuando los datos no permiten concluir.</li>
+            </ul>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="section" id="como-funciona" aria-labelledby="como-title">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-dark">Cómo funciona</p>
+        <h2 id="como-title">Tres pasos, cero cajas negras</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>1 · Parsea</h3>
+          <p>Detecta el formato WhatsApp o «nombre: mensaje», descarta avisos del sistema y une líneas de continuación.</p>
+        </li>
+        <li>
+          <h3>2 · Aplica reglas</h3>
+          <p>Cuenta marcadores con límites de palabra, calcula participación y temas, y adjunta citas de evidencia.</p>
+        </li>
+        <li>
+          <h3>3 · Genera</h3>
+          <p>Exporta JSON, informe PDF y gráfico PNG. Todo reproducible con un comando.</p>
+        </li>
+      </ol>
+      <div class="terminal" aria-label="Ejemplo de uso en la terminal">
+        <pre><code>pip install -r requirements.txt
+python psychodecode.py conversacion.txt --output-dir informes</code></pre>
+      </div>
+    </section>
+
+    <section class="section" id="privacidad" aria-labelledby="privacidad-title">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-dark">Privacidad</p>
+        <h2 id="privacidad-title">Tus conversaciones no salen de tu equipo</h2>
+      </div>
+      <div class="privacy-grid">
+        <div class="privacy-item">
+          <h3>Modo local por defecto</h3>
+          <p>El motor heurístico no hace peticiones de red. La demo tampoco: puedes desconectar internet y seguirá funcionando.</p>
+        </div>
+        <div class="privacy-item">
+          <h3>Redacción de datos</h3>
+          <p><code>--redact</code> sustituye correos, teléfonos, URLs, IBAN y documentos por etiquetas en citas y cronología.</p>
+        </div>
+        <div class="privacy-item">
+          <h3>Límites de entrada</h3>
+          <p>25 MB y 20.000 mensajes por defecto, configurables, para evitar archivos desmedidos o accidentales.</p>
+        </div>
+        <div class="privacy-item">
+          <h3>OpenAI es opcional</h3>
+          <p>Si activas el modo API, el texto se envía a OpenAI. Sin clave, el programa avisa y se queda en local.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-dark">Stack</p>
+        <h2 id="stack-title">Pequeño, verificable y sin dependencias de frontend</h2>
+      </div>
+      <ul class="stack-list">
+        <li>Python 3.10+</li>
+        <li>fpdf2</li>
+        <li>PyMuPDF</li>
+        <li>python-docx</li>
+        <li>matplotlib</li>
+        <li>WebGL 1</li>
+        <li>HTML semántico</li>
+        <li>CSS moderno</li>
+        <li>Node.js 20+</li>
+        <li>pytest</li>
+      </ul>
+      <p class="stack-note">
+        Sin frameworks de frontend, sin fuentes externas y sin cookies. El build solo
+        copia, versiona y audita los archivos.
+      </p>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-dark">Preguntas frecuentes</p>
+        <h2 id="faq-title">Antes de usarlo</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>¿Esto sustituye a terapia o a un diagnóstico?</summary>
+          <p>No. Describe patrones textuales y muestra citas. No evalúa salud mental, intenciones ni responsabilidad.</p>
+        </details>
+        <details>
+          <summary>¿Qué formatos acepta?</summary>
+          <p>TXT, DOCX y PDF con líneas «interlocutor: mensaje» o exportaciones de WhatsApp con fecha y hora.</p>
+        </details>
+        <details>
+          <summary>¿Se guardan mis conversaciones en la web?</summary>
+          <p>No. La demo procesa el texto en memoria del navegador. Al recargar, desaparece.</p>
+        </details>
+        <details>
+          <summary>¿Qué envía el modo OpenAI?</summary>
+          <p>Solo si ejecutas con <code>--mode openai</code> y defines <code>OPENAI_API_KEY</code>. Las métricas numéricas se calculan igualmente en local.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>PsychoDecode AI</strong> · Análisis descriptivo de conversaciones · MIT</p>
+    <p class="footer-links">
+      <a href="#demo">Demo</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#faq">Preguntas frecuentes</a>
+    </p>
+    <p class="footer-note">
+      Este proyecto describe patrones textuales observables. No diagnostica trastornos
+      ni sustituye una evaluación profesional.
+    </p>
+  </footer>
+</body>
+</html>
