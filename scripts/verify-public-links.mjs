@@ -14,10 +14,16 @@ const destinations = new Map([
 const allowedHosts = new Set([
   "www.belentani.es",
   "belentani.es",
-  "belentanies-belentani7pedro-6758s-projects.vercel.app",
+  "belentanies.vercel.app",
 ]);
 
 export function verifyPlatformLinks(html) {
+  assert.doesNotMatch(
+    html,
+    /belentanies-belentani7pedro-6758s-projects\.vercel\.app/i,
+    "must never link to Vercel team-authentication-gated preview domain"
+  );
+
   const sectionStart = html.indexOf('id="modulos"');
   assert.ok(sectionStart >= 0, "the platform door section must exist");
   const sectionEnd = html.indexOf("</section>", sectionStart);
@@ -41,7 +47,7 @@ export function verifyPlatformLinks(html) {
         assert.fail(label + " must have an absolute valid HTTPS URL");
       }
       assert.equal(target.protocol, "https:", label + " must use HTTPS");
-      assert.ok(allowedHosts.has(target.hostname), label + " must use a known artist-owned host");
+      assert.ok(allowedHosts.has(target.hostname), label + " must use a known public artist-owned host");
       assert.equal(target.pathname.replace(/\/+$/, ""), expectedRoute, label + " must open the expected route");
     }
   }

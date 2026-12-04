@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="es">
+<html lang="pt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pedro Belentani · artista y tecnólogo creativo</title>
-  <meta name="description" content="Obra, música, tecnología creativa y educación de Pedro Belentani, artista independiente en Barcelona.">
+  <title>Pedro Belentani · Engenharia de Sistemas de IA, WebGL 3D &amp; Obra Vocal</title>
+  <meta name="description" content="Portal oficial de Pedro Marcos Santos Belentani (BELENTANI · NOIACORE · 2938680 Records DK): engenharia de sistemas de IA, 7 anos em Trust &amp; Safety, WebGL 3D e o álbum The Dark Gospel.">
   <link rel="canonical" href="https://www.belentani.es/">
-  <link rel="icon" href="https://www.belentani.es/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080406'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ff304f'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23f2eee7'/%3E%3C/svg%3E" type="image/svg+xml">
   <style>
     :root {
       color-scheme: dark;
       --bg: #080406;
       --panel: rgba(34, 10, 15, .78);
+      --panel-alt: rgba(18, 12, 18, .82);
       --ink: #f2eee7;
       --muted: #d3bfc2;
       --line: rgba(255, 218, 222, .2);
@@ -19,12 +20,15 @@
       --blue: #ff7588;
       --violet: #ff8395;
       --amber: #f1c7cb;
-      --measure: 72rem;
+      --gold: #eab676;
+      --measure: 74rem;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
+      position: relative;
+      overflow-x: hidden;
       background:
         linear-gradient(135deg, transparent 0 48%, rgba(255,255,255,.025) 49% 50%, transparent 51%),
         radial-gradient(circle at 18% 8%, rgba(255, 48, 79, .2), transparent 28rem),
@@ -33,48 +37,69 @@
       color: var(--ink);
       font: 400 1rem/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
+    #galaxy-infinite {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .site-header, main, .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+    .galaxy-btn {
+      cursor: pointer;
+      background: rgba(34, 10, 15, .78);
+      font: inherit;
+    }
     a { color: inherit; }
-    a:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
     .skip { position: absolute; left: -9999px; top: 1rem; z-index: 10; padding: .65rem 1rem; background: var(--amber); color: #17120a; border-radius: 999px; }
     .skip:focus { left: 1rem; }
     .shell { width: min(100% - 2rem, var(--measure)); margin: 0 auto; }
-    .site-header { border-bottom: 1px solid var(--line); }
+    .site-header { border-bottom: 1px solid var(--line); background: rgba(8, 4, 6, .72); backdrop-filter: blur(10px); }
     .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; }
     .brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font-weight: 650; letter-spacing: .04em; }
     .mark { width: 1.8rem; height: 1.8rem; border: 1px solid #ff98a7; border-radius: .35rem; background: linear-gradient(145deg, #f3dadd, #6e071a 38%, #df173d 58%, #240309); box-shadow: inset 0 1px rgba(255,255,255,.65), 0 0 2rem rgba(255, 48, 79, .45); }
     .nav-links { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; font-size: .88rem; color: var(--muted); }
     .nav-links a { text-decoration: none; }
     .nav-links a:hover { color: var(--ink); }
-    main { padding: 5rem 0 6rem; }
-    .breadcrumb { color: var(--cyan); font-size: .85rem; letter-spacing: .08em; }
+    main { padding: 4.5rem 0 6rem; }
+    .breadcrumb { color: var(--cyan); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
     h1, h2, h3 { line-height: 1.08; letter-spacing: -.035em; }
-    h1 { max-width: 12ch; margin: 1rem 0 1.4rem; font-size: clamp(3.2rem, 10vw, 7.8rem); font-weight: 500; }
-    h2 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 500; }
-    h3 { margin: .4rem 0 .6rem; font-size: 1.25rem; font-weight: 600; }
-    .lede { max-width: 47rem; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.35rem); }
+    h1 { max-width: 13ch; margin: 1rem 0 1.4rem; font-size: clamp(3.2rem, 9.5vw, 7.4rem); font-weight: 500; }
+    h2 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 500; }
+    h3 { margin: .4rem 0 .6rem; font-size: 1.22rem; font-weight: 600; }
+    .lede { max-width: 52rem; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.32rem); }
     .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 2rem 0 0; }
-    .button { display: inline-flex; align-items: center; gap: .45rem; padding: .75rem 1.1rem; border: 1px solid var(--cyan); border-radius: 999px; color: var(--ink); text-decoration: none; }
-    .button.primary { background: var(--cyan); color: #170006; }
+    .button { display: inline-flex; align-items: center; gap: .45rem; padding: .75rem 1.15rem; border: 1px solid var(--cyan); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: .94rem; }
+    .button.primary { background: var(--cyan); color: #170006; font-weight: 600; }
+    .button.gold { border-color: var(--gold); color: var(--gold); }
     .button:hover { transform: translateY(-1px); }
-    section { margin-top: 7rem; }
-    .section-intro { max-width: 44rem; color: var(--muted); }
-    .module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1px; margin-top: 2rem; background: var(--line); border: 1px solid var(--line); }
-    .module { min-height: 12rem; padding: 1.4rem; background: var(--panel); text-decoration: none; transition: background .2s ease, transform .2s ease; }
-    .module:hover { background: #171c27; transform: translateY(-2px); }
-    .module-id { display: block; color: var(--cyan); font-size: .82rem; letter-spacing: .12em; }
+    section { margin-top: 6.5rem; }
+    .section-intro { max-width: 48rem; color: var(--muted); }
+    .module-grid, .surface-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1px; margin-top: 2rem; background: var(--line); border: 1px solid var(--line); }
+    .module, .surface-card { min-height: 12rem; padding: 1.4rem; background: var(--panel); text-decoration: none; transition: background .2s ease, transform .2s ease; display: flex; flex-direction: column; justify-content: space-between; }
+    .surface-card { background: var(--panel-alt); }
+    .module:hover, .surface-card:hover { background: #1a121b; transform: translateY(-2px); }
+    .module-id, .surface-tag { display: block; color: var(--cyan); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+    .surface-tag { color: var(--gold); }
     .module:nth-child(2) .module-id { color: var(--blue); }
     .module:nth-child(3) .module-id { color: var(--violet); }
     .module:nth-child(4) .module-id { color: var(--amber); }
     .module:nth-child(5) .module-id { color: #f5a6d8; }
-    .module p { margin: 0; color: var(--muted); font-size: .93rem; }
-    .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .module p, .surface-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .surface-url { display: inline-block; margin-top: .85rem; font-family: Consolas, "Courier New", monospace; font-size: .76rem; color: var(--amber); opacity: .9; }
+    .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-top: 2rem; }
     .principle { padding: 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: rgba(16, 19, 27, .72); }
     .principle strong { color: var(--ink); }
     .principle p { margin-bottom: 0; color: var(--muted); font-size: .92rem; }
-    .terminal { overflow: hidden; margin-top: 2rem; border: 1px solid rgba(255, 188, 198, .48); border-radius: .65rem; background: linear-gradient(180deg, rgba(71, 12, 23, .88), rgba(12, 4, 7, .94)); box-shadow: inset 0 1px rgba(255,255,255,.2), 0 1.5rem 5rem rgba(178,0,33,.2); }
+    .terminal { overflow: hidden; margin-top: 2.2rem; border: 1px solid rgba(255, 188, 198, .48); border-radius: .65rem; background: linear-gradient(180deg, rgba(71, 12, 23, .88), rgba(12, 4, 7, .94)); box-shadow: inset 0 1px rgba(255,255,255,.2), 0 1.5rem 5rem rgba(178,0,33,.2); }
     .terminal-bar { display: flex; align-items: center; gap: .5rem; padding: .65rem .8rem; border-bottom: 1px solid rgba(255,255,255,.18); background: linear-gradient(#8f263a, #3c0913); font: 600 .78rem/1 "Segoe UI", sans-serif; text-shadow: 0 1px #000; }
     .orb { width: .72rem; height: .72rem; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; background: radial-gradient(circle at 35% 25%, #fff, #ff3152 35%, #4b020f 80%); }
-    .terminal pre { margin: 0; padding: 1.35rem; white-space: pre-wrap; color: #ffd7dc; font: 400 .9rem/1.65 Consolas, "Courier New", monospace; }
+    .terminal pre { margin: 0; padding: 1.35rem; white-space: pre-wrap; color: #ffd7dc; font: 400 .89rem/1.65 Consolas, "Courier New", monospace; }
     .prompt { color: #ff4965; }
     .site-footer { border-top: 1px solid var(--line); padding: 1.5rem 0 3rem; color: var(--muted); font-size: .88rem; }
     .site-footer p { margin: .25rem 0; }
@@ -85,97 +110,323 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .module, .button { transition: none; }
+      .module, .surface-card, .button { transition: none; }
     }
   </style>
 </head>
 <body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <canvas id="galaxy-infinite" aria-hidden="true"></canvas>
+  <a class="skip" href="#contenido">Saltar para o conteúdo / Saltar al contenido</a>
   <header class="site-header">
     <div class="shell nav">
       <a class="brand" href="https://www.belentani.es/" aria-label="Belentani, plataforma principal">
         <span class="mark" aria-hidden="true"></span>
         <span>Pedro Belentani</span>
       </a>
-      <nav class="nav-links" aria-label="Navegación principal">
+      <nav class="nav-links" aria-label="Navegação principal">
         <a href="#bio">Bio</a>
-        <a href="https://www.belentani.es/music">Música</a>
-        <a href="https://www.belentani.es/archive">Obra</a>
-        <a href="https://www.belentani.es/school">Academia</a>
+        <a href="https://belentanies.vercel.app/dark-gospel">The Dark Gospel</a>
+        <a href="https://belentanies.vercel.app/galaxia">Galáxia</a>
+        <a href="https://belentanies.vercel.app/musica">Música</a>
+        <a href="https://belentani-portfolio.vercel.app">Portfólio</a>
+        <a href="https://www.belentani.es/ManosAbiertas/">Manos Abiertas</a>
+        <a href="./noiacore/index.html">NOIACORE</a>
+        <a href="./ecosistema.html">Ecossistema</a>
       </nav>
     </div>
   </header>
   <main id="contenido" class="shell">
     <section aria-labelledby="hero-title">
-      <p class="breadcrumb">Barcelona / arte / música / código</p>
+      <p class="breadcrumb">São Paulo ↔ Barcelona · Engenharia de IA · WebGL 3D · 2938680 Records DK</p>
       <h1 id="hero-title">Pedro Belentani.</h1>
-      <p class="lede">Artista independiente y tecnólogo creativo. Construye obras, identidades y herramientas donde la narrativa, el sonido y el código comparten un mismo lenguaje.</p>
+      <p class="lede">Engenheiro de sistemas de IA, especialista sênior em Trust &amp; Safety (7 anos em operações globais), tecnólogo criativo WebGL 3D e artista vocal independente. Construindo arquiteturas soberanas, galáxias reativas à voz e obras sonoras navegáveis.</p>
       <div class="actions">
-        <a class="button primary" href="https://www.belentani.es/archive">Ver obra ↗</a>
-        <a class="button" href="https://www.belentani.es/music">Escuchar en plataformas ↗</a>
+        <a class="button primary" href="https://belentanies.vercel.app/dark-gospel">Ouvir The Dark Gospel (14 Mundos 3D) ↗</a>
+        <a class="button gold" href="https://belentani-portfolio.vercel.app">Portfólio Executivo &amp; Cofre AES-256 ↗</a>
+        <a class="button" href="https://belentanies.vercel.app/galaxia">Atravessar a Galáxia ↗</a>
+        <a class="button" href="./ecosistema.html">Circuito Completo ↗</a>
+        <button class="button galaxy-btn" type="button" id="galaxy-toggle" aria-pressed="true">Galaxia: Infinita</button>
       </div>
-      <div class="terminal" id="bio" aria-label="Biografía en terminal">
-        <div class="terminal-bar"><span class="orb" aria-hidden="true"></span><span>BELENTANI.EXE — Biografía</span></div>
-        <pre><span class="prompt">C:\ARTIST&gt;</span> bio
-PEDRO BELENTANI
-Artista · músico · tecnólogo creativo
-Barcelona, España
+      <div class="terminal" id="bio" aria-label="Biografia executiva e artística em terminal">
+        <div class="terminal-bar"><span class="orb" aria-hidden="true"></span><span>BELENTANI.EXE — Perfil Global Verificado (PT · ES · EN · CA)</span></div>
+        <pre><span class="prompt">C:\BELENTANI&gt;</span> whoami --verified
+PEDRO MARCOS SANTOS BELENTANI (BELENTANI · NOIACORE)
+Principal AI Systems &amp; Creative Technology Engineer · Artista Vocal (2938680 Records DK)
+São Paulo ↔ Barcelona · belentani7studio@proton.com
 
-Práctica: dirección creativa, identidad visual, música y sistemas digitales.
-Método: convertir experiencia, investigación y memoria en obra navegable.
+TRAJETÓRIA VERIFICADA:
+• 2018–2025 (7 anos): Senior Trust &amp; Safety Operations Specialist — Telus Digital (Barcelona Digital Services S.L.U., &gt;95% precisão operacional)
+• 2016–2018 (2 anos): Customer Experience &amp; Operations — Concentrix / Grupo Inditex
+• 2026–Presente: Engenharia de Produto Independente · Orquestração Multi-Agente MCP (26 ferramentas) · Criptografia RGPD AES-256-GCM · WebGL 3D (Intel UHD 620 Governed) · Produção DSP/HRTF
 
-<span class="prompt">C:\ARTIST&gt;</span> status
-INDEPENDIENTE / EN PRODUCCIÓN / ONLINE</pre>
+<span class="prompt">C:\BELENTANI&gt;</span> status --live
+THE DARK GOSPEL (432 HZ + BINAURAL HRTF) / 11 PLATAFORMAS EM PRODUÇÃO / ONLINE</pre>
       </div>
     </section>
 
     <section id="modulos" aria-labelledby="modules-title">
-      <p class="breadcrumb">Archivo / plataformas</p>
-      <h2 id="modules-title">obra y práctica</h2>
-      <p class="section-intro">Accesos directos a proyectos publicados y superficies activas.</p>
+      <p class="breadcrumb">Hub Imersivo / belentanies.vercel.app</p>
+      <h2 id="modules-title">obra e capítulos principais</h2>
+      <p class="section-intro">Portas diretas verificadas para o hub imersivo público (zero bloqueios de autenticação, compatível com GPU integrada).</p>
       <div class="module-grid">
-        <a class="module" href="https://www.belentani.es/judas">
-          <span class="module-id">JUDAS</span>
-          <h3>The Judas Experience</h3>
-          <p>La era visual y narrativa: memoria, traición, duelo y retorno.</p>
+        <a class="module" href="https://belentanies.vercel.app/judas">
+          <div>
+            <span class="module-id">JUDAS</span>
+            <h3>The Judas Experience</h3>
+            <p>A era visual e narrativa em 4 capítulos: Génesis, Traición, La Deuda e Redención.</p>
+          </div>
         </a>
-        <a class="module" href="https://www.belentani.es/music">
-          <span class="module-id">MUSIC</span>
-          <h3>Belentani Music</h3>
-          <p>Lanzamientos, portadas y enlaces a plataformas oficiales.</p>
+        <a class="module" href="https://belentanies.vercel.app/musica">
+          <div>
+            <span class="module-id">MUSIC</span>
+            <h3>Belentani Music</h3>
+            <p>Lançamentos oficiais (2938680 Records DK), estética vocal close-mic e catálogos.</p>
+          </div>
         </a>
-        <a class="module" href="https://www.belentani.es/ai-lab">
-          <span class="module-id">AI LAB</span>
-          <h3>AI Lab</h3>
-          <p>Herramientas, agentes y experimentos internos del sistema.</p>
+        <a class="module" href="https://belentanies.vercel.app/ai-lab">
+          <div>
+            <span class="module-id">AI LAB</span>
+            <h3>NOIACORE AI Lab</h3>
+            <p>Agentes soberanos, roteamento multi-modelo, MCP Hub e ferramentas de inspeção.</p>
+          </div>
         </a>
-        <a class="module" href="https://www.belentani.es/school">
-          <span class="module-id">ACADEMIA</span>
-          <h3>Academia</h3>
-          <p>Aprendizaje, investigación y prácticas compartidas.</p>
+        <a class="module" href="https://belentanies.vercel.app/school">
+          <div>
+            <span class="module-id">ACADEMIA</span>
+            <h3>Academia Aberta</h3>
+            <p>Educação técnica acessível, trilhas multilíngues e formação comunitária.</p>
+          </div>
         </a>
-        <a class="module" href="https://www.belentani.es/archive">
-          <span class="module-id">ARCHIVE</span>
-          <h3>Archivo</h3>
-          <p>Obras, documentos y capas anteriores del universo.</p>
+        <a class="module" href="https://belentanies.vercel.app/starfield">
+          <div>
+            <span class="module-id">GALAXIA INFINITA</span>
+            <h3>Starfield &amp; Universo 3D</h3>
+            <p>Mapa estelar interativo, constelações navegáveis e telemetria UHD 620.</p>
+          </div>
+        </a>
+        <a class="module" href="./ecosistema.html">
+          <div>
+            <span class="module-id">ECOSISTEMA</span>
+            <h3>Índice completo</h3>
+            <p>Circuito integral de plataformas ativas, motores WebGL, educação e código-fonte.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="superficies-verificadas" aria-labelledby="verified-title">
+      <p class="breadcrumb">Produção Verificada / HTTP 200</p>
+      <h2 id="verified-title">ecossistema em produção</h2>
+      <p class="section-intro">Todas as aplicações independentes desplegadas em Vercel e GitHub Pages com verificação de identidade HTML.</p>
+      <div class="surface-grid">
+        <a class="surface-card" href="https://belentanies.vercel.app/dark-gospel">
+          <div>
+            <span class="surface-tag">ÁLBUM INTERATIVO · BINAURAL 360°</span>
+            <h3>The Dark Gospel &amp; O Perdido Que Trouxe A Palavra</h3>
+            <p>Galáxia de 14 mundos reativa à voz em tempo real (FFT 432 Hz, linha de 7 atos 4:20 e teatro espacial HRTF).</p>
+          </div>
+          <span class="surface-url">belentanies.vercel.app/dark-gospel ↗</span>
+        </a>
+        <a class="surface-card" href="https://belentani-portfolio.vercel.app">
+          <div>
+            <span class="surface-tag">EXECUTIVO · TRUST &amp; SAFETY · RGPD</span>
+            <h3>Executive Portfolio &amp; Sovereign AES-256 Lab</h3>
+            <p>Posicionamento global em 4 idiomas (PT/ES/EN/CA) + laboratório criptográfico Web Crypto AES-256-GCM / PBKDF2 210k.</p>
+          </div>
+          <span class="surface-url">belentani-portfolio.vercel.app ↗</span>
+        </a>
+        <a class="surface-card" href="https://omega-web.vercel.app">
+          <div>
+            <span class="surface-tag">COSMOLOGIA · 50 GALÁXIAS</span>
+            <h3>OMEGA Web v2.0</h3>
+            <p>8 mundos canónicos e coleção preservada de 50 galáxias procedurais interativas com áudio generativo.</p>
+          </div>
+          <span class="surface-url">omega-web.vercel.app ↗</span>
+        </a>
+        <a class="surface-card" href="https://judas-experience.vercel.app">
+          <div>
+            <span class="surface-tag">THREE.JS · 300 CONSTELAÇÕES</span>
+            <h3>Judas Experience Standalone</h3>
+            <p>Experiência cinematográfica dedicada com 300 galáxias, partículas governadas para GPU integrada e dossiê artístico.</p>
+          </div>
+          <span class="surface-url">judas-experience.vercel.app ↗</span>
+        </a>
+        <a class="surface-card" href="https://belentani-webgl-engine.vercel.app">
+          <div>
+            <span class="surface-tag">GLSL SHADERS · 432 HZ</span>
+            <h3>Belentani WebGL Engine</h3>
+            <p>Motor gráfico customizado com shaders acoplados ao espectro de áudio (`uAudioEnergy`) e orçamentos de DPR dinâmicos.</p>
+          </div>
+          <span class="surface-url">belentani-webgl-engine.vercel.app ↗</span>
+        </a>
+        <a class="surface-card" href="https://www.belentani.es/ManosAbiertas/">
+          <div>
+            <span class="surface-tag">EDUCAÇÃO SOCIAL · 5.000 GUIAS</span>
+            <h3>Manos Abiertas</h3>
+            <p>5.000 guias práticos e 832 lições abertas para migrantes e formação profissional (espelho: manosabiertas-nine.vercel.app).</p>
+          </div>
+          <span class="surface-url">www.belentani.es/ManosAbiertas/ ↗</span>
+        </a>
+        <a class="surface-card" href="https://open-school-sage.vercel.app">
+          <div>
+            <span class="surface-tag">CAMPUS ABERTO · 420 PÁGINAS</span>
+            <h3>Open School</h3>
+            <p>Catálogo educacional estático de acesso livre, rápido e auditável sem rastreadores externos.</p>
+          </div>
+          <span class="surface-url">open-school-sage.vercel.app ↗</span>
+        </a>
+        <a class="surface-card" href="https://belentanicv-ai.vercel.app">
+          <div>
+            <span class="surface-tag">CARREIRA IA · PRIVACIDADE</span>
+            <h3>Belentani.cv-ai</h3>
+            <p>Estúdio de engenharia curricular com criptografia local, conformidade RGPD e exportação estruturada.</p>
+          </div>
+          <span class="surface-url">belentanicv-ai.vercel.app ↗</span>
+        </a>
+        <a class="surface-card" href="./noiacore/index.html">
+          <div>
+            <span class="surface-tag">ARQUITETURA · MCP 26 TOOLS</span>
+            <h3>NOIACORE Sovereign Kernel</h3>
+            <p>Documentação técnica do orquestrador multi-agente, conselho multi-modelo e governança de segurança.</p>
+          </div>
+          <span class="surface-url">www.belentani.es/noiacore/ →</span>
         </a>
       </div>
     </section>
 
     <section aria-labelledby="principles-title">
-      <p class="breadcrumb">Criterio / sistema</p>
-      <h2 id="principles-title">una identidad, varias disciplinas</h2>
+      <p class="breadcrumb">Critério / Engenharia &amp; Arte</p>
+      <h2 id="principles-title">uma identidade, rigor verificável</h2>
       <div class="principles">
-        <article class="principle"><strong>un origen</strong><p>La plataforma principal es el punto de entrada y de retorno.</p></article>
-        <article class="principle"><strong>rutas reales</strong><p>Cada módulo enlaza a una superficie concreta, no a un marcador vacío.</p></article>
-        <article class="principle"><strong>accesible</strong><p>HTML semántico, foco visible y movimiento reducido cuando se solicita.</p></article>
+        <article class="principle"><strong>rotas públicas reais</strong><p>Cada cartão aponta a uma superfície verificada em produção (HTTP 200), sem links órfãos nem bloqueios de login.</p></article>
+        <article class="principle"><strong>soberania &amp; privacidade</strong><p>Zero rastreadores de terceiros, zero CDNs externas nesta porta de entrada e criptografia AES-256-GCM nos fluxos sensíveis.</p></article>
+        <article class="principle"><strong>acessível &amp; otimizado</strong><p>HTML semântico, foco visível, suporte a movimento reduzido e canvas 2D governado para Intel UHD 620.</p></article>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="shell">
-      <p>© 2026 Belentani · <a href="https://www.belentani.es/">plataforma principal</a> · <a href="https://github.com/belentani7/belentani7.github.io">código público</a></p>
+      <p>© 2026 Pedro Marcos Santos Belentani · Engenharia de Sistemas de IA &amp; 2938680 Records DK · <a href="mailto:belentani7studio@proton.com">belentani7studio@proton.com</a> · <a href="https://belentanies.vercel.app/">hub imersivo (Vercel)</a> · <a href="https://belentani-portfolio.vercel.app/">portfólio executivo</a> · <a href="https://github.com/belentani7">GitHub @belentani7</a></p>
     </div>
   </footer>
+  <script>
+    (() => {
+      const canvas = document.getElementById('galaxy-infinite');
+      const toggle = document.getElementById('galaxy-toggle');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cores = navigator.hardwareConcurrency || 4;
+      const lowPowerGpu = cores <= 4;
+      let active = !reduced;
+      let visible = !document.hidden;
+      let w = 0, h = 0, dpr = 1, mx = 0, my = 0, lastFrame = 0;
+      const COUNT = lowPowerGpu ? 260 : 380;
+      const palette = ['#ff304f', '#ff7588', '#f1c7cb', '#64f0d2', '#b98cff', '#ffffff'];
+
+      const sprites = palette.map((hex) => {
+        const off = document.createElement('canvas');
+        off.width = 16;
+        off.height = 16;
+        const octx = off.getContext('2d');
+        if (octx) {
+          const grad = octx.createRadialGradient(8, 8, 0.5, 8, 8, 7.5);
+          grad.addColorStop(0, hex);
+          grad.addColorStop(0.45, hex);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          octx.fillStyle = grad;
+          octx.fillRect(0, 0, 16, 16);
+        }
+        return off;
+      });
+
+      const stars = Array.from({ length: COUNT }, (_, i) => {
+        const arm = (i % 3) * ((Math.PI * 2) / 3);
+        const r = Math.pow(Math.random(), 0.7) * 1.15;
+        const theta = arm + r * 3.8 + (Math.random() - 0.5) * 0.65;
+        return {
+          x: Math.cos(theta) * r,
+          y: Math.sin(theta) * r * 0.72,
+          z: Math.random() * 1.5 + 0.05,
+          size: Math.random() * 1.7 + 0.4,
+          spriteIndex: i % sprites.length,
+          twinkle: Math.random() * Math.PI * 2
+        };
+      });
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, lowPowerGpu ? 1.15 : 1.35);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function draw(t) {
+        if (!visible) return;
+        if (active && lowPowerGpu && t - lastFrame < 22) {
+          requestAnimationFrame(draw);
+          return;
+        }
+        lastFrame = t;
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.5 + mx * 28;
+        const cy = h * 0.46 + my * 22;
+        const scale = Math.max(w, h) * 0.55;
+        const spin = active ? t * 0.00008 : 0;
+        const cosS = Math.cos(spin);
+        const sinS = Math.sin(spin);
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          if (active) {
+            s.z -= 0.0022;
+            if (s.z <= 0.04) s.z = 1.55;
+          }
+          const rx = s.x * cosS - s.y * sinS;
+          const ry = s.x * sinS + s.y * cosS;
+          const px = cx + (rx / s.z) * scale;
+          const py = cy + (ry / s.z) * scale;
+          if (px < -12 || px > w + 12 || py < -12 || py > h + 12) continue;
+
+          const alpha = Math.min(1, (1.55 - s.z) * 0.85) * (0.65 + 0.35 * Math.sin(t * 0.002 + s.twinkle));
+          const diam = Math.max(2.2, (s.size / s.z) * 2.6);
+          ctx.globalAlpha = Math.max(0.08, alpha);
+          ctx.drawImage(sprites[s.spriteIndex], px - diam * 0.5, py - diam * 0.5, diam, diam);
+        }
+        ctx.globalAlpha = 1;
+        if (active && visible) requestAnimationFrame(draw);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        visible = !document.hidden;
+        if (visible && active) requestAnimationFrame(draw);
+      });
+
+      window.addEventListener('resize', () => { resize(); if (!active) draw(0); });
+      window.addEventListener('pointermove', (e) => {
+        mx = (e.clientX / Math.max(1, w) - 0.5) * 2;
+        my = (e.clientY / Math.max(1, h) - 0.5) * 2;
+      }, { passive: true });
+
+      if (toggle) {
+        toggle.setAttribute('aria-pressed', String(active));
+        toggle.textContent = active ? 'Galaxia: Infinita' : 'Galaxia: Pausa';
+        toggle.addEventListener('click', () => {
+          active = !active;
+          toggle.setAttribute('aria-pressed', String(active));
+          toggle.textContent = active ? 'Galaxia: Infinita' : 'Galaxia: Pausa';
+          if (active) requestAnimationFrame(draw);
+        });
+      }
+
+      resize();
+      if (active) requestAnimationFrame(draw);
+      else draw(0);
+    })();
+  </script>
 </body>
 </html>
