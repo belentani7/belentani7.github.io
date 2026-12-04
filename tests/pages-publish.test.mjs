@@ -29,7 +29,7 @@ test('public bundle includes exactly the whitelisted static pages and CNAME', as
     const published = await buildPublicSite(dir);
     assert.deepEqual(published, PUBLIC_FILES);
     const top = (await readdir(join(dir, '_site'))).sort();
-    assert.deepEqual(top, ['CNAME', 'artista', 'ecosistema.html', 'editorial.css', 'index.html', 'noiacore', 'prensa', 'psychodecode']);
+    assert.deepEqual(top, ['CNAME', 'artista', 'ecosistema.html', 'editorial.css', 'index.html', 'noiacore', 'prensa', 'ps-lm', 'psychodecode']);
     assert.deepEqual(await readdir(join(dir, '_site', 'artista')), ['index.html']);
     assert.deepEqual(await readdir(join(dir, '_site', 'prensa')), ['index.html']);
     assert.deepEqual(await readdir(join(dir, '_site', 'noiacore')), ['index.html']);
