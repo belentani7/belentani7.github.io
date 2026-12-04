@@ -13,6 +13,12 @@ export const PUBLIC_FILES = Object.freeze([
   'artista/index.html',
   'prensa/index.html',
   'editorial.css',
+  'psychodecode/app.js',
+  'psychodecode/favicon.svg',
+  'psychodecode/hero.css',
+  'psychodecode/hero.js',
+  'psychodecode/index.html',
+  'psychodecode/lib/analyze.js',
   'CNAME',
 ]);
 
