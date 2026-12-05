@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const read = p => readFileSync(new URL('../'+p, import.meta.url),'utf8');
+test('professional profile separates employment and independent work',()=>{
+ const html=read('professional/index.html');
+ assert.match(html,/TELUS Digital/);
+ assert.match(html,/2018–2025/);
+ assert.match(html,/Independent practice/);
+ assert.doesNotMatch(html,/95%|Senior Trust|Inditex/);
+ assert.match(html,/https:\/\/belentani-portfolio.vercel.app\/evaluation/);
+ assert.match(html,/id="print"/);
+});
+test('public portal and sitemap link to professional profile',()=>{
+ assert.match(read('index.html'),/href="\.\/professional\/"/);
+ assert.match(read('sitemap.xml'),/https:\/\/www.belentani.es\/professional\//);
+ assert.match(read('robots.txt'),/https:\/\/www.belentani.es\/sitemap.xml/);
+});

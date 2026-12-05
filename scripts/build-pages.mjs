@@ -20,6 +20,9 @@ export const PUBLIC_FILES = Object.freeze([
   'psychodecode/index.html',
   'psychodecode/lib/analyze.js',
   'ps-lm/index.html',
+  'professional/index.html',
+  'sitemap.xml',
+  'robots.txt',
   'CNAME',
 ]);
 
