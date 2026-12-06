@@ -29,7 +29,7 @@ test('public bundle includes exactly the whitelisted static pages and CNAME', as
     const published = await buildPublicSite(dir);
     assert.deepEqual(published, PUBLIC_FILES);
     const top = (await readdir(join(dir, '_site'))).sort();
-    assert.deepEqual(top, ['CNAME', 'artista', 'ecosistema.html', 'editorial.css', 'index.html', 'noiacore', 'prensa', 'professional', 'ps-lm', 'psychodecode', 'robots.txt', 'sitemap.xml']);
+    assert.deepEqual(top, ['CNAME', 'artista', 'ecosistema.html', 'editorial.css', 'index.html', 'noiacore', 'prensa', 'professional', 'ps-lm', 'psychodecode', 'robots.txt', 'sitemap.xml', 'ux-academy']);
     assert.deepEqual(await readdir(join(dir, '_site', 'artista')), ['index.html']);
     assert.deepEqual(await readdir(join(dir, '_site', 'prensa')), ['index.html']);
     assert.deepEqual(await readdir(join(dir, '_site', 'noiacore')), ['index.html']);
@@ -59,5 +59,17 @@ test('symlinked site content is rejected', async (t) => {
     }
     await assert.rejects(buildPublicSite(dir), /Unsafe or missing public file/);
     await assert.rejects(readdir(join(dir, '_site')), /ENOENT/);
+  });
+});
+
+test('UX Academy publishes its own HTML and excludes non-allowlisted content', async () => {
+  await fixture(async (dir) => {
+    const file = 'ux-academy/index.html';
+    const html = '<!doctype html><title>UX Academy</title>';
+    await writeFile(join(dir, file), html);
+    await writeFile(join(dir, 'ux-academy', 'private-draft.txt'), 'not for publication');
+    await buildPublicSite(dir);
+    assert.equal(await readFile(join(dir, '_site', file), 'utf8'), html);
+    await assert.rejects(readFile(join(dir, '_site', 'ux-academy', 'private-draft.txt')), /ENOENT/);
   });
 });
