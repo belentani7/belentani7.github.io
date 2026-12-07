@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#010103" />
+  <meta name="description" content="BELENTANI — THE JUDAS EXPERIENCE · OMEGA UNIFIED COSMOS. 8 WebGL Worlds, 4D Simplex Kintsugi Core, 432 Hz Audio, Drive Photo Monoliths & 64 Astrophysical Sectors." />
+  <title>BELENTANI // OMEGA — THE JUDAS EXPERIENCE (UNIFIED COSMOS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;600;700&family=Cinzel+Decorative:wght@700;900&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/judas-milky-glass.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="scene" aria-hidden="true">
+    <canvas id="webgl"></canvas>
+    <div class="vignette"></div>
+    <div class="scanlines"></div>
+    <div class="cinema-bars"></div>
+  </div>
+
+  <main id="ui">
+    <header class="topbar judas-milky-glass">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <strong style="letter-spacing:.18em;font-size:12px;display:block">BELENTANI // OMEGA</strong>
+          <span id="hudSubtitle" style="font:500 9px var(--font-mono);color:var(--muted)">THE JUDAS EXPERIENCE · UNIVERSO VIVO OMEGA</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="hud-btn" id="btnLang" type="button">PT</button>
+        <button class="hud-btn" id="btnAtlas" type="button">✧ ATLAS · 64 SECTORES</button>
+        <button class="hud-btn gold" id="btnGallery" type="button">◈ GALERÍA</button>
+        <button class="hud-btn" id="btnShader" type="button">❖ GLSL LAB</button>
+        <button class="hud-btn green" id="btnCli" type="button">&gt;_ CLI</button>
+        <button class="hud-btn" id="btnAudio" type="button">♪ 432 HZ</button>
+      </div>
+    </header>
+
+    <!-- Drawer: Drive Photo Gallery -->
+    <aside id="panelAtlas" class="drawer-panel judas-milky-glass" aria-label="Atlas de sectores">
+      <h2>Atlas OMEGA</h2>
+      <label for="sectorSelect">Sector</label>
+      <select id="sectorSelect"></select>
+      <p id="sectorStatus" role="status"></p>
+    </aside>
+    <p id="webglStatus" role="status" style="padding:1rem">Cargando la escena 3D. Si no aparece, comprueba que tu navegador admita WebGL 2.</p>
+    <aside id="panelGallery" class="drawer-panel judas-milky-glass" aria-label="Galería local">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-family:var(--font-display);font-size:13px">GALERÍA DE ÓRBITA</strong>
+        <label class="hud-btn gold" style="cursor:pointer">
+          + IMPORTAR FOTOS
+          <input id="photoUploadInput" type="file" accept="image/*" multiple hidden />
+        </label>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin:8px 0">
+        Esta edición no publica fotos de Drive. Puedes añadir imágenes locales a la órbita; no se suben a ningún servidor.
+      </p>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </aside>
+
+    <!-- Drawer: Live GLSL Shader Lab -->
+    <aside id="panelShader" class="drawer-panel judas-milky-glass" aria-label="Laboratorio GLSL">
+      <strong style="font-family:var(--font-display);font-size:13px;display:block;margin-bottom:12px">LIVE GLSL 4D SHADER LAB</strong>
+      <label style="display:block;font:11px var(--font-mono);margin-bottom:10px">
+        BIO PULSE / MORPH <input id="slMorph" type="range" min="0" max="2" step="0.05" value="1" style="width:100%" />
+      </label>
+      <label style="display:block;font:11px var(--font-mono);margin-bottom:10px">
+        LIQUID GOLD KINTSUGI <input id="slGold" type="range" min="0" max="3" step="0.05" value="1.4" style="width:100%" />
+      </label>
+      <label style="display:block;font:11px var(--font-mono);margin-bottom:10px">
+        BLOOM INTENSITY <input id="slBloom" type="range" min="0" max="2.5" step="0.05" value="1.15" style="width:100%" />
+      </label>
+      <label class="hud-btn" style="display:inline-block;margin-top:6px">
+        ♪ CARGAR TRACK (WAV/MP3/FLAC)
+        <input id="audioUploadInput" type="file" accept="audio/*" hidden />
+      </label>
+    </aside>
+
+    <!-- Drawer: judas@omega:~$ CLI Terminal -->
+    <aside id="panelCli" class="drawer-panel judas-milky-glass" aria-label="Terminal CLI">
+      <strong style="font-family:var(--font-display);font-size:13px;display:block;margin-bottom:8px;color:var(--term-green)">JUDAS@OMEGA:~$</strong>
+      <div id="cliLog" class="cli-log">
+        [BOOT] BELENTANI OMEGA UNIFIED ENGINE ONLINE.<br/>
+        [DATA] 64 Astrophysical Sectors (12,800 nodes) indexed.<br/>
+        [HINT] Comandos: /help, /432hz, /gold, /sector 1..64, /clear
+      </div>
+      <form id="cliForm" class="cli-input-row">
+        <input id="cliInput" type="text" placeholder="/help" autocomplete="off" />
+        <button class="hud-btn green" type="submit">RUN</button>
+      </form>
+    </aside>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+    import { LANG_ORDER, getStrings } from './core/i18n.js';
+    import { OmegaAudioBus } from './core/audio-bus.js';
+    import { DriveMediaGallery } from './core/media-importer.js';
+    import { UNIVERSE_SECTORS, loadSector } from './data/sector_registry.js';
+
+    const canvas = document.getElementById('webgl');
+    const context = canvas.getContext('webgl2', { antialias: true });
+    const sceneStatus = document.getElementById('webglStatus');
+    if (!context) {
+      sceneStatus.textContent = 'La escena 3D necesita WebGL 2. Prueba en otro navegador o dispositivo.';
+      document.querySelectorAll('.hud-btn').forEach(button => { button.disabled = true; });
+    } else {
+    const renderer = new THREE.WebGLRenderer({ canvas, context });
+    sceneStatus.hidden = true;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x030105, 0.012);
+
+    const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 200);
+    camera.position.set(0, 0.8, 11.5);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 1.15, 0.65, 0.18);
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+
+    // Lights
+    scene.add(new THREE.AmbientLight(0x273142, 0.4));
+    const redLight = new THREE.PointLight(0xff003c, 18, 25);
+    redLight.position.set(0, 1, 3);
+    const goldLight = new THREE.PointLight(0xffd45c, 14, 22);
+    goldLight.position.set(4.5, 2, 3);
+    const cyanLight = new THREE.PointLight(0x65f7ff, 12, 22);
+    cyanLight.position.set(-4.5, 2, 3);
+    scene.add(redLight, goldLight, cyanLight);
+
+    // Living Obsidian + Crimson + Liquid Gold Kintsugi Core
+    const coreUniforms = {
+      uTime: { value: 0 },
+      uMorph: { value: 1.0 },
+      uGold: { value: 1.4 }
+    };
+    const coreMat = new THREE.ShaderMaterial({
+      uniforms: coreUniforms,
+      vertexShader: `
+        uniform float uTime;
+        uniform float uMorph;
+        varying vec3 vNormal;
+        varying vec3 vPos;
+        void main() {
+          vNormal = normalize(normalMatrix * normal);
+          float pulse = sin(position.x * 4.0 + uTime * 1.6) * cos(position.y * 4.0 - uTime * 1.2) * 0.14 * uMorph;
+          vec3 displaced = position + normal * pulse;
+          vPos = displaced;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform float uGold;
+        varying vec3 vNormal;
+        varying vec3 vPos;
+        void main() {
+          vec3 N = normalize(vNormal);
+          float fresnel = pow(1.0 - abs(dot(N, vec3(0.0, 0.0, 1.0))), 2.6);
+          float vein = smoothstep(0.92, 0.99, abs(sin((vPos.x * 6.5 + vPos.y * 5.2 + sin(vPos.z * 4.0 + uTime * 0.5)) * 3.14159)));
+          vec3 obsidian = vec3(0.015, 0.005, 0.012);
+          vec3 crimson = vec3(1.0, 0.0, 0.235) * fresnel * 1.8;
+          vec3 gold = vec3(1.0, 0.83, 0.36) * vein * uGold * 2.4;
+          gl_FragColor = vec4(obsidian + crimson + gold, 1.0);
+        }
+      `
+    });
+    const coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1.65, 5), coreMat);
+    scene.add(coreMesh);
+
+    // Orbital Rings
+    const ring1 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.55, 0.025, 12, 160),
+      new THREE.MeshStandardMaterial({ color: 0xff003c, emissive: 0xff003c, emissiveIntensity: 1.5, metalness: 0.9, roughness: 0.2 })
+    );
+    ring1.rotation.set(0.65, 0.2, 0);
+    const ring2 = new THREE.Mesh(
+      new THREE.TorusGeometry(3.05, 0.02, 12, 160),
+      new THREE.MeshStandardMaterial({ color: 0xffd45c, emissive: 0xffd45c, emissiveIntensity: 1.1, metalness: 0.95, roughness: 0.15 })
+    );
+    ring2.rotation.set(-0.45, 0.4, 0.3);
+    scene.add(ring1, ring2);
+
+    // Load initial astrophysical sector nodes into GPU Points
+    let sectorPoints = null;
+    async function mountSector(idx) {
+      const mod = await loadSector(idx);
+      if (!mod) return;
+      const key = Object.keys(mod).find(k => k.endsWith('_NODES'));
+      const nodes = mod[key] || [];
+      const pos = new Float32Array(nodes.length * 3);
+      const col = new Float32Array(nodes.length * 3);
+      nodes.forEach((n, i) => {
+        pos.set(n.cartesian, i * 3);
+        col.set(n.rgb, i * 3);
+      });
+      if (sectorPoints) { scene.remove(sectorPoints); sectorPoints.geometry.dispose(); sectorPoints.material.dispose(); }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      sectorPoints = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.24, vertexColors: true, transparent: true, opacity: 0.88 }));
+      scene.add(sectorPoints);
+      return nodes.length;
+    }
+    const selector = document.getElementById('sectorSelect');
+    const sectorStatus = document.getElementById('sectorStatus');
+    for (let n = 1; n <= 64; n++) selector.add(new Option(String(n).padStart(2, '0'), String(n)));
+    async function selectSector(n) {
+      selector.disabled = true;
+      sectorStatus.textContent = 'Cargando sector…';
+      try {
+        const count = await mountSector(n - 1);
+        if (typeof count !== 'number') throw new Error('Sector unavailable');
+        selector.value = String(n);
+        sectorStatus.textContent = `Sector ${n} · ${count} nodos`;
+        return count;
+      } catch {
+        sectorStatus.textContent = 'No se pudo cargar el sector.';
+        return null;
+      } finally {
+        selector.disabled = false;
+      }
+    }
+    selector.addEventListener('change', () => selectSector(Number(selector.value)));
+    selectSector(1);
+
+    // Drive Photo Monoliths
+    const gallery = new DriveMediaGallery(scene);
+    gallery.loadManifest().then((items) => {
+      const grid = document.getElementById('galleryGrid');
+      grid.replaceChildren(...items.map(it => {
+        const card = document.createElement('div'); card.className = 'gallery-card';
+        const media = document.createElement(it.src ? 'img' : 'div');
+        if (it.src) { media.src = it.src; media.alt = it.title; media.loading = 'lazy'; }
+        else { media.textContent = 'VISTA ILUSTRADA'; media.style.cssText = 'height:96px;border-radius:8px;display:grid;place-items:center;color:var(--gold)'; }
+        const label = document.createElement('div'); label.textContent = it.title;
+        label.style.cssText = 'font:600 10px var(--font-mono);margin-top:6px';
+        card.append(media,label); return card;
+      }));
+    });
+
+    // Audio Bus
+    const audioBus = new OmegaAudioBus();
+
+    // UI Bindings
+    let langIdx = 0;
+    document.getElementById('btnLang').addEventListener('click', (e) => {
+      langIdx = (langIdx + 1) % LANG_ORDER.length;
+      const lang = LANG_ORDER[langIdx];
+      e.target.textContent = lang.toUpperCase();
+      document.getElementById('hudSubtitle').textContent = getStrings(lang).subtitle;
+    });
+
+    const toggleDrawer = (id) => {
+      document.querySelectorAll('.drawer-panel').forEach(p => {
+        if (p.id === id) p.classList.toggle('open');
+        else p.classList.remove('open');
+      });
+    };
+    document.getElementById('btnAtlas').addEventListener('click', () => toggleDrawer('panelAtlas'));
+    document.getElementById('btnGallery').addEventListener('click', () => toggleDrawer('panelGallery'));
+    document.getElementById('btnShader').addEventListener('click', () => toggleDrawer('panelShader'));
+    document.getElementById('btnCli').addEventListener('click', () => toggleDrawer('panelCli'));
+    document.getElementById('btnAudio').addEventListener('click', (e) => {
+      const on = audioBus.toggle432Drone();
+      e.target.classList.toggle('active', on);
+    });
+
+    document.getElementById('photoUploadInput').addEventListener('change', (e) => {
+      gallery.addLocalFiles(e.target.files);
+    });
+    document.getElementById('audioUploadInput').addEventListener('change', (e) => {
+      if (e.target.files[0]) audioBus.loadAudioFile(e.target.files[0]);
+    });
+    document.getElementById('slMorph').addEventListener('input', (e) => { coreUniforms.uMorph.value = parseFloat(e.target.value); });
+    document.getElementById('slGold').addEventListener('input', (e) => { coreUniforms.uGold.value = parseFloat(e.target.value); });
+    document.getElementById('slBloom').addEventListener('input', (e) => { bloomPass.strength = parseFloat(e.target.value); });
+
+    // CLI Terminal
+    const cliLog = document.getElementById('cliLog');
+    const logLine = (msg) => {
+      const row = document.createElement('div');
+      row.textContent = msg;
+      cliLog.append(row);
+      cliLog.scrollTop = cliLog.scrollHeight;
+    };
+    document.getElementById('cliForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('cliInput');
+      const cmd = input.value.trim();
+      input.value = '';
+      if (!cmd) return;
+      logLine(`> ${cmd}`);
+      if (cmd === '/help') logLine('Comandos: /432hz · /gold · /sector [1-64] · /clear');
+      else if (cmd === '/432hz') { const on = audioBus.toggle432Drone(); logLine(`432 Hz Drone: ${on ? 'ON' : 'OFF'}`); }
+      else if (cmd === '/gold') { coreUniforms.uGold.value = 2.6; logLine('Liquid Gold Kintsugi boosted to 2.6'); }
+      else if (/^\/sector(?:\s|$)/.test(cmd)) {
+        const n = Number(cmd.split(/\s+/)[1] || '1');
+        if (!Number.isInteger(n) || n < 1 || n > 64) { logLine('Sector válido: 1–64'); return; }
+        if (selector.disabled) { logLine('Espera a que termine el sector actual.'); return; }
+        const count = await selectSector(n);
+        logLine(count === null ? 'Sector no disponible.' : `Sector ${n}: ${count} nodos`);
+      } else if (cmd === '/clear') cliLog.replaceChildren();
+      else logLine('Comando desconocido. Usa /help');
+    });
+
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+      composer.setSize(innerWidth, innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      const energy = audioBus.getEnergy();
+      coreUniforms.uTime.value = t;
+      coreMesh.rotation.y = t * 0.16;
+      ring1.rotation.z = t * 0.22;
+      ring2.rotation.z = -t * 0.15;
+      if (sectorPoints) sectorPoints.rotation.y = t * 0.02;
+      gallery.update(t);
+      if (energy.bass > 0.05) {
+        coreMesh.scale.setScalar(1 + energy.bass * 0.22);
+      }
+      controls.update();
+      composer.render();
+    }
+    animate();
+    }
+  </script>
+</body>
+</html>
