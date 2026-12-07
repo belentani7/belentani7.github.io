@@ -1,0 +1,33 @@
+{
+  "platform": "belentani-school-unificado",
+  "cursos": [
+    {
+      "id": "clases-365-dias",
+      "titulo": "365 clases diarias — LOMLOE 3.º ESO",
+      "nivel": "3.º ESO",
+      "horas": 1460,
+      "url": "index.html"
+    },
+    {
+      "id": "puente-pt-es-ca",
+      "titulo": "Puente lingüístico portugués → español → catalán",
+      "nivel": "A1–B2",
+      "horas": 40,
+      "url": "index.html"
+    },
+    {
+      "id": "arcade-500-minijuegos",
+      "titulo": "Arcade educativo — 500 minijuegos",
+      "nivel": "Todos los niveles",
+      "horas": 0,
+      "url": "index.html"
+    },
+    {
+      "id": "laboratorio-python",
+      "titulo": "Laboratorio de Python",
+      "nivel": "Principiante",
+      "horas": 20,
+      "url": "index.html"
+    }
+  ]
+}

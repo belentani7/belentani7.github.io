@@ -1,0 +1,111 @@
+{
+  "recovered": [
+    {
+      "file": "immersive-portal/js/02-scroll.js",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\js\\02-scroll.js",
+      "sha256": "e154c77528af0b91cafe0215b3bc17b1f96473343a2602da9181976b786caf9a"
+    },
+    {
+      "file": "immersive-portal/js/11-unified.js",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\js\\11-unified.js",
+      "sha256": "73683764cfdce8bc0c1d4a7d5b3b99a5f3adfaa2ef84945d30a275be0d4a7316"
+    },
+    {
+      "file": "immersive-portal/js/05-audio.js",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\js\\05-audio.js",
+      "sha256": "6613f711f3278d6ce13d09668103aa67352f7a44a84423c141ea6648dd2d9c2a"
+    },
+    {
+      "file": "immersive-portal/js/09-terminal.js",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\js\\09-terminal.js",
+      "sha256": "39cafe1853a9e908c6bd5e5550b421d56d6358aa056603fa64c12d7018536b1b"
+    },
+    {
+      "file": "immersive-portal/js/10-v13.js",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\js\\10-v13.js",
+      "sha256": "e5cdee667767849e2109bc842598ce3d7aa37d520df2c7fcd83f430ca61e104c"
+    },
+    {
+      "file": "immersive-portal/js/04-matrix.js",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\js\\04-matrix.js",
+      "sha256": "6d80d9ea61faa6a1ce5e568496a7071a962f7165342854b75b15ea07f7902ebb"
+    },
+    {
+      "file": "immersive-portal/js/12-hero-media.js",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\js\\12-hero-media.js",
+      "sha256": "2fdfd0f2296df2b59160bea9f8213d0ba63b42856e911c421667dabfce833cc9"
+    },
+    {
+      "file": "immersive-portal/js/07-portal.js",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\js\\07-portal.js",
+      "sha256": "1a6302fbbc215479c235605033e03d51ebcb5d263083190364b61f6d42677b43"
+    },
+    {
+      "file": "immersive-portal/js/08-content.js",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\js\\08-content.js",
+      "sha256": "ee519cf8f2ac2be78d343dcb3fdf98a097ff8b2f37814d906ad4714f521803d3"
+    },
+    {
+      "file": "immersive-portal/js/sw-register.js",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\js\\sw-register.js",
+      "sha256": "90a848665f1c2f646a3f64fa2f6cbbec819a633bb228532bf892112483db7bb0"
+    },
+    {
+      "file": "immersive-portal/js/01-boot.js",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\js\\01-boot.js",
+      "sha256": "e5505ed0b2f91cd2f3a171008e72a3c8e9c33c346b5aca9eb304645bf452e89b"
+    },
+    {
+      "file": "immersive-portal/css/main.css",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\css\\main.css",
+      "sha256": "170238ae646e267523095e9f42b397c51ea97ebab914dc77795933c224579d73"
+    },
+    {
+      "file": "immersive-portal/js/03-webgl.js",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\js\\03-webgl.js",
+      "sha256": "ee0ba2b080ea022d88916152665ab449ba9cdd3707949a27a54e6258fcd81716"
+    },
+    {
+      "file": "immersive-portal/js/06-ai.js",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\js\\06-ai.js",
+      "sha256": "3ced96242be3dd38302edfdf99a5072f4058d8c2a91a03ca60b4a55b35be1e1b"
+    },
+    {
+      "file": "omega-live-baseline/js/18-singularity-hero.js",
+      "original": "C:\\Users\\USER\\Documents\\BELENTANI-CODER-WORKSPACE\\canonical-projects\\belentani_omega-live\\js\\18-singularity-hero.js",
+      "sha256": "4e448ff2639bd4eab0f2f12f5b03b85d1a310d6c9daf88ecf012d88f673d6f09"
+    }
+  ],
+  "relative_asset_path_fixes": [
+    {
+      "file": "nexus-void-mirror/index.html",
+      "url": "/static/js/badge.js",
+      "sha256_before": "fa82a4a660b30db6e9a85f1122ac86c7feafe546754b2ff8fc3bddb66183052d"
+    },
+    {
+      "file": "nexus-void-mirror/index.html",
+      "url": "/assets/index-WjkkWfRK.js",
+      "sha256_before": "fa82a4a660b30db6e9a85f1122ac86c7feafe546754b2ff8fc3bddb66183052d"
+    },
+    {
+      "file": "nexus-void-mirror/index.html",
+      "url": "/assets/index-5ipB8RRJ.css",
+      "sha256_before": "fa82a4a660b30db6e9a85f1122ac86c7feafe546754b2ff8fc3bddb66183052d"
+    },
+    {
+      "file": "galaxia-omega/index.html",
+      "url": "/assets/react-runtime-BDaWAkR8.js",
+      "sha256_before": "2643b811db58cb90299d72060b624ca6c9756f01e433eb96a3b75b7862618c90"
+    },
+    {
+      "file": "galaxia-omega/index.html",
+      "url": "/assets/index-B6W806Uc.js",
+      "sha256_before": "2643b811db58cb90299d72060b624ca6c9756f01e433eb96a3b75b7862618c90"
+    },
+    {
+      "file": "galaxia-omega/index.html",
+      "url": "/assets/index-CTvpNv3y.css",
+      "sha256_before": "2643b811db58cb90299d72060b624ca6c9756f01e433eb96a3b75b7862618c90"
+    }
+  ]
+}

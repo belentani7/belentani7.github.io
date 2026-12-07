@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="es">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#060608">
+ <meta name="description" content="BELENTANI OPEN STUDIO — herramientas locales y gratuitas para decisiones profesionales, empleabilidad, archivos y creación musical/visual.">
+ <meta property="og:title" content="BELENTANI · OPEN STUDIO">
+ <meta property="og:description" content="Real tools. Clear evidence. Human expression. Browser-first and private by design.">
+ <meta property="og:type" content="website">
+ 
+ 
+ <style>
+:root{color-scheme:dark;--bg:#060608;--bg2:#0c0c10;--panel:#0d0e12;--panel2:#121217;--text:#f0f0f4;--muted:#858590;--subtle:#575762;--border:rgba(236,236,255,.11);--bright-border:rgba(236,236,255,.22);--ice:#f5f6ff;--violet:#cbc5eb;--accent:#ccc7f4;--radius:4px;--max:1500px;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-synthesis:none}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}::selection{background:#c9c5e4;color:#111}a{color:inherit;text-decoration:none}button,select,input,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button,input,select,textarea{accent-color:var(--accent)}:focus-visible{outline:2px solid #e0d7ff;outline-offset:3px}button:focus-visible,a:focus-visible{z-index:5}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}p{line-height:1.68}.skip-link{position:absolute;top:-80px;left:16px;padding:12px 20px;background:#fff;color:#111;z-index:60}.skip-link:focus{top:10px}
+#lightfield{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}#lightfield span{position:absolute;width:46vw;height:46vw;border-radius:50%;filter:blur(120px);opacity:.08;mix-blend-mode:screen;animation:breathe 15s ease-in-out infinite alternate}#lightfield span:first-child{top:7%;left:24%;background:#c8c9f5}#lightfield span:nth-child(2){top:32%;right:-25%;background:#928bc6;animation-delay:2s}#lightfield span:last-child{bottom:-48%;left:-16%;background:#bdc5de;animation-delay:5s}@keyframes breathe{from{transform:scale(.88);opacity:.03}to{transform:scale(1.08);opacity:.095}}
+.global-head{height:86px;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:0 clamp(22px,4.5vw,94px);border-bottom:1px solid var(--border);background:rgba(6,6,8,.85);backdrop-filter:blur(26px);position:sticky;top:0;z-index:30}.brand{display:flex;align-items:center;gap:13px;white-space:nowrap}.brand-mark{font-size:41px;font-weight:800;letter-spacing:-.15em;line-height:1;padding-right:10px}.brand-dot,.footer-brand strong span{color:var(--accent)}.brand-words{font-size:12px;letter-spacing:.17em;font-weight:750}.brand-words small{font-size:10px;font-weight:500;color:var(--muted);letter-spacing:.04em}.topnav{display:flex;align-items:center;gap:clamp(15px,2.8vw,54px)}.topnav a{font-size:12px;letter-spacing:.04em;color:#a2a2aa;transition:color .2s}.topnav a:hover,.topnav a[aria-current="page"]{color:white}.topnav a[aria-current="page"]:after{content:'';display:block;height:1px;background:var(--accent);margin-top:8px}.head-actions{display:flex;align-items:center;gap:12px}.lang-label{font-size:9px;font-weight:750;color:var(--muted);letter-spacing:.22em}.head-actions select{border:0;background:transparent;color:white;padding:9px 12px 9px 3px;font-size:12px;min-width:51px}.head-actions select option{background:#111}.icon-button{border:1px solid var(--border);background:transparent;width:39px;height:39px;display:inline-grid;place-items:center;color:#e8e7ed;border-radius:50%}.icon-button:hover{border-color:#bbb9d0;background:#17151e}
+.page{display:none}.page.visible{display:block;animation:enter .45s ease both}@keyframes enter{from{opacity:.4;transform:translateY(10px)}to{opacity:1;transform:none}}.landing{max-width:var(--max);margin:0 auto;padding:0 clamp(22px,4.5vw,94px)}.hero-grid{min-height:min(830px,calc(100vh - 86px));display:grid;grid-template-columns:minmax(0,1.18fr) minmax(360px,.82fr);align-items:center;gap:6vw;padding:65px 0 72px}.hero-copy{position:relative;z-index:2}.eyebrow,.micro,.technical-small,.code-id{font-family:'SFMono-Regular',Consolas,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}.eyebrow{display:flex;align-items:center;gap:14px;color:#a9a8b1;font-size:10px}.live-dot{display:inline-block;width:7px;height:7px;border-radius:100%;background:#e1e0f2;box-shadow:0 0 14px #aaa7e1;flex:0 0 auto}.code-id{color:#595a64;margin-left:12px}.hero-copy h1,.workspace-head h1{font-size:clamp(72px,9vw,152px);line-height:.86;letter-spacing:-.105em;font-weight:680;margin:42px 0 29px;white-space:nowrap}.hero-copy h1 em,.workspace-head h1 em{font-style:normal;font-weight:270;color:#c7c6ce;letter-spacing:-.09em}.title-star{font-size:clamp(30px,3vw,60px);vertical-align:top;display:inline-block;margin-left:15px;font-weight:250;color:#aaa4d1;animation:starRotate 60s linear infinite}@keyframes starRotate{to{transform:rotate(360deg)}}.hero-sub{font-size:clamp(23px,2.1vw,33px);font-weight:320;line-height:1.2;letter-spacing:-.05em;max-width:660px;margin:0 0 19px}.hero-description{font-size:14px;color:#9998a2;max-width:540px;line-height:1.8}.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:25px;margin-top:35px}.button{display:inline-flex;align-items:center;justify-content:center;gap:24px;border:1px solid var(--bright-border);border-radius:3px;min-height:46px;padding:12px 20px;white-space:normal;text-align:left;font-size:12px;letter-spacing:.015em;font-weight:620;transition:transform .2s,border .2s,background .2s;max-width:100%}.button:hover{transform:translateY(-1px);border-color:#d3ccef}.button:active{transform:translateY(0)}.button.prime{background:#ededf1;color:#121218;border-color:#ededf1}.button.prime:hover{background:#d4cfed}.button.secondary{background:#16161c;color:#f2f0f8}.button.subtle{background:transparent;border-color:transparent;color:#bdb9cd}.technical-small{display:inline-flex;align-items:center;gap:9px;color:#777784;font-size:9px;line-height:1.5}.ring{height:10px;width:10px;border:1px solid #cecae7;border-radius:100%;box-shadow:0 0 10px #b0a8e94a}.founder-caption{display:grid;align-items:center;justify-items:start;gap:6px;margin-top:105px;color:#777680;font:9px/1.5 Consolas,monospace;letter-spacing:.16em}.founder-caption strong{color:#c4c3ca;font-weight:600}.founder-caption span{color:#777680}
+.hero-art{height:590px;position:relative;display:grid;place-items:center;overflow:visible;transform:translateX(-12px)}.hero-art::before{content:'';width:570px;max-width:130%;height:570px;border-radius:50%;position:absolute;background:radial-gradient(ellipse,#c0bcda26 0%,#c5c7f108 25%,transparent 68%);filter:blur(22px)}.orbit{position:absolute;width:clamp(300px,34vw,540px);height:clamp(300px,34vw,540px);border-radius:50%;border:1px solid rgba(206,211,248,.1);transform:rotateX(35deg) rotate(23deg)}.orbit-b{width:clamp(245px,27vw,410px);height:clamp(245px,27vw,410px);border-color:rgba(199,200,220,.3);transform:rotateY(66deg) rotateZ(-38deg);box-shadow:0 0 80px #9b96bf09}.orbit-c{width:clamp(210px,22vw,350px);height:clamp(210px,22vw,350px);border-color:rgba(204,204,230,.2);transform:rotateY(-65deg) rotateZ(12deg)}.orb-core{width:clamp(185px,20vw,308px);aspect-ratio:1;border-radius:100%;position:relative;background:radial-gradient(circle at 36% 27%,#ffffff 0%,#e0e0e8 9%,#a6a9ba 18%,#6f6f82 28%,#202129 53%,#0e0f17 69%,#d8d5e6 82%,#0d0d14 91%);box-shadow:inset -25px -28px 46px #050507ef,inset 14px 15px 30px #ffffff31,0 0 90px #bbb8e62c,0 0 240px #c6c3e811;animation:float 10s ease-in-out infinite}.orb-core::after{content:'';position:absolute;inset:1%;border-radius:50%;border:1px solid rgba(231,230,245,.4);box-shadow:0 0 28px #ffffff35}.orb-core i{position:absolute;top:17%;left:22%;width:27%;height:14%;border-radius:50%;background:#f9f9ff9c;filter:blur(21px);transform:rotate(-35deg)}@keyframes float{50%{transform:translateY(-13px)}}.art-caption{position:absolute;font:9px Consolas,monospace;letter-spacing:.18em;color:#7f7e8b}.art-caption.one{left:2%;top:18%}.art-caption.two{right:-2%;top:40%}.art-caption.three{left:10%;bottom:20%}.orb-caption{position:absolute;bottom:0;font:9px Consolas,monospace;letter-spacing:.25em;color:#777583}.ticker{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:23px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font:10px Consolas,monospace;color:#a9a8b2;letter-spacing:.12em;white-space:nowrap;overflow:hidden}.tick-divider{color:#9d96c2}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:96px 0 28px}.micro{color:#8e8d9a;font-size:10px;line-height:1.5}.section-head h2{font-size:clamp(27px,3.2vw,45px);font-weight:360;letter-spacing:-.05em;max-width:620px;line-height:1.14;margin:17px 0 0}.grid-rule{font-size:23px;color:#5b566b;letter-spacing:.5em}.pathways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border)}.pathway{padding:36px;min-height:360px;border-right:1px solid var(--border);display:flex;flex-direction:column;transition:background .3s;position:relative;overflow:hidden}.pathway:last-child{border-right:0}.pathway:hover{background:#14141c}.pathway:hover:before{opacity:1}.pathway:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,#b7afec0c,transparent 60%);opacity:0;transition:opacity .25s}.path-index{font:10px Consolas,monospace;letter-spacing:.14em;color:#8d8c9b}.path-icon{font-size:66px;margin:26px 0 10px;color:#cecadf;font-weight:200}.pathway h3{font-size:21px;letter-spacing:-.02em;font-weight:500;margin:3px 0 8px}.pathway p{color:#92909e;font-size:13px;max-width:290px}.path-link{font:10px Consolas,monospace;letter-spacing:.09em;margin-top:auto;color:#d0cce7}.principles{display:grid;grid-template-columns:1fr .6fr;gap:10%;align-items:end;padding:130px 0 120px}.principles h2{font-size:clamp(45px,6.3vw,91px);letter-spacing:-.075em;line-height:.95;font-weight:580;margin:28px 0 0}.principles h2 i{font-style:normal;color:#9d9ca9;font-weight:280}.principles p{color:#a7a4ae;font-size:16px;max-width:470px;line-height:1.9}
+.workspace{padding:0 clamp(22px,4.5vw,94px) 110px;max-width:var(--max);margin:0 auto}.workspace-head{padding:93px 0 71px;border-bottom:1px solid var(--border);margin-bottom:34px}.workspace-head h1{font-size:clamp(65px,8vw,130px);margin:34px 0 25px;line-height:.88}.workspace-head>p{color:#a4a2ac;font-size:15px;max-width:620px}.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}.tool-panel{border:1px solid var(--border);background:linear-gradient(150deg,#111116ed,#0b0b0fe8);padding:clamp(20px,2.5vw,40px);min-width:0;box-shadow:0 12px 65px #00000028}.tool-panel>header{display:flex;align-items:center;justify-content:space-between;gap:15px}.tool-panel h2{font-size:clamp(24px,2vw,31px);font-weight:440;letter-spacing:-.05em;line-height:1.1;margin:12px 0 0}.tool-panel>p{font-size:13px;line-height:1.8;color:#91909c;margin:19px 0 25px;max-width:580px}.chip{border:1px solid #464453;color:#aaa6c1;font:9px Consolas,monospace;padding:8px 9px;letter-spacing:.06em;white-space:nowrap}.fields{display:grid;gap:15px}.fields label,.field,.tool-panel .dual>label{display:flex;flex-direction:column;gap:8px;color:#b9b8c3;font-size:11px;letter-spacing:.02em}.fields input,.fields textarea,.fields select,.field textarea,.tool-panel .dual select,.tool-panel .dual input{width:100%;border:1px solid #2b2b35;background:#121218;color:#f2f0f9;border-radius:2px;padding:12px 13px;outline:none;font-size:12px;line-height:1.5;letter-spacing:normal}.fields input:focus,.fields textarea:focus,.fields select:focus,.field textarea:focus,.tool-panel .dual select:focus,.tool-panel .dual input:focus{border-color:#c2bdd5}.fields textarea,.field textarea{resize:vertical;min-height:70px}.fields input::placeholder,.fields textarea::placeholder,.field textarea::placeholder{color:#61616d}.fields select option,.tool-panel select option{color:#f2f2f2;background:#101018}.fields .button{justify-content:space-between;margin-top:3px}.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tool-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}.tool-actions .button{min-height:38px;padding:10px 13px;font-size:11px}.result-box{margin-top:23px;padding-top:20px;border-top:1px solid var(--border)}.result-box>label{display:block;font-size:11px;color:#bcbac6;margin-bottom:9px}.result-box>textarea{width:100%;max-width:100%;background:#0a0b0f;border:1px solid var(--border);border-radius:2px;color:#ededf4;padding:16px;font:12px/1.65 Consolas,monospace;resize:vertical}.result-box>.button{margin-top:10px}.hint{display:block;color:#777681;line-height:1.6;font-size:10px;margin-top:16px}.source-banner{border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:43px;padding:21px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;font:9px/1.5 Consolas,monospace;letter-spacing:.1em;color:#767380}.source-banner span{color:#b7b5c1;letter-spacing:0;text-align:right}.ledger-status{display:flex;justify-content:space-between;gap:10px;padding:14px;background:#15151b;margin-bottom:21px;font:10px Consolas,monospace;color:#aaa6bb}.ledger-status .okay{color:#b6efc8}.ledger-status .broken{color:#ffaba6}.ledger-items{max-height:400px;overflow:auto;margin-top:22px}.ledger-row{padding:15px 0;border-bottom:1px solid var(--border);display:grid;gap:7px}.ledger-row .ledger-meta{font:10px Consolas,monospace;color:#9c98aa;display:flex;justify-content:space-between;gap:10px}.ledger-row strong{font-size:13px;font-weight:560}.ledger-row p{font-size:11px;line-height:1.6;color:#85838d;margin:0}.ledger-row code{font-size:10px;color:#a5a0b6;overflow-wrap:anywhere}.job-list{max-height:410px;overflow:auto;margin-top:25px}.job-row{display:grid;grid-template-columns:1fr auto;gap:8px;border-bottom:1px solid var(--border);padding:15px 0;align-items:center}.job-row strong{display:block;font-size:13px;font-weight:540}.job-row small{display:block;color:#878691;margin-top:6px}.job-row button{background:transparent;border:1px solid #34333b;color:#c4c1cf;min-height:30px;min-width:30px}.job-state{display:inline-block;margin-top:7px;border:1px solid #3d394a;padding:4px 8px;font-size:10px;color:#aba4cc}.cv-preview{background:#fafafa;color:#17171b;padding:32px;max-width:620px;margin:17px auto;font-family:Arial,sans-serif;word-wrap:break-word}.cv-preview h3{font-size:28px;letter-spacing:-.04em;margin:0}.cv-preview h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #cacaca;padding-bottom:5px;margin-top:22px}.cv-preview p{font-size:12px;white-space:pre-wrap;line-height:1.7}.cv-preview .cv-meta{color:#555}.dropzone{display:flex;flex-direction:column;gap:12px;padding:32px 20px;text-align:center;align-items:center;justify-content:center;border:1px dashed #595662;background:#18181e;color:#e3dfef;font-size:12px;cursor:pointer;margin:17px 0}.dropzone input{max-width:100%;font-size:10px}.check-row{margin:18px 0}.check-row label.check{flex-direction:row;align-items:center;color:#acaab5;line-height:1.45}.text-stats{font:11px Consolas,monospace;color:#a2a0aa;margin:15px 0}.field textarea{display:block;margin-top:8px}.hash-output{display:block;background:#0b0b10;color:#c9c2e4;border:1px solid var(--border);margin:16px 0;padding:15px;min-height:62px;overflow-wrap:anywhere;font:11px/1.7 Consolas,monospace}.image-result{margin-top:22px}.image-result img{width:100%;max-width:470px;height:auto;aspect-ratio:1;object-fit:contain;border:1px solid var(--border);background:#09090c}.image-result .tool-actions{justify-content:space-between;color:#bab6c5;font:10px Consolas,monospace}.tempo-screen{background:#0b0b10;border:1px solid #24232d;display:flex;flex-direction:column;align-items:center;padding:36px 15px;margin:22px 0 24px}.tempo-screen #tempo-display{font-size:clamp(84px,8vw,126px);line-height:1;font-weight:250;letter-spacing:-.1em;font-variant-numeric:tabular-nums}.tempo-screen>span:last-child{font:10px Consolas,monospace;color:#9791b0;letter-spacing:.2em;margin-top:20px}.tempo-control{display:flex;align-items:center;gap:15px}.tempo-control input[type=range]{flex:1;min-width:40px}.tempo-control input[type=number]{max-width:85px;padding:9px;background:#13131b;color:white;border:1px solid #484453}.beat-lamps{display:flex;justify-content:center;gap:15px;margin:24px 0}.beat-lamps i{width:9px;height:9px;border-radius:50%;background:#434250;transition:background .07s,box-shadow .07s}.beat-lamps i.on{background:#e8e3ff;box-shadow:0 0 17px #dcd5ff}
+footer{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:25px;padding:45px clamp(22px,4.5vw,94px);border-top:1px solid var(--border)}.footer-brand{display:flex;align-items:center;gap:15px}.footer-brand strong{font-size:38px;letter-spacing:-.17em;padding-right:9px}.footer-brand>span{font-size:10px;line-height:1.7;letter-spacing:.14em}.footer-brand small{color:#898694;font-size:9px}.footer-meta{display:flex;flex-direction:column;gap:10px;font:9px Consolas,monospace;color:#777580;text-align:center}.footer-links{display:flex;flex-direction:column;gap:9px}.footer-links a,.footer-links button{border:0;background:transparent;color:#c8c2d5;font:9px Consolas,monospace;text-align:right;letter-spacing:.06em;padding:0}.footer-links a:hover,.footer-links button:hover{color:#fff}.privacy-dialog{border:1px solid #55515e;background:#111116;color:#f3f1fa;padding:28px;width:min(570px,calc(100% - 24px));box-shadow:0 30px 130px #000}.privacy-dialog::backdrop{background:#000c;backdrop-filter:blur(5px)}.privacy-dialog h2{font-weight:340;font-size:38px;letter-spacing:-.05em}.privacy-dialog p{color:#acabb7;font-size:13px}.dialog-head{display:flex;align-items:center;justify-content:space-between}.dialog-head .icon-button{border:0;font-size:20px}.toast{position:fixed;bottom:25px;right:25px;z-index:70;background:#ebeaf0;color:#15151a;padding:15px 20px;font-size:12px;box-shadow:0 10px 40px #0009;transform:translateY(20px);opacity:0;transition:.25s;pointer-events:none;max-width:calc(100vw - 50px)}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1100px){.topnav{gap:18px}.brand-words small{display:none}.hero-grid{grid-template-columns:1.1fr .8fr;gap:0}.hero-copy h1{font-size:clamp(67px,9.1vw,110px)}.hero-art{transform:none;height:480px}.orbit{width:350px;height:350px}.orb-core{width:220px}.art-caption.two{right:-4%}.pathway{padding:22px}.workspace-head h1{font-size:90px}}
+@media(max-width:800px){.global-head{height:auto;min-height:68px;padding:13px 22px;gap:10px;flex-wrap:wrap}.brand-words{font-size:10px}.brand-mark{font-size:32px}.topnav{order:3;width:100%;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid var(--border)}.topnav a{font-size:10px}.head-actions{margin-left:auto}.hero-grid{grid-template-columns:1fr;gap:10px;min-height:0;padding:66px 0 45px}.hero-copy h1{font-size:clamp(64px,12vw,110px);margin:38px 0 23px}.hero-art{height:330px;max-width:100%;order:-1;display:none}.founder-caption{margin-top:55px}.ticker{justify-content:flex-start;gap:20px}.pathways{grid-template-columns:1fr}.pathway{min-height:235px;border-right:0;border-bottom:1px solid var(--border)}.pathway:last-child{border-bottom:0}.path-icon{font-size:40px;margin:13px 0}.pathway h3{font-size:19px}.pathway p{margin:5px 0 18px}.path-link{margin-top:auto}.section-head{margin-top:65px}.principles{grid-template-columns:1fr;gap:16px;padding:90px 0}.principles h2{font-size:clamp(50px,9vw,83px)}.principles p{font-size:14px}.workspace-head{padding:70px 0 40px}.workspace-head h1{font-size:clamp(58px,11vw,92px)}.tool-grid{grid-template-columns:1fr}.tool-panel{padding:25px}.source-banner{flex-direction:column;align-items:flex-start}.source-banner span{text-align:left}footer{flex-wrap:wrap;gap:25px}.footer-meta{text-align:left}}
+@media(max-width:460px){.hero-copy h1{font-size:clamp(52px,13vw,66px);white-space:normal}.hero-sub{font-size:23px}.title-star{font-size:26px;margin-left:5px}.workspace-head h1{font-size:clamp(52px,11vw,62px);white-space:normal}.eyebrow{font-size:9px}.code-id{display:none}.dual{grid-template-columns:1fr;gap:15px}.tool-panel>header{align-items:flex-start}.chip{font-size:8px;padding:7px}.tool-actions{gap:7px}.tool-actions .button{flex:1;justify-content:center}.topnav a{font-size:9px}.cv-preview{padding:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{.global-head,.landing,.tool-actions,footer,.workspace-head,.fields,.source-banner,.tool-panel>header,.tool-panel>p,.tool-panel .hint,.ledger-status,.ledger-items,.result-box>label,body>*:not(main){display:none!important}body{background:white;color:#111}.workspace,.tool-grid,.tool-panel,.cv-preview{padding:0!important;margin:0!important;display:block!important;border:0!important;box-shadow:none!important;background:white!important}.tool-panel:not(:has(#cv-preview)){display:none!important}.result-box{display:block!important}.cv-preview{color:#111!important;max-width:none!important}.page:not(#page-social){display:none!important}#cv-preview{display:block!important}#page-social{display:block!important}#cv-result{display:block!important}}
+
+/* v2: domain recovery and portable application management. */
+.goldmine-panel{grid-column:1/-1}.goldmine-panel .fields{max-width:850px}.goldmine-panel strong{font-weight:650}.audit-metrics{background:#161620;color:#d5d2e5;padding:15px;margin:12px 0 15px;border:1px solid var(--border);font:11px/1.8 Consolas,monospace}.audit-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0;max-height:600px;overflow:auto}.audit-row{padding:16px;background:#111116;border:1px solid #32313c;min-width:0}.audit-row-head{display:flex;align-items:start;justify-content:space-between;gap:14px}.audit-row-head strong{overflow-wrap:anywhere;font-size:13px}.audit-row-head span{font:10px Consolas,monospace;color:#ada6ca;text-align:right}.audit-row p{margin:10px 0 4px;font-size:12px}.audit-row small{font-size:10px;color:#aaa6b9;line-height:1.6}.goldmine-panel .field textarea{width:100%;background:#111117;color:#f2efff;border:1px solid var(--border);padding:14px}.goldmine-panel select,#job-filter,.image-aspect-label select{display:block;width:100%;background:#101017;color:#ececf2;border:1px solid #484352;padding:12px;margin-top:10px}.image-aspect-label{display:block;margin-top:14px;color:#d3d1dc;font-size:12px}.job-edit{display:inline-flex;gap:9px;align-items:center;color:#aca7bb;font-size:11px;margin-top:12px}.job-edit select{padding:6px 8px;background:#191821;color:#e6e1f6;border:1px solid #494451;font-size:12px}.footer-import{display:block;color:#c8c2d5;font:9px Consolas,monospace;text-align:right;letter-spacing:.06em;cursor:pointer}.footer-import:hover{color:#fff}.image-result img{aspect-ratio:auto;max-height:580px}@media(max-width:750px){.audit-list{grid-template-columns:1fr}.goldmine-panel{grid-column:auto}}
+
+</style>
+ <title>BELENTANI / Open Studio — Useful by design</title>
+ <script type="module">
+/* core */
+/* Pure functions shared by features and unit tests. No network dependencies. */
+const esc=(value='')=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const slug=(value='')=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,64)||'untitled';
+function downloadBlob(data,filename,type='application/octet-stream'){
+  const blob=data instanceof Blob?data:new Blob([data],{type});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function cleanedText(text,{stripTimestamp=false,joinLines=false}={}){
+  let t=String(text).replace(/\r\n?/g,'\n').replace(/[\t ]+$/gm,'').replace(/\n{3,}/g,'\n\n').trim();
+  if(stripTimestamp)t=t.replace(/^(?:\[?\d{1,2}:\d{2}(?::\d{2})?\]?\s*[-–]?\s*)/gm,'');
+  if(joinLines)t=t.replace(/([^.!?:;\n])\n(?!\n)([\p{Ll}\p{Lu}])/gu,'$1 $2');
+  return t;
+}
+const countWords=text=>(String(text).trim().match(/\S+/g)||[]).length;
+const sizeLabel=bytes=>bytes<1024?bytes+' B':bytes<1048576?(bytes/1024).toFixed(1)+' KB':(bytes/1048576).toFixed(2)+' MB';
+function vttToSrt(source){
+  let s=String(source).replace(/^\uFEFF/,'').replace(/\r/g,'').trim();s=s.replace(/^WEBVTT[^\n]*\n+/i,'');
+  s=s.replace(/^NOTE(?:[^\n]*\n(?:[^\n]*\n)*)?/gm,'');
+  const blocks=s.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);let i=0;const out=[];
+  for(const b of blocks){const lines=b.split('\n');const ix=lines.findIndex(l=>l.includes('-->'));if(ix<0)continue;
+    const time=lines[ix].replace(/(\d\d:\d\d:\d\d|\d\d:\d\d)\.(\d\d\d)/g,(_,t,ms)=>(t.split(':').length===2?'00:':'')+t+','+ms).replace(/\s+(?:align|position|size|line|vertical):\S+/g,'');
+    out.push(`${++i}\n${time}\n${lines.slice(ix+1).join('\n')}`);
+  }
+  return out.join('\n\n')+(out.length?'\n':'');
+}
+function srtToVtt(source){
+  const s=String(source).replace(/^\uFEFF/,'').replace(/\r/g,'').trim();const blocks=s.split(/\n\s*\n/);const out=['WEBVTT'];
+  for(const b of blocks){const l=b.split('\n');const ix=l.findIndex(x=>x.includes('-->'));if(ix<0)continue;
+    out.push(`${l[ix].replace(/(\d\d:\d\d:\d\d),(\d\d\d)/g,'$1.$2')}\n${l.slice(ix+1).join('\n')}`);
+  }
+  return out.join('\n\n')+'\n';
+}
+function formatTime(d){const z=n=>String(n).padStart(2,'0');return `${d.getUTCFullYear()}${z(d.getUTCMonth()+1)}${z(d.getUTCDate())}T${z(d.getUTCHours())}${z(d.getUTCMinutes())}${z(d.getUTCSeconds())}Z`}
+function icsEscape(s){return String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
+function createICS(title,date,description='',daysAhead=[-14,-7,-1,0,7]){
+  const release=new Date(date+'T12:00:00Z');if(!Number.isFinite(release.getTime()))throw new Error('Invalid date');
+  const items=daysAhead.map((offset)=>{const start=new Date(release.getTime()+offset*86400000);const end=new Date(start.getTime()+3600000);const name=offset===0?'Release day':offset<0?`${Math.abs(offset)} days before release`:`${offset} days after release`;
+    return ['BEGIN:VEVENT',`UID:${offset}-${slug(title)}@belentani-open-studio`,`DTSTAMP:${formatTime(new Date())}`,`DTSTART:${formatTime(start)}`,`DTEND:${formatTime(end)}`,`SUMMARY:${icsEscape(title+' — '+name)}`,`DESCRIPTION:${icsEscape(description)}`,'END:VEVENT'].join('\r\n');});
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BELENTANI//Open Studio//EN','CALSCALE:GREGORIAN',...items,'END:VCALENDAR'].join('\r\n')+'\r\n';
+}
+function briefFromInput({audience='',problem='',outcome='',constraints='',evidence='',mode='product'}={}){
+  const focus=(s,fallback)=>String(s).trim()||fallback;
+  return `# Project brief · ${mode}\n\n## Audience\n${focus(audience,'Not defined')}\n\n## Problem to solve\n${focus(problem,'Not defined')}\n\n## Measurable outcome\n${focus(outcome,'Not defined')}\n\n## Constraints and exclusions\n${focus(constraints,'Not defined')}\n\n## Existing evidence and assets\n${focus(evidence,'Not yet documented')}\n\n## Acceptance gates\n- Working end-to-end user journey (not a mock-up)\n- Accessible keyboard and mobile navigation\n- Data/privacy reviewed before publishing\n- Clear attribution and provenance for imported material\n- Independent acceptance test with real example\n\n## Release sequence\n1. Verify sources and existing implementation\n2. Build the smallest complete user journey\n3. Run test, accessibility and security checks\n4. Publish to staging; gather evidence\n5. Launch only after acceptance gates pass\n`;
+}
+function csvEscape(s){
+  const raw=String(s??'');
+  const v=/^[\t ]*[=+\-@]/.test(raw)?"'"+raw:raw;
+  return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+}
+function jobsToCsv(rows){return [['company','role','status','date','notes'],...rows.map(x=>[x.company,x.role,x.status,x.date,x.notes])].map(row=>row.map(csvEscape).join(',')).join('\r\n')+'\r\n'}
+const ephemeralStore=new Map();
+let storageWarning=false;
+function warnStorage(){if(storageWarning)return;storageWarning=true;if(typeof window!=='undefined')window.dispatchEvent(new Event('bos:ephemeral-storage'));}
+function getJSON(key,fallback){
+ try{const raw=localStorage.getItem('bos:'+key);return raw?JSON.parse(raw):ephemeralStore.get(key)??fallback}
+ catch{warnStorage();return ephemeralStore.get(key)??fallback}
+}
+function putJSON(key,v){
+ ephemeralStore.set(key,v);
+ try{localStorage.setItem('bos:'+key,JSON.stringify(v))}
+ catch{warnStorage()}
+}
+function removeJSON(key){ephemeralStore.delete(key);try{localStorage.removeItem('bos:'+key)}catch{warnStorage()}}
+function eraseAppData(){
+ ephemeralStore.clear();
+ try{for(const k of Object.keys(localStorage)){if(k.startsWith('bos:'))localStorage.removeItem(k)}}catch{warnStorage()}
+}
+
+
+
+/* ledger */
+/* Adapted from the architecture of the user's Evidence Ledger, browser-only.
+   SHA-256 links establish local change detection, not identity or server-side immutability. */
+
+const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
+async function sha256(value){return hex(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(value))))}
+async function makeReceipt(previous,input){
+  const unsigned={id:crypto.randomUUID(),createdAt:new Date().toISOString(),actor:String(input.actor??'').trim().slice(0,160),system:String(input.system??'').trim().slice(0,160),decision:input.decision,policy:String(input.policy??'').trim().slice(0,240),subject:String(input.subject??'').trim().slice(0,240),rationale:String(input.rationale??'').trim().slice(0,1500),previousHash:previous?.hash??'GENESIS'};
+  if(!unsigned.actor||!unsigned.system||!unsigned.policy||!unsigned.subject||!unsigned.rationale||!['ALLOW','REVIEW','BLOCK','ESCALATE'].includes(unsigned.decision))throw new Error('Missing or invalid receipt fields');
+  return {...unsigned,hash:await sha256(JSON.stringify(unsigned))};
+}
+async function verifyReceipts(rows){
+  if(!Array.isArray(rows)||rows.length>2000)return false;
+  for(let i=0;i<rows.length;i++){
+    const row=rows[i];
+    if(!row||typeof row!=='object'||Array.isArray(row))return false;
+    const {hash,...unsigned}=row;
+    if(typeof hash!=='string'||!/^([a-f0-9]{64})$/.test(hash)||
+       typeof unsigned.id!=='string'||unsigned.id.length>128||
+       typeof unsigned.createdAt!=='string'||!/^\d{4}-\d{2}-\d{2}T/.test(unsigned.createdAt)||
+       ['actor','system','policy','subject','rationale'].some(k=>typeof unsigned[k]!=='string'||!unsigned[k].trim()||unsigned[k].length>1500)||
+       !['ALLOW','REVIEW','BLOCK','ESCALATE'].includes(unsigned.decision))return false;
+    if(unsigned.previousHash!==(i===0?'GENESIS':rows[i-1].hash)||hash!==await sha256(JSON.stringify(unsigned)))return false;
+  }
+  return true;
+}
+const loadReceipts=()=>getJSON('ledger',[]);
+const saveReceipts=(r)=>putJSON('ledger',r);
+
+
+/* music */
+/* Honest browser-based metronome; does not synthesize generative AI music. */
+class Metronome{
+  constructor(onBeat=()=>{}){this.context=null;this.timer=null;this.bpm=96;this.beat=0;this.next=0;this.onBeat=onBeat;}
+  async start(bpm){this.stop();this.bpm=Math.max(30,Math.min(240,Number(bpm)||96));this.context=new (window.AudioContext||window.webkitAudioContext)();await this.context.resume();this.next=this.context.currentTime+.08;this.beat=0;this.timer=setInterval(()=>this.schedule(),25);this.schedule()}
+  schedule(){if(!this.context)return;while(this.next<this.context.currentTime+.13){const beat=this.beat++;const osc=this.context.createOscillator();const gain=this.context.createGain();osc.type='sine';osc.frequency.setValueAtTime(beat%4===0?1000:730,this.next);gain.gain.setValueAtTime(.0001,this.next);gain.gain.exponentialRampToValueAtTime(.18,this.next+.005);gain.gain.exponentialRampToValueAtTime(.0001,this.next+.07);osc.connect(gain).connect(this.context.destination);osc.start(this.next);osc.stop(this.next+.075);this.next+=60/this.bpm;this.onBeat(beat%4===0)} }
+  stop(){if(this.timer)clearInterval(this.timer);this.timer=null;if(this.context){this.context.close();this.context=null}this.beat=0;}
+}
+function estimateBpm(taps){const xs=taps.slice(-8);if(xs.length<3)return null;const gaps=xs.slice(1).map((t,i)=>t-xs[i]).filter(x=>x>=240&&x<=2000);if(gaps.length<2)return null;gaps.sort((a,b)=>a-b);return Math.max(30,Math.min(240,Math.round(60000/gaps[Math.floor(gaps.length/2)])))}
+
+
+/* image */
+function imageDimensions(size=1600,aspect='square'){
+ const long=Math.round(Number(size));if(!Number.isFinite(long)||long<256||long>4096)throw Error('Select a supported image size');
+ if(aspect==='square')return {width:long,height:long};
+ if(aspect==='portrait')return {width:Math.round(long*9/16),height:long};
+ if(aspect==='landscape')return {width:long,height:Math.round(long*9/16)};
+ throw Error('Unsupported aspect ratio');
+}
+async function resizeImage(file,{size=1600,aspect='square',format='image/jpeg',quality=.9,fit='contain'}={}){
+ if(!file||!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error('Select PNG, JPEG or WebP');
+ if(file.size>25*1024*1024)throw Error('Image exceeds 25 MB');
+ if(!['image/png','image/jpeg','image/webp'].includes(format))throw Error('Unsupported format');
+ if(!['cover','contain'].includes(fit))throw Error('Unsupported image placement');
+ const {width,height}=imageDimensions(size,aspect);const bitmap=await createImageBitmap(file);
+ try{const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
+  ctx.fillStyle='#0b0b0d';ctx.fillRect(0,0,width,height);
+  const factor=(fit==='cover'?Math.max:Math.min)(width/bitmap.width,height/bitmap.height);
+  const w=bitmap.width*factor,h=bitmap.height*factor;ctx.drawImage(bitmap,(width-w)/2,(height-h)/2,w,h);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,format,quality));if(!blob)throw Error('Export failed');return {blob,canvas,width,height};
+ }finally{bitmap.close()}
+}
+
+
+/* locale */
+const strings={
+ es:{home:'Inicio',pro:'Profesional',social:'Impacto social',art:'Creación',privacy:'Todo funciona en tu navegador. Sin registros. Sin subir tus archivos.',start:'Abrir herramienta',source:'Origen recuperado',local:'Local · sin cuenta',export:'Exportar',clear:'Borrar datos',help:'Ayuda',saved:'Guardado en este dispositivo',error:'Comprueba los datos e inténtalo de nuevo',download:'Archivo preparado',privacyTitle:'Privacidad y límites',privacyBody:'La aplicación no requiere cuentas ni envía formularios a servidores. Los borradores y registros se guardan únicamente en este navegador; no los utilices en un dispositivo compartido sin borrarlos al terminar. Los archivos exportados son tu responsabilidad. La cadena SHA-256 detecta cambios locales, pero no prueba autoría ni impide reescritura completa.',tagline:'Herramientas reales para trabajar, avanzar y crear.',intro:'Una herramienta útil vale más que cien demos. Ingeniería con criterio. Acceso sin fricción. Creatividad que se puede utilizar.',open:'Explorar herramientas',status:'Operativo sin APIs externas',rights:'Sin dependencias comerciales. Sin funciones fingidas.',where:'Barcelona · disponible en ES / PT / EN',mission:'Tres áreas. Un principio: utilidad verificable.',about:'Código, pensamiento crítico, producción audiovisual y herramientas abiertas.',empty:'Todavía no hay registros.',reset:'Eliminar datos locales',cancel:'Cancelar'},
+ en:{home:'Home',pro:'Professional',social:'Social impact',art:'Creation',privacy:'Everything runs in your browser. No account. No file uploads.',start:'Open tool',source:'Recovered source',local:'Local · no account',export:'Export',clear:'Clear data',help:'Help',saved:'Saved on this device',error:'Check the fields and try again',download:'Your file is ready',privacyTitle:'Privacy and limitations',privacyBody:'This app requires no account and does not send form data to servers. Drafts and receipts live only in this browser; clear them when using shared devices. Exported files are your responsibility. A SHA-256 chain detects local alterations; it does not establish identity or prevent complete rewrites.',tagline:'Real tools for work, opportunity and expression.',intro:'One useful tool beats a hundred demos. Thoughtful engineering. Frictionless access. Creativity you can use.',open:'Explore tools',status:'Works without external APIs',rights:'No commercial dependencies. No pretend features.',where:'Barcelona · ES / PT / EN',mission:'Three areas. One principle: verifiable usefulness.',about:'Software engineering, critical thinking, audiovisual production and open tools.',empty:'No records yet.',reset:'Erase local data',cancel:'Cancel'},
+ pt:{home:'Início',pro:'Profissional',social:'Impacto social',art:'Criação',privacy:'Tudo roda no seu navegador. Sem conta. Sem enviar arquivos.',start:'Abrir ferramenta',source:'Origem recuperada',local:'Local · sem conta',export:'Exportar',clear:'Apagar dados',help:'Ajuda',saved:'Salvo neste dispositivo',error:'Verifique os campos e tente novamente',download:'Arquivo pronto',privacyTitle:'Privacidade e limites',privacyBody:'O aplicativo não exige conta nem envia formulários para servidores. Rascunhos e registros ficam neste navegador; apague-os ao usar dispositivos compartilhados. Você é responsável pelos arquivos exportados. A cadeia SHA-256 detecta alterações locais, mas não comprova autoria nem impede a reescrita completa.',tagline:'Ferramentas reais para trabalhar, avançar e criar.',intro:'Uma ferramenta útil vale mais que cem demos. Engenharia com critério. Acesso sem atrito. Criatividade que se usa.',open:'Explorar ferramentas',status:'Funciona sem APIs externas',rights:'Sem dependências comerciais. Sem funcionalidades falsas.',where:'Barcelona · ES / PT / EN',mission:'Três áreas. Um princípio: utilidade verificável.',about:'Engenharia de software, pensamento crítico, produção audiovisual e ferramentas abertas.',empty:'Ainda não há registros.',reset:'Excluir dados locais',cancel:'Cancelar'}
+};
+
+
+/* goldmine */
+/* Browser-local repo inventory triage: metadata is not proof of product quality. */
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const families=[
+ {id:'professional',label:'Professional systems',words:['audit','trust','safety','security','privacy','agent','workflow','data','ledger','validate','workforce','aion','noiacore','automation','cv-ai','portfolio','api','ops','guard']},
+ {id:'social',label:'Social and learning',words:['school','open','learn','education','lingua','manos','curso','course','academy','access','empleo','career','aula','community','language','tutor','migration']},
+ {id:'artistic',label:'Creative production',words:['music','audio','duck','studio','creative','design','judas','visual','firelab','artist','video','fashion','art','cover','belentani-experience']}
+];
+function norm(value){return String(value??'').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ')}
+function parseCsv(source){
+ const text=String(source).replace(/^\uFEFF/,'');if(text.length>2_000_000)throw Error('Inventory exceeds 2 MB');
+ const rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='"'){if(quoted && text[i+1]==='"'){field+='"';i++}else if(!quoted&&!field){quoted=true}else if(quoted){quoted=false}else throw Error('Malformed CSV quotation')}
+  else if(c===','&&!quoted){row.push(field);field=''}
+  else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(Boolean))rows.push(row);row=[];field='';if(rows.length>5001)throw Error('Maximum 5000 repositories')}
+  else field+=c;
+ }
+ if(quoted)throw Error('Unclosed CSV quote');row.push(field);if(row.some(Boolean))rows.push(row);
+ if(rows.length<2)throw Error('CSV needs a header and at least one row');
+ const header=rows.shift().map(x=>x.trim().toLowerCase());
+ if(!header.includes('name')&&!header.includes('full_name'))throw Error('CSV header must include name or full_name');
+ return rows.map(vals=>Object.fromEntries(header.map((key,i)=>[key,vals[i]??''])));
+}
+function parseInventory(text){
+ if(typeof text!=='string'||text.length>2_000_000)throw Error('Inventory must be text under 2 MB');
+ let data;if(/^[\s\uFEFF]*[\[{]/.test(text)){
+  try{const parsed=JSON.parse(text.replace(/^\uFEFF/,''));data=Array.isArray(parsed)?parsed:parsed.repositories??parsed.items??parsed.results??parsed.data?.repositories}
+  catch{throw Error('Invalid JSON inventory')}
+ }else{data=parseCsv(text)}
+ if(!Array.isArray(data)||!data.length||data.length>5000)throw Error('Provide 1–5000 repository metadata records');
+ const out=data.map((raw,i)=>{
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error(`Invalid repository row ${i+1}`);
+  const name=String(raw.name??raw.full_name??raw.repo??'').trim().slice(0,180);
+  if(!name||!/^[-\w. /]+$/u.test(name))throw Error(`Invalid repository name in row ${i+1}`);
+  let size=Number(raw.size??raw.size_kb??0);if(!Number.isFinite(size)||size<0)size=0;
+  const privateFlag=String(raw.private??raw.visibility??'').toLowerCase();
+  const archivedFlag=String(raw.archived??'').toLowerCase();
+  return {name,description:String(raw.description??'').slice(0,350),language:String(raw.language??'').slice(0,60),sizeKB:clamp(size,0,100_000_000),archived:raw.archived===true||archivedFlag==='true'||archivedFlag==='1',isPrivate:raw.private===true||privateFlag==='private'||privateFlag==='true',pushedAt:String(raw.pushed_at??raw.pushedAt??'').slice(0,40)};
+ });
+ return out;
+}
+function scoreRepository(repo,now='2026-10-19T00:00:00Z'){
+ const text=norm(repo.name+' '+repo.description);const hits=families.map(f=>({id:f.id,label:f.label,hits:f.words.filter(word=>new RegExp('(?:^| )'+word.replace(/-/g,'[ -]')+'(?: |$)').test(text))}));
+ hits.sort((a,b)=>b.hits.length-a.hits.length);const family=hits[0]?.hits.length?hits[0]:{id:'unclassified',label:'Unclassified — inspect manually',hits:[]};
+ const reasons=[];let priority=0;
+ if(family.hits.length){priority+=Math.min(3,family.hits.length);reasons.push('Domain fit: '+family.hits.slice(0,3).join(', '))}else reasons.push('Domain not confirmed from metadata');
+ if(repo.sizeKB>=64){priority+=2;reasons.push('Nontrivial repository size (not proof of quality)')}else if(repo.sizeKB>=8){priority+=1;reasons.push('Some code or assets may be present')}else reasons.push('Small repository; check for scaffolds/placeholders');
+ const pushed=Date.parse(repo.pushedAt),today=Date.parse(now);if(Number.isFinite(pushed)&&Number.isFinite(today)&&pushed<=today){let days=(today-pushed)/86400000;if(days<=90){priority+=2;reasons.push('Recent push; check if substantive')}else if(days<=365){priority++;reasons.push('Updated within 12 months')}else reasons.push('Older history; recovery may still be valuable')}
+ if(repo.archived)reasons.push('Archived source: keep untouched until review');if(repo.isPrivate)reasons.push('Private: do not publish before reviewing rights and secrets');
+ return {...repo,domain:family.id,domainLabel:family.label,priority:clamp(priority,0,7),decision:priority>=5?'Inspect for revival':priority>=3?'Inspect reusable parts':'Archive or manual review',reasons};
+}
+function auditInventory(source,now='2026-10-19T00:00:00Z'){
+ const rows=parseInventory(source);const results=rows.map(r=>scoreRepository(r,now)).sort((a,b)=>b.priority-a.priority||a.name.localeCompare(b.name));
+ const keys=new Map();for(const r of results){const k=norm(r.name).replace(/ /g,'');keys.set(k,(keys.get(k)??0)+1)}
+ const duplicates=results.filter(x=>keys.get(norm(x.name).replace(/ /g,''))>1).map(x=>x.name);
+ return {schema:'belentani.open-studio.goldmine.v1',assessedAt:now,total:results.length,duplicateNames:[...new Set(duplicates)],counts:results.reduce((o,r)=>(o[r.domain]=(o[r.domain]??0)+1,o),{}),limitations:['Heuristic metadata priority only; not a code audit','No licensing, security or deployment assertion without reading the source','No files were deleted, published or moved'],results};
+}
+
+
+/* app */
+
+
+
+
+
+
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+let language=getJSON('language','es');if(!strings[language])language='es';
+const t=key=>strings[language][key]??strings.es[key]??key;
+let toastTimer;
+window.addEventListener('bos:ephemeral-storage',()=>notice('Local storage blocked: data may disappear when you close this page. Export before leaving.'));
+function notice(message){const n=$('#toast');n.textContent=message;n.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.classList.remove('show'),4200)}
+const value=form=>Object.fromEntries(new FormData(form).entries());
+const ymd=()=>new Date().toISOString().slice(0,10);
+function setLanguage(lang){language=strings[lang]?lang:'es';putJSON('language',language);document.documentElement.lang=language;$$('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));$('#lang').value=language;}
+function route(){let loc=decodeURIComponent(location.hash.slice(1)).split('?')[0]||'home';if(!['home','professional','social','creative'].includes(loc))loc='home';$$('[data-page]').forEach(p=>p.classList.toggle('visible',p.dataset.page===loc));$$('[data-nav]').forEach(n=>n.setAttribute('aria-current',n.dataset.nav===loc?'page':'false'));document.title=`BELENTANI / ${loc==='home'?'Open Studio':loc.toUpperCase()}`;window.scrollTo({top:0,behavior:'instant'});if(loc!=='creative')metronome.stop();updateMetro(false);}
+function handleErrors(fn){return async e=>{try{await fn(e)}catch(err){console.error(err);notice(err?.message||t('error'))}}}
+function triggerMarkdown(text,title){downloadBlob(text,slug(title)+'.md','text/markdown;charset=utf-8');notice(t('download'))}
+
+// Domain 01: scoped project briefs (rule-based, no AI hallucinated confidence).
+$('#brief-form').addEventListener('submit',handleErrors(e=>{
+  e.preventDefault();const d=value(e.currentTarget);const text=briefFromInput(d);$('#brief-output').value=text;$('#brief-result').hidden=false;$('#brief-result').scrollIntoView({block:'nearest',behavior:'smooth'});
+}));
+$('[data-download="brief"]').addEventListener('click',()=>triggerMarkdown($('#brief-output').value,'project-brief'));
+
+// Domain 01: Evidence Ledger, chain linked by SHA-256. Local persistence only.
+async function updateLedger(){
+  const receipts=loadReceipts();const valid=await verifyReceipts(receipts);const status=$('#ledger-integrity');status.className=valid?'okay':'broken';status.textContent=valid?'● VERIFIED LOCAL CHAIN':'● INTEGRITY CHECK FAILED';$('#ledger-count').textContent=`${receipts.length} records`;
+  const root=$('#ledger-items');root.innerHTML=receipts.length?receipts.slice(-10).reverse().map(r=>`<div class="ledger-row"><span class="ledger-meta"><span>${esc(r.createdAt.slice(0,16).replace('T',' '))} UTC</span><span>${esc(r.decision)}</span></span><strong>${esc(r.subject)}</strong><p>${esc(r.rationale)}</p><code>SHA256 ${esc(r.hash.slice(0,32))}…</code></div>`).join(''):`<p class="hint">${esc(t('empty'))}</p>`;
+  $('#ledger-form button[type="submit"]').disabled=!valid;
+}
+$('#ledger-form').addEventListener('submit',handleErrors(async e=>{
+  e.preventDefault();const existing=loadReceipts();if(!(await verifyReceipts(existing)))throw new Error('Chain integrity failed. Export and inspect before adding.');
+  if(existing.length>=2000)throw new Error('Local ledger reached its 2000 receipt limit.');
+  const newItem=await makeReceipt(existing.at(-1),value(e.currentTarget));saveReceipts([...existing,newItem]);e.currentTarget.reset();await updateLedger();notice(t('saved'));
+}));
+$('#ledger-export').addEventListener('click',()=>downloadBlob(JSON.stringify({schema:'belentani.ledger.v1',exportedAt:new Date().toISOString(),receipts:loadReceipts()},null,2),'evidence-receipts.json','application/json'));
+$('#ledger-import').addEventListener('change',handleErrors(async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>5*1024*1024)throw new Error('File exceeds 5 MB');const obj=JSON.parse(await f.text());const rows=obj?.receipts??obj;if(!Array.isArray(rows)||!(await verifyReceipts(rows)))throw new Error('Invalid or altered receipt chain; import rejected.');if(!confirm(`Replace your current local ledger with ${rows.length} verified receipts?`))return;saveReceipts(rows);await updateLedger();notice('Verified chain imported');e.target.value='';}));
+$('#ledger-clear').addEventListener('click',handleErrors(async()=>{if(!confirm('Erase all local evidence receipts? Export first if you need them.'))return;removeJSON('ledger');await updateLedger();notice(t('clear'))}));
+
+// Domain 01: source recovery — only user-provided repository metadata, never credentials or code.
+let goldmineReport=null;
+function renderGoldmine(){
+ if(!goldmineReport)return;const filter=$('#goldmine-filter').value;
+ const list=goldmineReport.results.filter(r=>filter==='all'||r.domain===filter);
+ $('#goldmine-stats').textContent=`${goldmineReport.total} repositories examined · ${goldmineReport.duplicateNames.length} names to reconcile · ${goldmineReport.results.filter(x=>x.priority>=5).length} high-priority inspections`;
+ $('#goldmine-list').innerHTML=list.slice(0,500).map(r=>`<article class="audit-row"><div class="audit-row-head"><strong>${esc(r.name)}</strong><span>${esc(r.domainLabel)}</span></div><p>${esc(r.decision)} · metadata priority ${r.priority}/7</p><small>${r.reasons.map(esc).join(' • ')}</small></article>`).join('')||'<p class="hint">No matching records.</p>';
+}
+$('#goldmine-run').addEventListener('click',handleErrors(()=>{
+ const source=$('#goldmine-input').value.trim();goldmineReport=auditInventory(source,new Date().toISOString());
+ $('#goldmine-result').hidden=false;renderGoldmine();$('#goldmine-result').scrollIntoView({block:'nearest',behavior:'smooth'});notice(`${goldmineReport.total} repositories prioritized locally`);
+}));
+$('#goldmine-file').addEventListener('change',handleErrors(async e=>{
+ const f=e.target.files?.[0];if(!f)return;if(f.size>2_000_000)throw Error('2 MB maximum inventory size');$('#goldmine-input').value=await f.text();notice('Metadata loaded locally; choose Analyze candidates');
+}));
+$('#goldmine-filter').addEventListener('change',renderGoldmine);
+$('#goldmine-clear').addEventListener('click',()=>{$('#goldmine-input').value='';$('#goldmine-file').value='';$('#goldmine-result').hidden=true;goldmineReport=null;notice('Input cleared')});
+$('#goldmine-json').addEventListener('click',()=>{if(!goldmineReport)return;downloadBlob(JSON.stringify(goldmineReport,null,2),'recovery-review.json','application/json')});
+$('#goldmine-csv').addEventListener('click',()=>{if(!goldmineReport)return;const safeCSV=v=>{const value=String(v??'');const protectedValue=/^[\s]*[=+@-]/.test(value)?"'"+value:value;return '"'+protectedValue.replace(/"/g,'""')+'"'};
+ const head=['name','domain','priority','decision','archived','private','reasons'];const rows=goldmineReport.results.map(r=>[r.name,r.domain,r.priority,r.decision,r.archived,r.isPrivate,r.reasons.join('; ')]);
+ downloadBlob('\uFEFF'+[head,...rows].map(row=>row.map(safeCSV).join(',')).join('\r\n')+'\r\n','recovery-review.csv','text/csv;charset=utf-8');
+});
+
+// Domain 02: Print-first CV. Preview text is always escaped.
+let currentCv='';
+const cvFields=[['summary','PROFILE'],['experience','EXPERIENCE'],['skills','SKILLS'],['education','EDUCATION']];
+$('#cv-form').addEventListener('submit',handleErrors(e=>{
+  e.preventDefault();const d=value(e.currentTarget);if(!d.name.trim()||!d.title.trim())throw new Error('Name and professional title are required');
+  const preview=`<h3>${esc(d.name)}</h3><p class="cv-meta">${esc(d.title)} · ${esc(d.contact||'')}</p>`+cvFields.filter(([k])=>String(d[k]??'').trim()).map(([key,label])=>`<h4>${label}</h4><p>${esc(d[key])}</p>`).join('');
+  $('#cv-preview').innerHTML=preview;$('#cv-result').hidden=false;currentCv=`${d.name}\n${d.title}\n${d.contact||''}\n\n`+cvFields.map(([key,label])=>`${label}\n${d[key]||''}`).join('\n\n');
+  $('#cv-result').scrollIntoView({block:'nearest',behavior:'smooth'});
+}));
+$('#cv-print').addEventListener('click',()=>window.print());
+$('#cv-text').addEventListener('click',()=>{downloadBlob(currentCv,slug($('#cv-form input[name="name"]').value)+'-cv.txt','text/plain;charset=utf-8');notice(t('download'))});
+
+// Domain 02: local applications tracker, safe CSV output.
+let jobs=getJSON('applications',[]);if(!Array.isArray(jobs))jobs=[];
+$('#job-form [name="date"]').value=ymd();
+const jobStatuses=['Saved','Applied','Interview','Offer','Declined'];
+function updateJobs(){
+ const q=$('#job-filter').value.toLowerCase().trim();const found=jobs.filter(r=>!q||[r.company,r.role,r.status,r.notes].some(v=>String(v||'').toLowerCase().includes(q)));
+ const root=$('#job-list');root.innerHTML=found.length?found.slice().reverse().map(r=>`<div class="job-row"><div><strong>${esc(r.company)} — ${esc(r.role)}</strong><small>${esc(r.date)}</small><label class="job-edit">Status <select data-job-status="${esc(r.id)}" aria-label="Application status for ${esc(r.company)}">${jobStatuses.map(status=>`<option ${status===r.status?'selected':''}>${status}</option>`).join('')}</select></label>${r.notes?`<small>${esc(r.notes)}</small>`:''}</div><button type="button" data-remove-job="${esc(r.id)}" aria-label="Remove ${esc(r.company)}">✕</button></div>`).join(''):`<p class="hint">${esc(t('empty'))}</p>`;
+}
+$('#job-filter').addEventListener('input',updateJobs);
+$('#job-list').addEventListener('change',e=>{const node=e.target.closest('[data-job-status]');if(!node||!jobStatuses.includes(node.value))return;const entry=jobs.find(x=>x.id===node.dataset.jobStatus);if(!entry)return;entry.status=node.value;putJSON('applications',jobs);updateJobs();notice('Application status updated')});
+$('#job-form').addEventListener('submit',handleErrors(e=>{e.preventDefault();const d=value(e.currentTarget);if(!d.company.trim()||!d.role.trim()||!/^\d{4}-\d\d-\d\d$/.test(d.date))throw new Error('Fill company, role, and a valid date');if(jobs.length>=1000)throw new Error('Export and clear older applications first');jobs.push({id:crypto.randomUUID(),company:d.company.trim().slice(0,120),role:d.role.trim().slice(0,120),status:d.status,date:d.date,notes:d.notes.slice(0,400)});putJSON('applications',jobs);e.currentTarget.reset();$('#job-form [name="date"]').value=ymd();updateJobs();notice(t('saved'))}));
+$('#job-list').addEventListener('click',e=>{const node=e.target.closest('[data-remove-job]');if(!node)return;jobs=jobs.filter(x=>x.id!==node.dataset.removeJob);putJSON('applications',jobs);updateJobs()});
+$('#job-export').addEventListener('click',()=>downloadBlob('\uFEFF'+jobsToCsv(jobs),'application-tracker.csv','text/csv;charset=utf-8'));
+$('#job-clear').addEventListener('click',()=>{if(!confirm('Erase all locally saved applications?'))return;jobs=[];removeJSON('applications');updateJobs()});
+
+// Domain 02: editing, subtitle format conversion, text export.
+let outputExtension='txt';
+$('#text-input').addEventListener('input',()=>{$('#text-stats').textContent=`${countWords($('#text-input').value)} words · ${$('#text-input').value.length} characters`});
+$('#text-clean').addEventListener('click',()=>{const el=$('#text-input');$('#text-output').value=cleanedText(el.value,{stripTimestamp:$('#remove-timestamps').checked,joinLines:$('#join-lines').checked});outputExtension='txt';notice('Cleaned locally')});
+$('#text-vtt').addEventListener('click',()=>{const out=vttToSrt($('#text-input').value);if(!out.trim())return notice('No valid VTT cues found');$('#text-output').value=out;outputExtension='srt';notice('SRT created')});
+$('#text-srt').addEventListener('click',()=>{const out=srtToVtt($('#text-input').value);if(out.trim()==='WEBVTT')return notice('No valid SRT cues found');$('#text-output').value=out;outputExtension='vtt';notice('VTT created')});
+$('#text-export').addEventListener('click',()=>{const out=$('#text-output').value;if(!out.trim())return notice('No result to export');downloadBlob(out,`open-studio-output.${outputExtension}`,'text/plain;charset=utf-8');notice(t('download'))});
+$('#text-copy').addEventListener('click',handleErrors(async()=>{await navigator.clipboard.writeText($('#text-output').value);notice('Copied to clipboard')}));
+
+// Domain 02: SHA-256 file fingerprint, no request to a server.
+let fileDigest='';
+$('#hash-file').addEventListener('change',handleErrors(async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>200*1024*1024)throw new Error('Choose a file up to 200 MB');$('#hash-result').textContent='Computing SHA-256…';const buffer=await f.arrayBuffer();const digest=await crypto.subtle.digest('SHA-256',buffer);fileDigest=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');$('#hash-result').textContent=`${f.name} · ${sizeLabel(f.size)}\nSHA-256 ${fileDigest}`;$('#hash-copy').disabled=false}));
+$('#hash-copy').addEventListener('click',handleErrors(async()=>{await navigator.clipboard.writeText(fileDigest);notice('SHA-256 copied')}));
+
+// Domain 03: Canvas cover production.
+let imageDownload=null;let imageName='';let previewUrl=null;
+$('#image-process').addEventListener('click',handleErrors(async()=>{
+  const file=$('#image-file').files?.[0];if(!file)throw new Error('Select your own artwork first');const options={size:Number($('#image-size').value),aspect:$('#image-aspect').value,format:$('#image-format').value,quality:Number($('#image-quality').value)/100,fit:$('#image-fit').value};
+  const {blob,width,height}=await resizeImage(file,options);if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(blob);$('#image-preview').src=previewUrl;$('#image-result').hidden=false;imageDownload=blob;imageName=slug(file.name.replace(/\.[^.]+$/,''))+'-'+width+'x'+height+'.'+(options.format==='image/jpeg'?'jpg':options.format.split('/')[1]);$('#image-info').textContent=`${width} × ${height}px · ${sizeLabel(blob.size)}`;notice('Artwork rendered in this browser');
+}));
+$('#image-export').addEventListener('click',()=>{if(imageDownload)downloadBlob(imageDownload,imageName,imageDownload.type)});
+
+// Domain 03: sequenced oscillator metro + real tap-to-tempo statistics.
+let metroActive=false;let taps=[];let lastBeat=0;
+const lamps=$$('.beat-lamps i');
+const metronome=new Metronome(()=>{lamps.forEach((i,index)=>i.classList.toggle('on',index===lastBeat%4));lastBeat++});
+function currentBpm(){return Math.max(30,Math.min(240,Number($('#bpm-input').value)||96))}
+function setBpm(v){const bpm=Math.max(30,Math.min(240,Math.round(Number(v)||96)));$('#bpm-input').value=bpm;$('#bpm-range').value=bpm;$('#tempo-display').textContent=String(bpm).padStart(3,'0')}
+function updateMetro(active){metroActive=active;$('#metro-toggle').textContent=active?'■ Stop metronome':'▶ Start metronome';if(!active)lamps.forEach(i=>i.classList.remove('on'))}
+$('#bpm-range').addEventListener('input',e=>{setBpm(e.target.value);if(metroActive){metronome.start(currentBpm()).catch(err=>notice(err.message))}});
+$('#bpm-input').addEventListener('change',e=>{setBpm(e.target.value);if(metroActive){metronome.start(currentBpm()).catch(err=>notice(err.message))}});
+$('#metro-toggle').addEventListener('click',handleErrors(async()=>{if(metroActive){metronome.stop();updateMetro(false)}else{await metronome.start(currentBpm());updateMetro(true)}}));
+$('#bpm-tap').addEventListener('click',()=>{const now=performance.now();if(taps.length&&now-taps.at(-1)>2400)taps=[];taps.push(now);const estimate=estimateBpm(taps);if(estimate)setBpm(estimate);notice(estimate?`Estimated tempo: ${estimate} BPM`:'Keep tapping a steady pulse…')});
+$('#bpm-reset').addEventListener('click',()=>{setBpm(96);taps=[];metronome.stop();updateMetro(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){metronome.stop();updateMetro(false)}});
+
+// Domain 03: portable release checklist + genuine calendar events.
+let releaseInfo=null;
+$('#release-form [name="date"]').value=ymd();
+$('#release-form').addEventListener('submit',handleErrors(e=>{
+  e.preventDefault();const d=value(e.currentTarget);if(!d.artist.trim()||!d.title.trim()||!/^\d{4}-\d\d-\d\d$/.test(d.date))throw new Error('Artist, title and date are required');releaseInfo=d;
+  $('#release-output').value=`# ${d.title} — ${d.artist}\n${d.kind} · ${d.date}\n\n## Authorship & rights\n- [ ] Confirm ownership/permissions for composition, master, artwork and voice\n- [ ] Verify contributors, splits and metadata\n- [ ] Save original audio and artwork in two locations\n\n## Master and assets\n- [ ] Check final audio mastering with a human listener\n- [ ] Prepare artwork to distributor's actual current requirements\n- [ ] Check explicit content and lyrics\n- [ ] Validate ISRC/UPC only if issued by distributor\n\n## Release milestones\n- [ ] T-14: metadata, asset inspection, distributor upload\n- [ ] T-7: press kit, accessibility, captions\n- [ ] T-1: pre-save links and scheduling inspection\n- [ ] T0: verify music is actually live, publish owned links\n- [ ] T+7: review real performance (no invented metrics)\n\n## Notes and credit owners\n${d.notes||'To be completed'}\n`;
+  $('#release-result').hidden=false;$('#release-result').scrollIntoView({block:'nearest',behavior:'smooth'});
+}));
+$('#release-md').addEventListener('click',()=>triggerMarkdown($('#release-output').value,releaseInfo?.title||'release-kit'));
+$('#release-ics').addEventListener('click',handleErrors(()=>{if(!releaseInfo)throw new Error('Generate release kit first');const d=releaseInfo;downloadBlob(createICS(`${d.artist}: ${d.title}`,d.date,d.notes),slug(d.title)+'-release-plan.ics','text/calendar;charset=utf-8');notice(t('download'))}));
+
+// Privacy, routing, provenance and local export.
+const dialog=$('#privacy-dialog');$('#privacy-open').addEventListener('click',()=>dialog.showModal());$('#footer-privacy').addEventListener('click',()=>dialog.showModal());
+$('#erase-data').addEventListener('click',handleErrors(async()=>{if(!confirm('Erase all locally saved app data (ledger, job applications, language setting)?'))return;eraseAppData();jobs=[];await updateLedger();updateJobs();dialog.close();notice('Local app data erased')}));
+$('#export-all').addEventListener('click',()=>{const data={schema:'belentani.open-studio.backup.v2',exportedAt:new Date().toISOString(),ledger:loadReceipts(),applications:jobs,language};downloadBlob(JSON.stringify(data,null,2),'belentani-open-studio-backup.json','application/json')});
+$('#import-all').addEventListener('change',handleErrors(async e=>{
+ const file=e.target.files?.[0];if(!file)return;if(file.size>3_000_000)throw Error('Backup limit is 3 MB');
+ const data=JSON.parse(await file.text());if(!['belentani.open-studio.backup.v1','belentani.open-studio.backup.v2'].includes(data.schema)||!Array.isArray(data.ledger)||!Array.isArray(data.applications))throw Error('Unsupported backup structure');
+ if(data.applications.length>1000||!(await verifyReceipts(data.ledger)))throw Error('Backup failed integrity validation');
+ const allowedStatuses=['Saved','Applied','Interview','Offer','Declined'];
+ for(const r of data.applications){if(!r||typeof r!=='object'||typeof r.id!=='string'||r.id.length>128||typeof r.company!=='string'||r.company.length>120||typeof r.role!=='string'||r.role.length>120||!allowedStatuses.includes(r.status)||typeof r.date!=='string'||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(r.date)||typeof r.notes!=='string'||r.notes.length>400)throw Error('Backup contains an invalid application')}
+ if(!confirm(`Import ${data.applications.length} applications and ${data.ledger.length} receipts, replacing the current local data?`))return;
+ // Validate first; commit after confirmation. No network or external writes.
+ putJSON('applications',data.applications);saveReceipts(data.ledger);jobs=data.applications;
+ if(data.language&&strings[data.language])setLanguage(data.language);
+ updateJobs();await updateLedger();e.target.value='';notice('Backup imported and local evidence chain verified');
+}));
+$('#lang').addEventListener('change',e=>{setLanguage(e.target.value);updateJobs()});
+window.addEventListener('hashchange',route);
+setLanguage(language);route();updateJobs();updateLedger().catch(err=>notice(err.message));
+
+// Installable hosted web app: caches app shell only, never private user data.
+if('serviceWorker' in navigator && (location.protocol==='https:' || ['localhost','127.0.0.1'].includes(location.hostname))){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Optional offline caching unavailable:',err)));
+}
+
+</script>
+</head>
+<body>
+ <a class="skip-link" href="#main">Saltar al contenido</a>
+ <div id="lightfield" aria-hidden="true"><span></span><span></span><span></span></div>
+ <header class="global-head" id="global-head">
+   <a class="brand" href="#home" aria-label="BELENTANI Open Studio Home"><span class="brand-mark" aria-hidden="true">B<span class="brand-dot">.</span></span><span class="brand-words">BELENTANI <small>/ OPEN STUDIO</small></span></a>
+   <nav class="topnav" aria-label="Main navigation">
+      <a href="#home" data-nav="home" data-t="home">Inicio</a>
+      <a href="#professional" data-nav="professional" data-t="pro">Profesional</a>
+      <a href="#social" data-nav="social" data-t="social">Impacto social</a>
+      <a href="#creative" data-nav="creative" data-t="art">Creación</a>
+   </nav>
+   <div class="head-actions">
+     <label class="lang-label" for="lang">LANG</label>
+     <select id="lang" aria-label="Language"><option value="es">ES</option><option value="pt">PT</option><option value="en">EN</option></select>
+     <button class="icon-button" id="privacy-open" type="button" aria-label="Privacy information" title="Privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3 8-8 10-5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></button>
+   </div>
+ </header>
+ <main id="main">
+ <section class="landing page visible" id="page-home" data-page="home" aria-labelledby="hero-title">
+   <div class="hero-grid">
+     <div class="hero-copy">
+       <div class="eyebrow"><span class="live-dot"></span> INDEPENDENT ENGINEERING / BARCELONA <span class="code-id">001—026</span></div>
+       <h1 id="hero-title">HUMAN<br><em>USEFULNESS.</em><span class="title-star">✳</span></h1>
+       <p class="hero-sub" data-t="tagline">Herramientas reales para trabajar, avanzar y crear.</p>
+       <p class="hero-description" data-t="intro">Una herramienta útil vale más que cien demos. Ingeniería con criterio. Acceso sin fricción. Creatividad que se puede utilizar.</p>
+       <div class="hero-actions"><a href="#professional" class="button prime"><span data-t="open">Explorar herramientas</span><span>↗</span></a><span class="technical-small"><span class="ring"></span><span data-t="status">Operativo sin APIs externas</span></span></div>
+       <div class="founder-caption">CONCEIVED AND BUILT BY <strong>PEDRO BELENTANI</strong><span>Software · Trust &amp; Safety · Creative Technology</span></div>
+     </div>
+     <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="orb-core"><i></i></div><span class="art-caption one">01 / THINK</span><span class="art-caption two">02 / ENABLE</span><span class="art-caption three">03 / CREATE</span><div class="orb-caption">ONE SYSTEM / THREE REALITIES</div></div>
+   </div>
+   <div class="ticker"><span>REBUILT FROM REAL WORK</span><span class="tick-divider">✳</span><span>NO CLOUD ACCOUNT REQUIRED</span><span class="tick-divider">✳</span><span>PRIVATE BY DESIGN</span><span class="tick-divider">✳</span><span>ES — PT — EN</span></div>
+   <div class="section-head"><div><span class="micro">SELECT A DOMAIN / 03</span><h2 data-t="mission">Tres áreas. Un principio: utilidad verificable.</h2></div><span class="grid-rule">╱╱╱</span></div>
+   <div class="pathways">
+     <a class="pathway" href="#professional"><span class="path-index">01 / THINK</span><div class="path-icon">⌘</div><h3>PROFESSIONAL</h3><p>Project architecture, clear decisions and evidence you can actually inspect.</p><span class="path-link">EXPLORE THE WORKSPACE ↗</span></a>
+     <a class="pathway" href="#social"><span class="path-index">02 / ENABLE</span><div class="path-icon">∞</div><h3>SOCIAL IMPACT</h3><p>First applications, language tools and practical access to opportunities.</p><span class="path-link">EXPLORE THE WORKSPACE ↗</span></a>
+     <a class="pathway" href="#creative"><span class="path-index">03 / CREATE</span><div class="path-icon">◈</div><h3>ART &amp; CREATION</h3><p>A release workflow and local audio/visual utilities with no impossible promises.</p><span class="path-link">EXPLORE THE WORKSPACE ↗</span></a>
+   </div>
+   <section class="principles"><div><span class="micro">01 — WHY IT EXISTS</span><h2>BUILT FOR<br><i>THE REAL WORLD.</i></h2></div><p>Open Studio salvages useful patterns from archived experiments and gives them a focused, independent home. No synthetic performance metrics, no invented AI generation, no upload of your files. What you see is what the code does.</p></section>
+ </section>
+ <section class="workspace page" id="page-professional" data-page="professional" aria-labelledby="pro-title">
+  <div class="workspace-head"><div class="eyebrow">DOMAIN 01 / PROFESSIONAL PRACTICE</div><h1 id="pro-title">DECISIONS<br><em>WITH EVIDENCE.</em></h1><p>Structured thinking. Portable work. Verifiable local records.</p></div>
+  <div class="tool-grid">
+   <article class="tool-panel" id="brief-panel"><header><div><span class="micro">01.1 / DISCOVERY</span><h2>Project brief builder</h2></div><span class="chip">RULE-BASED</span></header><p>Make a testable scope from an idea. No fake AI scoring.</p><form id="brief-form" class="fields">
+     <label>Project type<select name="mode"><option value="product">Product / SaaS</option><option value="social">Social initiative</option><option value="campaign">Creative campaign</option><option value="system">Software / automation</option></select></label>
+     <label>Who is it for?<input name="audience" maxlength="240" placeholder="People, team, company…" required></label>
+     <label>What is the concrete problem?<textarea name="problem" rows="2" maxlength="800" required placeholder="A problem someone actually experiences"></textarea></label>
+     <label>How will you know it worked?<textarea name="outcome" rows="2" maxlength="800" required placeholder="An observable result"></textarea></label>
+     <label>Constraints<textarea name="constraints" rows="2" placeholder="Budget, exclusions, time, accessibility…"></textarea></label>
+     <label>Existing evidence / assets<textarea name="evidence" rows="2" placeholder="Links, documents, real user feedback…"></textarea></label>
+     <button class="button prime" type="submit">Generate scoped brief <span>→</span></button>
+   </form><div class="result-box" id="brief-result" hidden><label for="brief-output">Your editable brief</label><textarea id="brief-output" rows="14" aria-label="Generated brief"></textarea><button class="button secondary" data-download="brief">Export .md ↓</button></div></article>
+   <article class="tool-panel" id="ledger-panel"><header><div><span class="micro">01.2 / TRUST &amp; SAFETY</span><h2>Evidence receipts</h2></div><span class="chip">SHA-256</span></header><p>An append-only local session record and chain integrity inspection, adapted from Evidence Ledger.</p>
+     <div class="ledger-status"><span id="ledger-integrity" aria-live="polite">● Checking integrity…</span><span id="ledger-count">0 records</span></div>
+     <form class="fields" id="ledger-form">
+      <div class="dual"><label>Actor<input name="actor" maxlength="160" required placeholder="Reviewer / analyst"></label><label>System<input name="system" maxlength="160" required placeholder="Policy review"></label></div>
+      <label>Decision<select name="decision"><option>REVIEW</option><option>ALLOW</option><option>BLOCK</option><option>ESCALATE</option></select></label>
+      <div class="dual"><label>Policy<input name="policy" maxlength="240" required placeholder="Internal policy name"></label><label>Subject<input name="subject" maxlength="240" required placeholder="Non-personal reference"></label></div>
+      <label>Human rationale<textarea name="rationale" maxlength="1500" rows="3" required placeholder="Explain what informed this decision"></textarea></label>
+      <button class="button prime" type="submit">Seal local receipt <span>＋</span></button>
+     </form><div id="ledger-items" class="ledger-items"></div><div class="tool-actions"><button class="button secondary" id="ledger-export">Export JSON ↓</button><label class="button secondary upload-btn">Import and verify <input id="ledger-import" type="file" accept=".json,application/json" hidden></label><button class="button subtle" id="ledger-clear">Clear</button></div><small class="hint">Integrity is local tamper detection, not a cryptographic signature, immutable registry or legal proof.</small>
+   </article>
+   <article class="tool-panel goldmine-panel" id="goldmine-panel"><header><div><span class="micro">01.3 / SOURCE ARCHAEOLOGY</span><h2>Goldmine — repository recovery lab</h2></div><span class="chip">LOCAL AUDIT</span></header>
+     <p>Turn archived-repository metadata into a review queue. Import a <strong>JSON or CSV inventory</strong>, find likely professional, educational and creative components, and export an evidence-aware triage report. This never connects to your GitHub account or accesses source files.</p>
+     <label class="dropzone">Choose a local JSON or CSV inventory <input type="file" id="goldmine-file" accept=".json,.csv,application/json,text/csv"></label>
+     <label class="field" for="goldmine-input">Or paste exported metadata (max 2 MB)<textarea id="goldmine-input" rows="7" placeholder='[{"name":"my-portfolio","description":"Design and accessibility", "size":125, "archived":true, "private":true}]'></textarea></label>
+     <div class="tool-actions"><button id="goldmine-run" class="button prime">Analyze candidates →</button><button id="goldmine-clear" class="button secondary">Clear input</button></div>
+     <div class="result-box" id="goldmine-result" hidden><div class="audit-metrics" id="goldmine-stats" aria-live="polite"></div><label for="goldmine-filter">Filter recovery queue</label><select id="goldmine-filter" aria-label="Recovery domain"><option value="all">All domains</option><option value="professional">Professional</option><option value="social">Social / Education</option><option value="artistic">Artistic</option><option value="unclassified">Unclassified</option></select><div id="goldmine-list" class="audit-list"></div><div class="tool-actions"><button class="button secondary" id="goldmine-json">Export review JSON ↓</button><button class="button secondary" id="goldmine-csv">Export review CSV ↓</button></div><small class="hint">Scores rank what to inspect next, <strong>not</strong> source quality, safety, ownership or technical completeness. Similar names are flagged, never merged. No deletion or publishing.</small></div>
+   </article>
+  </div>
+  <div class="source-banner">RECOVERED DESIGN PATTERNS <span>Evidence Ledger · OSS Compass · VibeFix diagnostic logic</span></div>
+ </section>
+ <section class="workspace page" id="page-social" data-page="social" aria-labelledby="social-title"><div class="workspace-head"><div class="eyebrow">DOMAIN 02 / OPEN ACCESS</div><h1 id="social-title">THE FIRST<br><em>REAL OPPORTUNITY.</em></h1><p>Practical tools for application, access and language. No barrier to entry.</p></div>
+   <div class="tool-grid">
+     <article class="tool-panel"><header><div><span class="micro">02.1 / APPLICATION</span><h2>CV &amp; application studio</h2></div><span class="chip">NO LOGIN</span></header><p>Write an honest, clean CV and export a print-ready document. Nothing is sent to a server.</p><form id="cv-form" class="fields">
+       <div class="dual"><label>Full name<input name="name" placeholder="Your name" maxlength="120" required></label><label>Professional title<input name="title" placeholder="Role / field" maxlength="120" required></label></div>
+       <label>Location / contact<input name="contact" placeholder="City · email · portfolio" maxlength="240"></label>
+       <label>Professional summary<textarea name="summary" rows="3" maxlength="700" placeholder="What you can genuinely do"></textarea></label>
+       <label>Experience<textarea name="experience" rows="4" maxlength="2200" placeholder="Employer / work, dates, outcomes — one entry per line"></textarea></label>
+       <label>Skills<textarea name="skills" rows="2" maxlength="600" placeholder="Skills separated by commas"></textarea></label>
+       <label>Education / learning<textarea name="education" rows="2" maxlength="900" placeholder="Qualifications, courses, independent learning"></textarea></label>
+       <button type="submit" class="button prime">Create print-ready CV <span>↗</span></button>
+      </form><div class="result-box" id="cv-result" hidden><div class="tool-actions"><button class="button secondary" id="cv-print">Print / save PDF ↗</button><button class="button secondary" id="cv-text">Download .txt ↓</button></div><div id="cv-preview" class="cv-preview" aria-label="CV preview"></div></div><small class="hint">This is a formatter, not an employment guarantee or automated application service.</small>
+     </article>
+     <article class="tool-panel"><header><div><span class="micro">02.2 / APPLICATION PIPELINE</span><h2>Job application tracker</h2></div><span class="chip">PERSISTENT</span></header><p>Keep a private list of the jobs you actually applied for. Export CSV whenever you want.</p><form id="job-form" class="fields"><div class="dual"><label>Company<input name="company" required maxlength="120" placeholder="Company"></label><label>Role<input name="role" required maxlength="120" placeholder="Job title"></label></div><div class="dual"><label>Status<select name="status"><option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Declined</option></select></label><label>Date<input name="date" type="date" required></label></div><label>Notes<textarea name="notes" rows="2" maxlength="400" placeholder="Contact or next follow-up"></textarea></label><button class="button prime" type="submit">Add application <span>＋</span></button></form><div id="job-list" class="job-list"></div><div class="tool-actions"><button class="button secondary" id="job-export">Export CSV ↓</button><button class="button subtle" id="job-clear">Clear all</button></div><label class="field" for="job-filter">Find an application<input id="job-filter" placeholder="Filter by company, role, status" maxlength="150"></label></article>
+     <article class="tool-panel"><header><div><span class="micro">02.3 / LANGUAGE ACCESS</span><h2>Text &amp; subtitle workshop</h2></div><span class="chip">PRIVATE</span></header><p>Clean copied transcripts or convert WebVTT ↔ SRT subtitles entirely offline.</p><label class="field">Your text<textarea id="text-input" rows="9" maxlength="500000" placeholder="Paste .vtt, .srt, notes, or transcription text"></textarea></label><div class="tool-actions"><button class="button secondary" id="text-clean">Clean text</button><button class="button secondary" id="text-vtt">VTT → SRT</button><button class="button secondary" id="text-srt">SRT → VTT</button></div><div class="dual check-row"><label class="check"><input id="remove-timestamps" type="checkbox"> Remove leading timestamps</label><label class="check"><input id="join-lines" type="checkbox"> Join wrapped lines</label></div><div class="text-stats" id="text-stats" aria-live="polite">0 words · 0 characters</div><label class="field" for="text-output">Output<textarea id="text-output" rows="7" readonly></textarea></label><div class="tool-actions"><button class="button prime" id="text-export">Download result ↓</button><button class="button secondary" id="text-copy">Copy result</button></div></article>
+     <article class="tool-panel compact-panel"><header><div><span class="micro">02.4 / FILE VALIDATION</span><h2>Local file fingerprint</h2></div><span class="chip">NO UPLOAD</span></header><p>Check the SHA-256 digest of a document before or after transfer. Only the resulting digest is displayed.</p><label class="dropzone">Choose a file for SHA-256<input id="hash-file" type="file"></label><output class="hash-output" id="hash-result">No file selected</output><button id="hash-copy" class="button secondary" disabled>Copy digest</button></article>
+   </div>
+   <div class="source-banner">RECOVERED DESIGN PATTERNS <span>Manos Abiertas · UX Academy · CV-AI · Career Data</span></div>
+ </section>
+ <section class="workspace page" id="page-creative" data-page="creative" aria-labelledby="art-title"><div class="workspace-head"><div class="eyebrow">DOMAIN 03 / CREATIVE TECHNOLOGY</div><h1 id="art-title">MAKE IT<br><em>REAL.</em></h1><p>Precise outputs. Honest tools. No paywalls and no fictional AI generation.</p></div>
+   <div class="tool-grid">
+     <article class="tool-panel"><header><div><span class="micro">03.1 / COVER ASSETS</span><h2>Artwork format studio</h2></div><span class="chip">CANVAS</span></header><p>Reframe your own artwork for square covers, vertical reels or landscape campaigns using your browser. PNG, JPEG or WebP.</p><label class="dropzone">Choose your source image<input id="image-file" type="file" accept="image/*"></label><div class="dual"><label>Output size<select id="image-size"><option value="3000">3000 × 3000</option><option value="2048">2048 × 2048</option><option value="1600" selected>1600 × 1600</option><option value="1080">1080 × 1080</option><option value="512">512 × 512</option></select></label><label>Format<select id="image-format"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label></div><div class="dual"><label>Placement<select id="image-fit"><option value="cover">Fill frame (crop)</option><option value="contain">Fit inside (black margins)</option></select></label><label>Quality (JPEG/WebP)<input id="image-quality" type="range" min="60" max="100" value="92"></label></div><label class="field image-aspect-label">Format preset<select id="image-aspect"><option value="square">1:1 · square artwork</option><option value="portrait">9:16 · vertical promo / reels</option><option value="landscape">16:9 · landscape poster</option></select></label><button class="button prime" id="image-process">Create artwork file <span>→</span></button><div id="image-result" class="image-result" hidden><img id="image-preview" alt="Preview of exported image"><div class="tool-actions"><span id="image-info"></span><button class="button secondary" id="image-export">Download art ↓</button></div></div><small class="hint">Resampling is not AI upscaling or professional mastering. Always check distributor requirements.</small></article>
+     <article class="tool-panel"><header><div><span class="micro">03.2 / RHYTHM</span><h2>Tempo workbench</h2></div><span class="chip">WEB AUDIO</span></header><p>Tap a pulse to measure BPM, or rehearse to a four-beat metronome.</p><div class="tempo-screen"><span id="tempo-display">096</span><span>BEATS PER MINUTE</span></div><div class="tempo-control"><input type="range" id="bpm-range" min="30" max="240" value="96" aria-label="Tempo BPM"><input id="bpm-input" type="number" min="30" max="240" value="96" aria-label="BPM value"></div><div class="beat-lamps"><i></i><i></i><i></i><i></i></div><div class="tool-actions"><button class="button prime" id="metro-toggle">▶ Start metronome</button><button class="button secondary" id="bpm-tap">TAP TEMPO</button><button class="button subtle" id="bpm-reset">Reset</button></div><small class="hint">Starts after a user gesture. The browser schedules actual oscillator clicks.</small></article>
+     <article class="tool-panel"><header><div><span class="micro">03.3 / RELEASE OPERATIONS</span><h2>Release planner</h2></div><span class="chip">CALENDAR</span></header><p>Make a release schedule you can import into your calendar, plus a metadata checklist.</p><form class="fields" id="release-form"><div class="dual"><label>Artist<input name="artist" required maxlength="120" placeholder="Artist / project"></label><label>Release title<input name="title" required maxlength="120" placeholder="Single / EP / album"></label></div><div class="dual"><label>Release date<input name="date" type="date" required></label><label>Asset type<select name="kind"><option>Single</option><option>EP</option><option>Album</option><option>Video</option></select></label></div><label>Notes / credit owners<textarea name="notes" rows="3" placeholder="Composition, production, visual, distribution…"></textarea></label><button class="button prime" type="submit">Build release kit <span>→</span></button></form><div class="result-box" id="release-result" hidden><label for="release-output">Editable checklist</label><textarea id="release-output" rows="13"></textarea><div class="tool-actions"><button class="button secondary" id="release-ics">Export calendar .ics ↓</button><button class="button secondary" id="release-md">Export checklist .md ↓</button></div></div></article>
+   </div>
+   <div class="source-banner">RECOVERED DESIGN PATTERNS <span>FireLab · DUCK Studio · Belentani music &amp; release workflows</span></div>
+ </section>
+ <footer><div class="footer-brand"><strong>B<span>.</span></strong><span>PEDRO BELENTANI<br><small>SOFTWARE · IMPACT · ART</small></span></div><div class="footer-meta"><span data-t="rights">Sin dependencias comerciales. Sin funciones fingidas.</span><span>© 2026 BELENTANI — OPEN STUDIO / v2.1</span></div><div class="footer-links"><a href="https://github.com/belentani7" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><button id="footer-privacy">PRIVACY ↗</button><button id="export-all">EXPORT DATA ↓</button><label class="footer-import" for="import-all">IMPORT DATA ↑<input type="file" id="import-all" accept=".json,application/json" hidden></label></div></footer>
+ </main>
+ <dialog id="privacy-dialog" class="privacy-dialog"><form method="dialog"><div class="dialog-head"><span class="micro">DATA ETHICS / LOCAL FIRST</span><button type="submit" class="icon-button" aria-label="Close dialog">✕</button></div><h2 data-t="privacyTitle">Privacidad y límites</h2><p data-t="privacyBody">La aplicación no requiere cuentas ni envía formularios a servidores. Los borradores y registros se guardan únicamente en este navegador; no los utilices en un dispositivo compartido sin borrarlos al terminar. Los archivos exportados son tu responsabilidad. La cadena SHA-256 detecta cambios locales, pero no prueba autoría ni impide reescritura completa.</p><p>Supported: Chrome, Firefox, Edge, Safari modern browsers. File export and Web Audio require browser support. No analytics, cookie trackers or AI requests.</p><div class="tool-actions"><button type="button" id="erase-data" class="button secondary" data-t="reset">Eliminar datos locales</button><button type="submit" class="button prime">Close ↗</button></div></form></dialog>
+ <div class="toast" role="status" id="toast" aria-live="polite"></div>
+</body>
+</html>

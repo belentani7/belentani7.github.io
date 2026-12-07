@@ -1,0 +1,25 @@
+# Generated OS metadata, Python bytecode, and HTML reports
+__pycache__/
+*.pyc
+*.pyo
+htmlcov/
+playwright-report/
+
+# Generated operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+desktop.ini
+._*
+__MACOSX/
+node_modules/
+.next/
+dist/
+out/
+target/
+*.class
+.env
+.env.*
+!.env.example
+.vercel/
+.claude/
