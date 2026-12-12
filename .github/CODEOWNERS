@@ -1,4 +1,18 @@
-# repo-forge
+# CODEOWNERS - Belentani Core Repos
+# Global owners for all files
 * @belentani7
-/.github/ @belentani7
-/plataforma/ @belentani7
+
+# Documentation
+*.md @belentani7
+
+# Configuration
+.github/ @belentani7
+*.yml @belentani7
+*.yaml @belentani7
+*.json @belentani7
+*.toml @belentani7
+
+# Source code
+src/ @belentani7
+lib/ @belentani7
+tests/ @belentani7
