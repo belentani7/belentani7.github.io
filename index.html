@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pedro Belentani · Engenharia de Sistemas de IA, WebGL 3D &amp; Obra Vocal</title>
   <meta name="description" content="Portal oficial de Pedro Marcos Santos Belentani (BELENTANI · NOIACORE · 2938680 Records DK): engenharia de sistemas de IA, 7 anos em Trust &amp; Safety, WebGL 3D e o álbum The Dark Gospel.">
   <link rel="canonical" href="https://www.belentani.es/">
+  <meta name="theme-color" content="#080406">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Pedro Belentani · Engenharia de IA, WebGL 3D &amp; Obra Vocal">
+  <meta property="og:description" content="Engenharia de IA aplicada, experiências WebGL, Trust &amp; Safety e música independente.">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080406'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ff304f'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23f2eee7'/%3E%3C/svg%3E" type="image/svg+xml">
   <style>
     :root {
@@ -24,6 +30,7 @@
       --measure: 74rem;
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -64,12 +71,12 @@
     .brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font-weight: 650; letter-spacing: .04em; }
     .mark { width: 1.8rem; height: 1.8rem; border: 1px solid #ff98a7; border-radius: .35rem; background: linear-gradient(145deg, #f3dadd, #6e071a 38%, #df173d 58%, #240309); box-shadow: inset 0 1px rgba(255,255,255,.65), 0 0 2rem rgba(255, 48, 79, .45); }
     .nav-links { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; font-size: .88rem; color: var(--muted); }
-    .nav-links a { text-decoration: none; }
+    .nav-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
     .nav-links a:hover { color: var(--ink); }
     main { padding: 4.5rem 0 6rem; }
     .breadcrumb { color: var(--cyan); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
     h1, h2, h3 { line-height: 1.08; letter-spacing: -.035em; }
-    h1 { max-width: 13ch; margin: 1rem 0 1.4rem; font-size: clamp(3.2rem, 9.5vw, 7.4rem); font-weight: 500; }
+    h1 { max-width: 13ch; margin: 1rem 0 1.4rem; font-size: clamp(2.4rem, 9.5vw, 7.4rem); font-weight: 500; overflow-wrap: anywhere; }
     h2 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 500; }
     h3 { margin: .4rem 0 .6rem; font-size: 1.22rem; font-weight: 600; }
     .lede { max-width: 52rem; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.32rem); }
@@ -80,7 +87,7 @@
     .button:hover { transform: translateY(-1px); }
     section { margin-top: 6.5rem; }
     .section-intro { max-width: 48rem; color: var(--muted); }
-    .module-grid, .surface-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1px; margin-top: 2rem; background: var(--line); border: 1px solid var(--line); }
+    .module-grid, .surface-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1px; margin-top: 2rem; background: var(--line); border: 1px solid var(--line); }
     .module, .surface-card { min-height: 12rem; padding: 1.4rem; background: var(--panel); text-decoration: none; transition: background .2s ease, transform .2s ease; display: flex; flex-direction: column; justify-content: space-between; }
     .surface-card { background: var(--panel-alt); }
     .module:hover, .surface-card:hover { background: #1a121b; transform: translateY(-2px); }
@@ -91,18 +98,21 @@
     .module:nth-child(4) .module-id { color: var(--amber); }
     .module:nth-child(5) .module-id { color: #f5a6d8; }
     .module p, .surface-card p { margin: 0; color: var(--muted); font-size: .92rem; }
-    .surface-url { display: inline-block; margin-top: .85rem; font-family: Consolas, "Courier New", monospace; font-size: .76rem; color: var(--amber); opacity: .9; }
-    .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .surface-url { overflow-wrap: anywhere; display: inline-block; margin-top: .85rem; font-family: Consolas, "Courier New", monospace; font-size: .76rem; color: var(--amber); opacity: .9; }
+    .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin-top: 2rem; }
     .principle { padding: 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: rgba(16, 19, 27, .72); }
     .principle strong { color: var(--ink); }
     .principle p { margin-bottom: 0; color: var(--muted); font-size: .92rem; }
     .terminal { overflow: hidden; margin-top: 2.2rem; border: 1px solid rgba(255, 188, 198, .48); border-radius: .65rem; background: linear-gradient(180deg, rgba(71, 12, 23, .88), rgba(12, 4, 7, .94)); box-shadow: inset 0 1px rgba(255,255,255,.2), 0 1.5rem 5rem rgba(178,0,33,.2); }
     .terminal-bar { display: flex; align-items: center; gap: .5rem; padding: .65rem .8rem; border-bottom: 1px solid rgba(255,255,255,.18); background: linear-gradient(#8f263a, #3c0913); font: 600 .78rem/1 "Segoe UI", sans-serif; text-shadow: 0 1px #000; }
     .orb { width: .72rem; height: .72rem; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; background: radial-gradient(circle at 35% 25%, #fff, #ff3152 35%, #4b020f 80%); }
-    .terminal pre { margin: 0; padding: 1.35rem; white-space: pre-wrap; color: #ffd7dc; font: 400 .89rem/1.65 Consolas, "Courier New", monospace; }
+    .terminal pre { overflow-wrap: anywhere; margin: 0; padding: 1.35rem; white-space: pre-wrap; color: #ffd7dc; font: 400 .89rem/1.65 Consolas, "Courier New", monospace; }
     .prompt { color: #ff4965; }
     .site-footer { border-top: 1px solid var(--line); padding: 1.5rem 0 3rem; color: var(--muted); font-size: .88rem; }
-    .site-footer p { margin: .25rem 0; }
+    .site-footer p { margin: .25rem 0; overflow-wrap: anywhere; }
+    .module,.surface-card,.principle,.nav-links { min-width: 0; overflow-wrap: anywhere; }
+    .button { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
+    #contenido:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
     @media (max-width: 44rem) {
       .nav { align-items: flex-start; flex-direction: column; }
       main { padding-top: 3rem; }
@@ -111,6 +121,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .module, .surface-card, .button { transition: none; }
+      .module:hover, .surface-card:hover, .button:hover { transform: none; }
     }
   </style>
 </head>
@@ -135,7 +146,7 @@
       </nav>
     </div>
   </header>
-  <main id="contenido" class="shell">
+  <main id="contenido" class="shell" tabindex="-1">
     <section aria-labelledby="hero-title">
       <p class="breadcrumb">São Paulo ↔ Barcelona · Engenharia de IA · WebGL 3D · 2938680 Records DK</p>
       <h1 id="hero-title">Pedro Belentani.</h1>
@@ -145,7 +156,7 @@
         <a class="button gold" href="https://belentani-portfolio.vercel.app">Portfólio Executivo &amp; Cofre AES-256 ↗</a>
         <a class="button" href="https://belentanies.vercel.app/galaxia">Atravessar a Galáxia ↗</a>
         <a class="button" href="./ecosistema.html">Circuito Completo ↗</a>
-        <button class="button galaxy-btn" type="button" id="galaxy-toggle" aria-pressed="true">Galaxia: Infinita</button>
+        <button class="button galaxy-btn" type="button" id="galaxy-toggle" aria-label="Animação da galáxia" aria-pressed="false" hidden>Galáxia: pausada</button>
       </div>
       <div class="terminal" id="bio" aria-label="Biografia executiva e artística em terminal">
         <div class="terminal-bar"><span class="orb" aria-hidden="true"></span><span>BELENTANI.EXE — Perfil Global Verificado (PT · ES · EN · CA)</span></div>
@@ -164,7 +175,7 @@ Independent practice: Python, TypeScript, React, Java, WebGL and AI tooling.
     <section id="modulos" aria-labelledby="modules-title">
       <p class="breadcrumb">Hub Imersivo / belentanies.vercel.app</p>
       <h2 id="modules-title">obra e capítulos principais</h2>
-      <p class="section-intro">Portas diretas verificadas para o hub imersivo público (zero bloqueios de autenticação, compatível com GPU integrada).</p>
+      <p class="section-intro">Portas diretas para o hub imersivo público e suas experiências gráficas.</p>
       <div class="module-grid">
         <a class="module" href="https://belentanies.vercel.app/judas">
           <div>
@@ -212,9 +223,9 @@ Independent practice: Python, TypeScript, React, Java, WebGL and AI tooling.
     </section>
 
     <section id="superficies-verificadas" aria-labelledby="verified-title">
-      <p class="breadcrumb">Produção Verificada / HTTP 200</p>
+      <p class="breadcrumb">Ecossistema / superfícies públicas</p>
       <h2 id="verified-title">ecossistema em produção</h2>
-      <p class="section-intro">Todas as aplicações independentes desplegadas em Vercel e GitHub Pages com verificação de identidade HTML.</p>
+      <p class="section-intro">Índice das aplicações independentes em Vercel e GitHub Pages, organizado por finalidade.</p>
       <div class="surface-grid"><a class="surface-card" href="https://belentani-portfolio.vercel.app/evaluation"><div><span class="surface-tag">APPLIED AI / REACT / JAVA 21</span><h3>Trust &amp; Safety Evaluation Lab</h3><p>Interactive synthetic classification cases, confusion matrix, precision, recall and F1, with reproducible tests.</p></div><span class="surface-url">Open evaluation lab</span></a>
         <a class="surface-card" href="https://belentanies.vercel.app/dark-gospel">
           <div>
@@ -295,7 +306,7 @@ Independent practice: Python, TypeScript, React, Java, WebGL and AI tooling.
       <p class="breadcrumb">Critério / Engenharia &amp; Arte</p>
       <h2 id="principles-title">uma identidade, rigor verificável</h2>
       <div class="principles">
-        <article class="principle"><strong>rotas públicas reais</strong><p>Cada cartão aponta a uma superfície verificada em produção (HTTP 200), sem links órfãos nem bloqueios de login.</p></article>
+        <article class="principle"><strong>rotas públicas reais</strong><p>Cada cartão identifica uma superfície do ecossistema e permite abrir sua versão pública quando disponível.</p></article>
         <article class="principle"><strong>soberania &amp; privacidade</strong><p>Zero rastreadores de terceiros, zero CDNs externas nesta porta de entrada e criptografia AES-256-GCM nos fluxos sensíveis.</p></article>
         <article class="principle"><strong>acessível &amp; otimizado</strong><p>HTML semântico, foco visível, suporte a movimento reduzido e canvas 2D governado para Intel UHD 620.</p></article>
       </div>
@@ -314,12 +325,19 @@ Independent practice: Python, TypeScript, React, Java, WebGL and AI tooling.
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
       const cores = navigator.hardwareConcurrency || 4;
       const lowPowerGpu = cores <= 4;
-      let active = !reduced;
+      let active = !motionPreference.matches;
       let visible = !document.hidden;
-      let w = 0, h = 0, dpr = 1, mx = 0, my = 0, lastFrame = 0;
+      let w = 0, h = 0, dpr = 1, mx = 0, my = 0, lastFrame = 0, raf = null;
+      function stopFrame() { if (raf !== null) cancelAnimationFrame(raf); raf = null; }
+      function scheduleFrame() { if (active && visible && raf === null) raf = requestAnimationFrame(draw); }
+      function syncToggle() {
+        if (!toggle) return;
+        toggle.setAttribute('aria-pressed', String(active));
+        toggle.textContent = active ? 'Galáxia: animada' : 'Galáxia: pausada';
+      }
       const COUNT = lowPowerGpu ? 260 : 380;
       const palette = ['#ff304f', '#ff7588', '#f1c7cb', '#64f0d2', '#b98cff', '#ffffff'];
 
@@ -363,9 +381,10 @@ Independent practice: Python, TypeScript, React, Java, WebGL and AI tooling.
       }
 
       function draw(t) {
+        raf = null;
         if (!visible) return;
         if (active && lowPowerGpu && t - lastFrame < 22) {
-          requestAnimationFrame(draw);
+          scheduleFrame();
           return;
         }
         lastFrame = t;
@@ -395,33 +414,42 @@ Independent practice: Python, TypeScript, React, Java, WebGL and AI tooling.
           ctx.drawImage(sprites[s.spriteIndex], px - diam * 0.5, py - diam * 0.5, diam, diam);
         }
         ctx.globalAlpha = 1;
-        if (active && visible) requestAnimationFrame(draw);
+        scheduleFrame();
       }
 
       document.addEventListener('visibilitychange', () => {
         visible = !document.hidden;
-        if (visible && active) requestAnimationFrame(draw);
+        stopFrame();
+        lastFrame = 0;
+        if (visible) { if (active) scheduleFrame(); else draw(0); }
       });
 
-      window.addEventListener('resize', () => { resize(); if (!active) draw(0); });
+      window.addEventListener('resize', () => { resize(); if (!active && visible) draw(0); });
       window.addEventListener('pointermove', (e) => {
+        if (!active || !visible) return;
         mx = (e.clientX / Math.max(1, w) - 0.5) * 2;
         my = (e.clientY / Math.max(1, h) - 0.5) * 2;
       }, { passive: true });
 
-      if (toggle) {
-        toggle.setAttribute('aria-pressed', String(active));
-        toggle.textContent = active ? 'Galaxia: Infinita' : 'Galaxia: Pausa';
-        toggle.addEventListener('click', () => {
-          active = !active;
-          toggle.setAttribute('aria-pressed', String(active));
-          toggle.textContent = active ? 'Galaxia: Infinita' : 'Galaxia: Pausa';
-          if (active) requestAnimationFrame(draw);
-        });
+      function setActive(next) {
+        stopFrame();
+        active = next;
+        lastFrame = 0;
+        if (!active) { mx = 0; my = 0; }
+        syncToggle();
+        if (active) scheduleFrame();
+        else if (visible) draw(0);
       }
-
+      motionPreference.addEventListener('change', (event) => {
+        if (event.matches) setActive(false);
+      });
+      if (toggle) {
+        toggle.hidden = false;
+        syncToggle();
+        toggle.addEventListener('click', () => setActive(!active));
+      }
       resize();
-      if (active) requestAnimationFrame(draw);
+      if (active) scheduleFrame();
       else draw(0);
     })();
   </script>
