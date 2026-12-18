@@ -994,6 +994,11 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
 #zion-panel{position:fixed;z-index:90;right:max(12px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 63px);width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 145px);overflow:auto;padding:20px;border:1px solid #ffffff28;background:#100914ec;backdrop-filter:blur(24px) saturate(135%);border-radius:18px;color:#fff;box-shadow:0 18px 60px #0009;font-family:system-ui,sans-serif;pointer-events:auto}
 #zion-panel[hidden]{display:none}#zion-panel h2{font-size:20px;font-weight:600;margin:0 32px 18px 0;letter-spacing:-.03em}#zion-close{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff22;background:#ffffff0b;color:white;font-size:24px;cursor:pointer}#zion-panel a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#eee;border:1px solid #ffffff15;background:#ffffff05;border-radius:9px;padding:12px;margin:6px 0;font-size:14px}#zion-panel a:hover{border-color:#ff174c}#zion-panel a i{font-style:normal;width:27px;height:27px;display:grid;place-items:center;border-radius:6px;background:var(--p);color:white}#zion-panel small{display:block;color:#b5a8bf;font-size:10px;margin-top:3px}#zion-panel details{border-top:1px solid #ffffff20;padding:11px 0}#zion-panel summary{cursor:pointer;font-size:13px;font-weight:600}#zion-panel p{font-size:13px;line-height:1.55;color:#c5bdcc}#fatal code{display:none}#fatal{font-family:system-ui}
 @media(max-width:720px){.topbar{top:12px;width:calc(100% - 24px);padding:0 6px}.bottom-dock .nav-btn{min-width:38px;width:38px;height:38px}.bottom-dock .nav-btn svg{width:22px;height:22px}}
+</style><style id="zion-cinematic-entry">
+#boot{background:#000!important;transition:opacity .65s ease,visibility .65s ease;touch-action:manipulation}#boot::after,#boot .boot-core{display:none!important}#zion-enter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:50%;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}#zion-enter::after{content:"";width:6px;height:6px;border-radius:50%;background:#ff1948;box-shadow:0 0 7px #ff174c,0 0 18px #ff003c72;animation:zion-pulse 2.2s ease-in-out infinite}#zion-enter:focus-visible{outline:1px solid #ff4168}#boot.done #zion-enter{pointer-events:none}
+.topbar,.hero,.system-panel,.world-label,.interaction-hint,.cursor-reticle,.scanlines,.cinema-bars{display:none!important}#scene,#webgl{background:#000}.css-fallback{display:none!important}.noise{opacity:.015!important}
+.bottom-dock{position:fixed!important;left:auto!important;right:max(12px,env(safe-area-inset-right))!important;bottom:max(22px,env(safe-area-inset-bottom))!important;transform:none!important;display:flex!important;gap:7px!important;min-height:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important;visibility:hidden;pointer-events:none!important}.bottom-dock::before,.bottom-dock::after{display:none!important}.bottom-dock .nav-btn{width:var(--relic-slot,56px)!important;height:var(--relic-slot,56px)!important;min-width:0!important;padding:0!important;flex:0 0 var(--relic-slot,56px);background:transparent!important;border:0!important;box-shadow:none!important;opacity:0;pointer-events:none!important}.bottom-dock .nav-btn[data-focus=all],.bottom-dock .nav-btn[data-focus=planet]{display:none!important}body.zion-arrived .bottom-dock,body.zion-error .bottom-dock{visibility:visible}body.zion-arrived .bottom-dock .nav-btn,body.zion-error .bottom-dock .nav-btn{pointer-events:auto!important}.bottom-dock .nav-btn:focus-visible{opacity:1;outline:1px solid #fff9;outline-offset:3px}body.zion-error .bottom-dock .nav-btn{opacity:1;background:#170711!important}#zion-panel{bottom:calc(max(22px,env(safe-area-inset-bottom)) + var(--relic-slot,56px) + 10px);max-height:calc(100dvh - 120px);background:#09050eea}#zion-panel[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#zion-enter::after{animation:none}#boot{transition:none}}
 </style></head>
 <body>
   <div id="scene" aria-hidden="true">
@@ -1093,7 +1098,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
   </main>
 
   <aside id="zion-panel" hidden aria-labelledby="zion-title"><button id="zion-close" type="button" aria-label="Cerrar">×</button><h2 id="zion-title"></h2><div id="zion-content"></div></aside>
-<div id="boot" role="status" aria-live="polite">
+<div id="boot"><button id="zion-enter" type="button" aria-label="Entrar en el universo BELENTANI"></button>
     <div class="boot-core">
       <div class="boot-symbol"></div>
       <h2 class="boot-title">Omega visual engine</h2>
@@ -1113,6 +1118,8 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
 
   <script>
     window.__OMEGA_STARTED__ = false;
+    window.__ZION_REQUESTED__ = false;
+    document.getElementById("zion-enter").addEventListener("click", () => { window.__ZION_REQUESTED__ = true; });
     window.__OMEGA_BOOT_ERROR__ = "";
     window.addEventListener("error", function (event) {
       window.__OMEGA_BOOT_ERROR__ = event.message || "Error de carga";
@@ -1125,6 +1132,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
           message.textContent = window.__OMEGA_BOOT_ERROR__ ||
             "No se cargaron los módulos remotos de Three.js. Usa INICIAR_OMEGA.ps1 y verifica la conexión.";
           fatal.classList.add("show");
+          document.body.classList.add("zion-error");
           document.getElementById("boot")?.classList.add("done");
         }
       }
@@ -1152,6 +1160,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
       console.error(error);
       fatalMessage.textContent = String(error?.stack || error?.message || error);
       fatal.classList.add("show");
+      document.body.classList.add("zion-error");
       document.getElementById("boot")?.classList.add("done");
     }
 
@@ -1189,7 +1198,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
       renderer.setClearColor(0x010102, 1);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.18;
+      renderer.toneMappingExposure = 1.07;
 
       let qualityMode = "auto";
       let currentDpr = 1;
@@ -1219,9 +1228,9 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
 
       const bloomPass = new UnrealBloomPass(
         new THREE.Vector2(innerWidth, innerHeight),
-        isMobile ? 0.85 : 1.15,
-        0.68,
-        0.18
+        isMobile ? 0.78 : 0.96,
+        0.72,
+        0.24
       );
       composer.addPass(bloomPass);
 
@@ -1230,8 +1239,8 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
           tDiffuse: { value: null },
           uTime: { value: 0 },
           uResolution: { value: new THREE.Vector2(innerWidth * currentDpr, innerHeight * currentDpr) },
-          uAberration: { value: isMobile ? 0.0011 : 0.0018 },
-          uGrain: { value: 0.035 },
+          uAberration: { value: isMobile ? 0.00055 : 0.00085 },
+          uGrain: { value: 0.012 },
           uVignette: { value: 0.72 }
         },
         vertexShader: `
@@ -1334,7 +1343,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
       const nebulaUniforms = {
         uTime: { value: 0 },
         uRed: { value: new THREE.Color(0xff003c) },
-        uCyan: { value: new THREE.Color(0x4af4ff) }
+        uCyan: { value: new THREE.Color(0x5e75f5) }
       };
 
       const nebula = new THREE.Mesh(
@@ -1493,7 +1502,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
       const planetUniforms = {
         uTime: { value: 0 },
         uRed: { value: new THREE.Color(0xff003c) },
-        uRedHot: { value: new THREE.Color(0xff6b8f) },
+        uRedHot: { value: new THREE.Color(0xff9cb7) },
         uCyan: { value: new THREE.Color(0x64f8ff) }
       };
 
@@ -2053,6 +2062,29 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
       const diamondDust = createOrbitDust(new THREE.Vector3(-4.05, 0.15, 0.3), 0x9dfaff, isMobile ? 90 : 180, 1.0, 1.8);
       scene.add(keyDust, diamondDust);
 
+      // Physical holographic ticket, same Three.js renderer.
+      const ticket = new THREE.Group();
+      ticket.userData.rootName = "ticket";
+      const ticketShape = new THREE.Shape();
+      ticketShape.moveTo(-1,-.48);ticketShape.lineTo(1,-.48);ticketShape.lineTo(1,-.12);
+      ticketShape.quadraticCurveTo(.76,0,1,.12);ticketShape.lineTo(1,.48);
+      ticketShape.lineTo(-1,.48);ticketShape.lineTo(-1,.12);ticketShape.quadraticCurveTo(-.76,0,-1,-.12);ticketShape.closePath();
+      const ticketGeo = new THREE.ExtrudeGeometry(ticketShape,{depth:.045,bevelEnabled:true,bevelSize:.035,bevelThickness:.025,bevelSegments:2,steps:1});
+      ticketGeo.translate(0,0,-.023);
+      const ticketMat = new THREE.MeshPhysicalMaterial({color:0xb39be8,metalness:.68,roughness:.18,clearcoat:1,iridescence:.9,iridescenceIOR:1.55,envMapIntensity:1.9,emissive:0x39162a,emissiveIntensity:.3});
+      const ticketBody = new THREE.Mesh(ticketGeo,ticketMat);ticketBody.userData.rootName="ticket";ticket.add(ticketBody);
+      const ticketEdge = new THREE.LineSegments(new THREE.EdgesGeometry(ticketGeo,20),new THREE.LineBasicMaterial({color:0xfbd1e8,transparent:true,opacity:.65}));ticketEdge.userData.rootName="ticket";ticket.add(ticketEdge);
+      const ticketMarks = [];
+      for(let i=0;i<9;i++){const x=.37+i*.052;ticketMarks.push(x,-.29,.069,x,.29,.069)}
+      ticketMarks.push(-.7,0,.069,-.46,.21,.069,-.46,.21,.069,-.22,0,.069,-.22,0,.069,-.46,-.21,.069,-.46,-.21,.069,-.7,0,.069);
+      const ticketMarkGeo=new THREE.BufferGeometry();ticketMarkGeo.setAttribute("position",new THREE.Float32BufferAttribute(ticketMarks,3));
+      const ticketMarkMesh=new THREE.LineSegments(ticketMarkGeo,new THREE.LineBasicMaterial({color:0xffe6ce,transparent:true,opacity:.88}));ticketMarkMesh.userData.rootName="ticket";ticket.add(ticketMarkMesh);
+      ticket.visible=false;scene.add(ticket);
+      const trailCount=isMobile?115:220,trailPositions=new Float32Array(trailCount*6),trailSeeds=[];
+      for(let i=0;i<trailCount;i++){const a=i*2.39996323,r=.6+Math.sqrt((i+.5)/trailCount)*8.4;trailSeeds.push([Math.cos(a)*r,Math.sin(a)*r,(i*.61803398875)%1]);}
+      const trailGeo=new THREE.BufferGeometry();trailGeo.setAttribute("position",new THREE.BufferAttribute(trailPositions,3).setUsage(THREE.DynamicDrawUsage));
+      const trailMat=new THREE.LineBasicMaterial({color:0xffb5c9,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+      const flightTrails=new THREE.LineSegments(trailGeo,trailMat);flightTrails.frustumCulled=false;flightTrails.visible=false;scene.add(flightTrails);
       // ---------- INTERACCIÓN / CÁMARA ----------
       const focusPresets = {
         all: {
@@ -2077,6 +2109,40 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         }
       };
 
+      const journeyDuration=reducedMotion?0:8400;
+      let flightStart=null,arrived=false;
+      const arrivePosition=focusPresets.all.position.clone(),flightOrigin=new THREE.Vector3(0,.1,49);
+      const dockRay=new THREE.Vector3(),dockDirection=new THREE.Vector3(),dockTarget=new THREE.Vector3();
+      const relicBases={diamond:new THREE.Vector3(-4.05,.22,.35),key:new THREE.Vector3(4.15,.12,.32),machine:new THREE.Vector3(0,0,0)};
+      diamond.geometry.computeBoundingSphere();
+      const relicRadius=diamond.geometry.boundingSphere.radius;
+      const ease=x=>{x=THREE.MathUtils.clamp(x,0,1);return x*x*(3-2*x)};
+      const relicButtons=["diamond","machine","key","ticket"].map(name=>document.querySelector(name==="ticket"?"#zion-ticket":".bottom-dock [data-focus="+name+"]"));
+      let lastDockW=-1,lastDockH=-1,slot=56,dockCenters=[];
+      function dockLayout(amount,t){
+        if(lastDockW!==innerWidth||lastDockH!==innerHeight){
+          lastDockW=innerWidth;lastDockH=innerHeight;slot=Math.max(42,Math.min(74,Math.floor((innerWidth-50)/4)));
+          document.documentElement.style.setProperty("--relic-slot",slot+"px");
+          dockCenters=relicButtons.map(b=>{const r=b.getBoundingClientRect();return [r.left+r.width*.5,r.top+r.height*.5]});
+        }
+        camera.updateMatrixWorld();
+        const unit=2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))/innerHeight;
+        let i=0;
+        for(const [name,obj,scale] of [["diamond",diamond,slot*unit*.41/relicRadius],["machine",machine,slot*unit*.41/3.35],["key",key,slot*unit*.39/1.7],["ticket",ticket,slot*unit*.43/1.05]]){
+          const [x,y]=dockCenters[i++];
+          dockRay.set(2*x/innerWidth-1,1-2*y/innerHeight,.5).unproject(camera);
+          dockDirection.copy(dockRay).sub(camera.position).normalize();
+          dockTarget.copy(camera.position).addScaledVector(dockDirection,-camera.position.z/dockDirection.z);
+          dockTarget.y+=Math.sin(t*1.25+i)*unit*2.3;
+          if(name==="ticket"){ticket.visible=amount>.05;ticket.position.copy(dockTarget);ticket.rotation.set(.16*Math.sin(t*.8),.25*Math.sin(t*.7),-.12);ticket.scale.setScalar(Math.max(.001,scale*amount));}
+          else {const initialScale=name==="diamond"?1.12:name==="key"?.94:1;obj.position.lerpVectors(relicBases[name],dockTarget,amount);obj.scale.setScalar(THREE.MathUtils.lerp(initialScale,scale,amount));}
+        }
+        diamondWire.position.copy(diamond.position);diamondWire.rotation.copy(diamond.rotation);diamondWire.scale.copy(diamond.scale);
+        keyGlow.position.copy(key.position);keyGlow.position.z-=.36;diamondGlow.position.copy(diamond.position);diamondGlow.position.z-=.36;
+        keyGlow.scale.set(THREE.MathUtils.lerp(3.6,slot*unit*1.1,amount),THREE.MathUtils.lerp(3.6,slot*unit*1.1,amount),1);
+        diamondGlow.scale.set(THREE.MathUtils.lerp(3.8,slot*unit*1.1,amount),THREE.MathUtils.lerp(3.8,slot*unit*1.1,amount),1);
+        keyDust.visible=diamondDust.visible=amount<.2;
+      }
       let activeFocus = "all";
       const desiredPosition = focusPresets.all.position.clone();
       const desiredTarget = focusPresets.all.target.clone();
@@ -2111,7 +2177,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
       }
 
       document.querySelectorAll("[data-focus]").forEach((element) => {
-        element.addEventListener("click", () => setFocus(element.dataset.focus));
+        if(!element.closest(".bottom-dock")) element.addEventListener("click", () => setFocus(element.dataset.focus));
       });
 
       function updatePointer(event) {
@@ -2129,7 +2195,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         updatePointer(event);
         raycaster.setFromCamera(mouse,camera);
         const root=raycaster.intersectObjects(clickable,true).find(hit=>hit.object.userData.rootName)?.object.userData.rootName;
-        if(root){setFocus(root);document.dispatchEvent(new CustomEvent("zion-select",{detail:root}));}
+        if(root && document.body.classList.contains("zion-arrived")){document.dispatchEvent(new CustomEvent("zion-select",{detail:root}));}
       });
 
       const clickable = [
@@ -2138,7 +2204,8 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         planet,
         atmosphere,
         ...key.children,
-        ...machine.children
+        ...machine.children,
+        ticket
       ];
 
       // ---------- ETIQUETAS 3D → HTML ----------
@@ -2245,8 +2312,8 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         diamondDust.material.uniforms.uPixelRatio.value = currentDpr;
         cinematicPass.uniforms.uResolution.value.set(innerWidth * currentDpr, innerHeight * currentDpr);
 
-        bloomPass.strength = qualityMode === "eco" ? 0.72 : qualityMode === "ultra" ? 1.34 : (isMobile ? 0.85 : 1.15);
-        cinematicPass.uniforms.uGrain.value = qualityMode === "eco" ? 0.02 : 0.035;
+        bloomPass.strength = qualityMode === "eco" ? 0.62 : qualityMode === "ultra" ? 1.06 : (isMobile ? 0.78 : 0.96);
+        cinematicPass.uniforms.uGrain.value = qualityMode === "eco" ? 0.008 : 0.012;
         qualityBtn.title = `Calidad: ${qualityMode.toUpperCase()}`;
       }
 
@@ -2347,8 +2414,25 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         tempCameraPosition.copy(desiredPosition);
         tempCameraPosition.x += mouseSmooth.x * (activeFocus === "all" ? 0.38 : 0.13);
         tempCameraPosition.y += mouseSmooth.y * (activeFocus === "all" ? 0.24 : 0.09);
-        camera.position.lerp(tempCameraPosition, 0.045);
-        camera.lookAt(currentTarget);
+        let dockAmount=0,flightProgress=0;
+        if(!arrived){
+          if(window.__ZION_REQUESTED__ && flightStart===null)flightStart=nowMs;
+          if(flightStart===null){camera.position.copy(flightOrigin);camera.fov=43;camera.updateProjectionMatrix();camera.lookAt(0,0,0);}
+          else {
+            flightProgress=journeyDuration?Math.min(1,(nowMs-flightStart)/journeyDuration):1;
+            const p=flightProgress;
+            const dive=ease(p/.72),settle=ease((p-.72)/.28);
+            camera.position.set(Math.sin(dive*Math.PI)*.34,THREE.MathUtils.lerp(.1,.24,settle),p<.72?THREE.MathUtils.lerp(49,4.8,dive):THREE.MathUtils.lerp(4.8,arrivePosition.z,settle));
+            camera.fov=43+Math.sin(Math.PI*Math.min(1,p/.72))*13;
+            camera.updateProjectionMatrix();camera.lookAt(0,0,0);
+            dockAmount=ease((p-.66)/.34);
+            const intensity=Math.sin(Math.PI*Math.min(1,p/.79));
+            flightTrails.visible=p<.79;trailMat.opacity=intensity*.49;
+            if(flightTrails.visible){for(let i=0;i<trailCount;i++){const [x,y,seed]=trailSeeds[i];const z=-1.4-((seed+p*3.2)%1)*28;const j=i*6;trailPositions[j]=x;trailPositions[j+1]=y;trailPositions[j+2]=camera.position.z+z;trailPositions[j+3]=x;trailPositions[j+4]=y;trailPositions[j+5]=camera.position.z+z+Math.min(-z-.2,.3+intensity*3.6);}trailGeo.attributes.position.needsUpdate=true;}
+            if(p>=1){arrived=true;dockAmount=1;flightTrails.visible=false;camera.position.copy(arrivePosition);camera.fov=43;camera.updateProjectionMatrix();camera.lookAt(0,0,0);document.body.classList.add("zion-arrived");document.body.dataset.zionStage="arrived";}
+          }
+        }else{camera.position.lerp(tempCameraPosition,0.045);camera.lookAt(currentTarget);dockAmount=1;}
+        
 
         nebula.rotation.y = time * 0.0035 * motion;
         stars.rotation.y = time * 0.004 * motion;
@@ -2395,8 +2479,8 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         diamondDust.material.uniforms.uTime.value = time;
 
         const pulse = 0.9 + Math.sin(time * 1.48) * 0.11;
-        redLight.intensity = 14 + pulse * 4;
-        planetGlow.material.opacity = 0.16 + pulse * 0.055;
+        redLight.intensity = 12.5 + pulse * 3.2;
+        planetGlow.material.opacity = 0.125 + pulse * 0.045;
         keyGlow.material.opacity = 0.17 + Math.sin(time * 1.2) * 0.035;
         diamondGlow.material.opacity = 0.14 + Math.sin(time * 1.65) * 0.035;
 
@@ -2412,10 +2496,13 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
           canvas.style.cursor = hoveredRoot ? "pointer" : "default";
         }
 
+        if(flightStart!==null||arrived)dockLayout(dockAmount,time);
         updateLabels();
-        updateTelemetry(nowMs, time);
-        composer.render();
-        if(!document.body.classList.contains("zion-rendered")){document.body.classList.add("zion-rendered");requestAnimationFrame(()=>boot.classList.add("done"));}
+        updateTelemetry(nowMs,time);
+        try{composer.render();}catch(e){renderer.setAnimationLoop(null);fail(e);return;}
+        if(!document.body.classList.contains("zion-rendered")){document.body.classList.add("zion-rendered");document.body.dataset.zionStage="ready";}
+        if(flightStart!==null&&!boot.classList.contains("done")){boot.classList.add("done");if(!arrived)document.body.dataset.zionStage="flight";}
+        
       }
 
       renderer.setAnimationLoop(animate);
