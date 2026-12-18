@@ -55,6 +55,6 @@ export function verifyPlatformLinks(html) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../portal.html", import.meta.url), "utf8");
   console.log("Platform portal links OK:", verifyPlatformLinks(html));
 }

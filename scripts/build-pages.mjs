@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
  */
 export const PUBLIC_FILES = Object.freeze([
   'index.html',
+  'portal.html',
   'ecosistema.html',
   'noiacore/index.html',
   'artista/index.html',

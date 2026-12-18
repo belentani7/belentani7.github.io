@@ -12,7 +12,7 @@ test('professional profile separates employment and independent work',()=>{
  assert.match(html,/id="print"/);
 });
 test('public portal and sitemap link to professional profile',()=>{
- assert.match(read('index.html'),/href="\.\/professional\/"/);
+ assert.match(read('portal.html'),/href="\.\/professional\/"/);
  assert.match(read('sitemap.xml'),/https:\/\/www.belentani.es\/professional\//);
  assert.match(read('robots.txt'),/https:\/\/www.belentani.es\/sitemap.xml/);
 });
