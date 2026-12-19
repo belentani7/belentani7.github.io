@@ -1,0 +1,62 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BELENTANI · Atlas orbital</title>
+<link rel=stylesheet href="atlas.css">
+<body><header><a href="../">◈ BELENTANI</a><a href="campus.html">Campus ↗</a></header>
+<main><canvas aria-hidden=true></canvas>
+<article><small id=code></small><h1></h1><p></p><a id=launch>Entrar ↗</a></article>
+<aside><button id=prev aria-label="Anterior">←</button><button id=motion>Ⅱ</button><button id=next aria-label="Siguiente">→</button></aside></main>
+<nav></nav><footer><a href="laboratorio.html">Java + Python</a><button id=another>＋ Dimensión</button><span id=dimension></span></footer>
+<script>
+const $=q=>document.querySelector(q), worlds=[
+['ZionCity','Explora las cuatro crónicas de Omega. Sigue las señales entre galaxias y descubre la Pentada.','ZionCity/',14],
+['ZION','Motor visual de partículas y composición. Entra en Omega para recorrer sus 44 nodos.','zion/',186],
+['Estudio rojo','Moldea metal con el pulso de un sintetizador orbital. Guarda la sesión y exporta la imagen.','estudio/',354],
+['NOIACORE','Laboratorio de percepción, shaders y proyectos guardados en este dispositivo.','noiacore/',266],
+['Alejandría','Busca en el archivo histórico, practica idiomas o sigue una ruta de programación.','campus.html',42],
+['Open School','428 materiales de estudio. Marca tus favoritos y conserva tus avances.','escuela/cursos.html',150],
+['Room','Una habitación 3D con vestuario, ensayo vocal, estudio musical y pasarela.','room/',324]]
+const canvas=$('canvas'),g=canvas.getContext('2d'),tex=document.createElement('canvas'),c=tex.getContext('2d')
+let index=0,dim=0,t=0,last=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches
+function planet(){
+ const hue=worlds[index][3]+dim%50,n=540;tex.width=tex.height=n;
+ const data=c.createImageData(n,n),d=data.data,phase=(dim+index)*1.716
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+ let x=i/270-1,y=j/270-1,r=x*x+y*y;if(r>1)continue
+ let z=Math.sqrt(1-r),a=Math.atan2(x,z),b=Math.asin(y),v=b*13+2*Math.sin(3*a+phase+4*b)+Math.cos(6*b-3*a)
+ let f=0;for(let k=1;k<=32;k*=2) f+=Math.sin(v*k+Math.cos(5*k*a+phase)*1.5)/Math.pow(k,.55)
+ let lum=Math.max(0,.27-.68*x-.55*y+.15*z)*(.55+.24*f+.08*Math.sin(22*v+f*10)+.11*Math.random()),rim=(1-z)**3
+ for(let q=0;q<3;q++)d[(j*n+i)*4+q]=8+lum*(130+126*Math.cos((hue-q*120)*Math.PI/180))+155*rim+Math.max(0,lum-1)*80
+ d[(j*n+i)*4+3]=255}
+ c.putImageData(data,0,0)
+}
+function select(i){
+ index=(i+worlds.length)%worlds.length;let [name,desc,url,hue]=worlds[index]
+ document.documentElement.style.setProperty('--tone',hue+dim%50)
+ $('h1').textContent=name;$('p').textContent=desc;$('#launch').href=url+(dim?'?dimension='+dim:'');$('#code').textContent='ÓRBITA 0'+(index+1)+' / 07'
+ $('#dimension').textContent='DIM · '+dim.toString(36).toUpperCase().padStart(4,'0')
+ Array.from($('nav').children).forEach((el,k)=>el.classList.toggle('active',k===index))
+ history.replaceState(null,'','#'+dim+'-'+index);planet();paint()
+}
+function paint(){
+ const w=canvas.width,h=canvas.height,m=innerWidth<740,x=m?w*.5:w*.71,y=m?h*.265:h*.5,r=Math.min(w*(m?.27:.181),h*(m?.20:.36))
+ g.fillStyle='#06060c';g.fillRect(0,0,w,h)
+ for(let i=1;i<500;i++){g.fillStyle='rgba(236,232,255,'+(.43+.32*Math.sin(i+t))+')';g.fillRect((i*871.34+t*i%23)%w,(i*i*3.71+dim)%h,i%3*.65+1,1.3)}
+ g.save();g.translate(x,y);let hue=worlds[index][3]+dim%50
+ let glow=g.createRadialGradient(0,0,r*.8,0,0,r*1.65);glow.addColorStop(0,'hsla('+hue+',90%,53%,.56)');glow.addColorStop(1,'transparent');g.fillStyle=glow;g.fillRect(-2*r,-2*r,4*r,4*r)
+ g.rotate(-.27+.08*Math.sin(t*.3))
+ for(let half=1;half>=0;half--){
+ for(let k=0;k<57;k++){g.beginPath();g.strokeStyle='hsla('+hue+',86%,77%,'+(k%7?.12:.6)+')';g.ellipse(0,0,r*(1.16+k*.013),r*(.24+k*.002),0,half*Math.PI,(1+half)*Math.PI);g.stroke()}
+ if(half){g.save();g.rotate(.15*Math.sin(.31*t));g.drawImage(tex,-r,-r,r*2,r*2);g.restore()}}
+ for(let k=0;k<4;k++){let a=t*.3+k*1.57;g.beginPath();g.fillStyle='#fff6eb';g.arc(Math.cos(a)*1.8*r,Math.sin(a)*.35*r,2+k,0,7);g.fill()}
+ g.restore()
+}
+function resize(){canvas.width=canvas.clientWidth*Math.min(devicePixelRatio,1.6);canvas.height=canvas.clientHeight*Math.min(devicePixelRatio,1.6);paint()}
+worlds.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>select(i);$('nav').append(b)})
+$('#next').onclick=()=>select(index+1);$('#prev').onclick=()=>select(index-1)
+$('#another').onclick=()=>{dim=crypto.getRandomValues(new Uint32Array(1))[0];select(dim%7)}
+function label(){$('#motion').textContent=paused?'▶':'Ⅱ';$('#motion').ariaLabel=paused?'Animar':'Pausar'}
+$('#motion').onclick=()=>{paused=!paused;label()};label()
+let start;canvas.onpointerdown=e=>start=e.clientX;canvas.onpointerup=e=>{if(Math.abs(e.clientX-start)>40)select(index+(start>e.clientX?1:-1))}
+onkeydown=e=>{if(e.key==='ArrowRight')select(index+1);if(e.key==='ArrowLeft')select(index-1)}
+let match=location.hash.match(/^#(\d{1,10})-([0-6])$/);if(match)dim=+match[1];select(match?+match[2]:0);onresize=resize;resize()
+requestAnimationFrame(function animate(now){if(!paused&&now-last>32){t+=Math.min(.08,(now-last)/1000);last=now;paint()}requestAnimationFrame(animate)})
+</script></body></html>

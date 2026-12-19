@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pulso · Java y Python</title><link rel="stylesheet" href="atlas.css">
+<style>#steps{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:20px 0}#steps span{text-align:center;background:#262334;padding:16px 0;border-radius:8px}#steps .hit{background:var(--accent);color:black}#steps .now{outline:2px solid white;outline-offset:2px}label{display:grid;gap:4px}pre{padding:16px;border:1px solid #444156;font:14px/1.6 monospace}select{color:white}#notes{color:#8ce5cd}</style>
+<header><a href="./">← Atlas</a><b>PULSO</b><a href="campus.html">Campus</a></header>
+<section><small>CÓDIGO Y SONIDO / 01</small><h2>Programa una secuencia rítmica</h2><p>Elige cuántos golpes repartir en un ciclo. El operador % devuelve el resto de una división. Cuando el resto cae por debajo del número de golpes, suena un pulso.</p>
+<div class=row><label>Pasos<select id=n><option>8</option><option>12</option><option>16</option></select></label><label>Golpes <output id=count></output><input id=k type=range min=1 max=8 value=3></label><label>Giro <output id=turn></output><input id=g type=range min=0 max=7 value=0></label><button id=play>▶ Escuchar</button></div><div id=steps></div>
+<div class=row><button id=java>Java</button><button id=py>Python</button><a href="Pulso.java" download>↓ Pulso.java</a><a href="pulso.py" download>↓ pulso.py</a></div>
+<pre id=source></pre><p>El navegador reproduce el algoritmo en JavaScript. Descarga los ejemplos y compara sus salidas con <code>java Pulso.java</code> y <code>python3 pulso.py</code>.</p>
+<h3>Reto</h3><p>Construye una secuencia de 12 pasos con 5 golpes. Desplázala hasta que el primer paso sea silencio y el segundo suene.</p><button id=check>Comprobar</button><p id=notes role=status></p></section>
+<script>
+const $=id=>document.getElementById(id)
+let pista=[],modo='java',ctx,timer,pos=0
+function render(){
+ let n=+$('n').value
+ $('k').max=n;$('g').max=n-1
+ let k=+$('k').value,g=+$('g').value
+ $('count').value=k;$('turn').value=g
+ pista=Array.from({length:n},(_,i)=>Number((i+g)*k%n<k))
+ $('steps').innerHTML=pista.map(x=>'<span class="'+(x?'hit':'')+'">'+x+'</span>').join('')
+ $('source').textContent=modo==='java'?`int[] pista = new int[${n}];
+for (int i = 0; i < ${n}; i++) {
+    pista[i] = ((i + ${g}) * ${k}) % ${n} < ${k} ? 1 : 0;
+}`:`pista = [
+    int((i + ${g}) * ${k} % ${n} < ${k})
+    for i in range(${n})
+]`
+ for(let key of ['java','py'])$(key).classList.toggle('active',key===modo)
+ $('notes').textContent='';pos=0
+}
+for(let key of ['n','k','g'])$(key).oninput=render
+for(let key of ['java','py'])$(key).onclick=()=>{modo=key;render()}
+function tick(){
+ let i=pos++%pista.length
+ Array.from($('steps').children).forEach((el,j)=>el.classList.toggle('now',j===i))
+ if(!pista[i])return
+ const t=ctx.currentTime,o=ctx.createOscillator(),v=ctx.createGain()
+ o.frequency.setValueAtTime(240,t);o.frequency.exponentialRampToValueAtTime(65,t+.1)
+ v.gain.setValueAtTime(.17,t);v.gain.exponentialRampToValueAtTime(.0001,t+.16)
+ o.connect(v).connect(ctx.destination);o.start();o.stop(t+.17)
+}
+$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Escuchar';pos=0;document.querySelector('.now')?.classList.remove('now');return}
+ ctx??=new AudioContext();ctx.resume();tick();timer=setInterval(tick,180);$('play').textContent='■ Detener'}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)$('play').click()})
+$('check').onclick=()=>{$('notes').textContent=pista.length!==12?'El ciclo necesita 12 pasos.':+$('k').value!==5?'Ajusta los golpes a 5.':pista[0]||!pista[1]?'Prueba otro giro. Busca 0 y 1 al principio.':'✓ Resuelto. El giro desplaza los golpes y conserva su cantidad.'}
+render()
+</script></html>

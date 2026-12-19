@@ -1,0 +1,57 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Alejandría · BELENTANI</title><link rel=stylesheet href=atlas.css>
+<header><a href="./">← Atlas</a><b>ALEJANDRÍA</b><a href="escuela/cursos.html">Open School ↗</a></header>
+<section><small id=stats></small><h2>¿Qué quieres aprender?</h2>
+<div class=row><input aria-label=Buscar placeholder="Buscar por tema" type=search id=q><select aria-label=Colección id=filter><option value="">Todo el campus</option><option>Open School</option></select><button id=pending>Pendientes</button><button id=quiz>Idiomas · PT / ES</button></div>
+<p class=row><a href="escuela/universal-rutas/java-21-profesional.html">Java 21</a><a href="escuela/universal-rutas/frontend-web-html-a-frameworks.html">Frontend</a><a href="escuela/universal-rutas/ai-en-producto-llm-a-agentes.html">IA aplicada</a><a href="escuela/evaluacion.html">Evaluación</a><a href="escuela/certificacion.html">Certificación</a></p>
+<div id=count aria-live=polite></div><div id=list></div><p class=row><button id=back>←</button><span id=page></span><button id=forward>→</button></p>
+<p class=row><a href="../ux-academy/">UX Academy</a><a href="laboratorio.html">Java y Python</a></p></section>
+<dialog id=dialog><button id=close>Cerrar ×</button><div id=reader></div></dialog>
+<script src=actual.js></script><script src=historia.js></script><script>
+const $=id=>document.getElementById(id)
+function element(root,tag,text,fn){let e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;$(root).append(e);return e}
+let offset=0,only=false,filtered=[],all=[...actual.map(a=>({...a,group:'Open School',id:a.url})),...historia]
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+for(let a of all)a.search=norm(a.title+' '+a.group+' '+(a.path||a.url))
+for(let g of new Set(historia.map(a=>a.group)))element('filter','option',g)
+function read(key,def){try{return JSON.parse(localStorage.getItem(key))||def}catch{return def}}
+function completed(){return new Set([...read('open-school-library-v1',{}).done||[],...read('atlas.read',[])])}
+function render(reset=true){
+ if(reset)offset=0
+ const done=completed(),terms=norm($('q').value).split(/\s+/)
+ filtered=all.filter(a=>(!only||!done.has(a.id))&&(!$('filter').value||a.group===$('filter').value)&&terms.every(t=>a.search.includes(t)))
+ offset=Math.max(0,Math.min(offset,(Math.ceil(filtered.length/12)-1)*12))
+ $('list').replaceChildren()
+ $('stats').textContent=actual.length+' materiales actuales · '+historia.length+' lecturas históricas · '+all.filter(a=>done.has(a.id)).length+' completados'
+ $('count').textContent=filtered.length?filtered.length+' resultados':'Sin resultados. Prueba otro término.'
+ for(let a of filtered.slice(offset,offset+12))element('list','button',(done.has(a.id)?'✓ ':'')+a.title+'  /  '+a.group,()=>openLesson(a))
+ $('page').textContent=filtered.length?1+offset/12+' de '+Math.ceil(filtered.length/12):'0'
+ $('back').disabled=offset===0;$('forward').disabled=offset+12>=filtered.length
+}
+function show(title){$('reader').replaceChildren();element('reader','h2',title);if(!$('dialog').open)$('dialog').showModal();$('dialog').scrollTop=0}
+function openLesson(a){
+ show(a.title);element('reader','small',a.group+' · '+(a.url||a.id.slice(0,10)))
+ if(a.url){let link=element('reader','a','Abrir material ↗');link.href='escuela/'+a.url;link.style.display='block'}
+ else element('reader','pre',a.body)
+ let row=element('reader','div','');row.id='actions';row.className='row'
+ if('speechSynthesis' in window&&a.body)element('actions','button','Leer / parar',()=>{if(speechSynthesis.speaking)return speechSynthesis.cancel();for(let part of a.body.match(/[\s\S]{1,180}(?:\s|$)/g)||[]){let speech=new SpeechSynthesisUtterance(part);speech.lang='es-ES';speechSynthesis.speak(speech)}})
+ element('actions','button',completed().has(a.id)?'Marcar pendiente':'Completar',()=>{
+ let key=a.url?'open-school-library-v1':'atlas.read',obj=read(key,a.url?{saved:[],done:[]}:[]),set=new Set(a.url?obj.done:obj)
+ if(set.has(a.id))set.delete(a.id);else set.add(a.id)
+ localStorage.setItem(key,JSON.stringify(a.url?{...obj,done:[...set]}:[...set]));$('dialog').close();render(false)})
+}
+$('dialog').onclose=()=>window.speechSynthesis?.cancel();$('close').onclick=()=>$('dialog').close()
+$('q').oninput=$('filter').onchange=()=>render();$('pending').onclick=()=>{only=!only;$('pending').classList.toggle('active',only);render()}
+$('back').onclick=()=>{offset-=12;render(false);scrollTo(0,0)};$('forward').onclick=()=>{offset+=12;render(false);scrollTo(0,0)}
+const deck=[['A oficina fica no centro.','El taller está en el centro.','La oficina está en el centro.'],['Estou grávida.','Estoy embarazada.','Estoy grave.'],['A pasta está na mesa.','La carpeta está en la mesa.','La mesa está limpia.'],['Vou tirar uma foto.','Voy a hacer una foto.','Voy a tirar una foto a la basura.'],['Preciso de uma borracha para apagar.','Necesito una goma de borrar.','Necesito una botella.'],['O polvo vive no mar.','El pulpo vive en el mar.','El polvo vive en el mar.'],['A janela está fechada.','La ventana está cerrada.','La ventana tiene fecha.'],['O rato fugiu.','El ratón escapó.','El rato pasó.']]
+$('quiz').onclick=()=>{
+ let queue=deck.map((_,i)=>i),errors=0
+ function ask(){
+ if(!queue.length){show('Repaso completado');element('reader','p','8 expresiones dominadas en esta ronda · '+errors+' repeticiones.');localStorage.setItem('atlas.quiz',JSON.stringify({errors,date:Date.now()}));return}
+ let i=queue.shift(),[q,r,w]=deck[i];show(q);element('reader','p','Elige la traducción al español. Las respuestas fallidas vuelven al final.')
+ let answers=element('reader','div','');answers.id='answers';answers.className='row'
+ if('speechSynthesis' in window)element('reader','button','Escuchar en portugués',()=>{let u=new SpeechSynthesisUtterance(q);u.lang='pt-BR';speechSynthesis.speak(u)})
+ for(let opt of Math.random()<.5?[r,w]:[w,r])element('answers','button',opt,()=>{answers.replaceChildren();if(opt!==r){queue.push(i);errors++}element('answers','p',(opt===r?'✓ Correcto. ':'Se repetirá. ')+r);element('answers','button','Continuar',ask)})
+ }ask()
+}
+window.onpageshow=()=>render(false);render()
+</script></html>

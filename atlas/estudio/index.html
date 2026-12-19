@@ -1,0 +1,94 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BELENTANI — ZION / Estudio Rojo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090708;color:#fff4ef;font:15px Arial,sans-serif}canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:pan-y}header,footer,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{padding:18px 4vw;justify-content:space-between;border-bottom:1px solid #392226}strong{letter-spacing:4px}small,button,input,select,a,footer,label{font:12px monospace;letter-spacing:1px}button,a,input,select{background:#180f12;color:inherit;padding:12px;border:1px solid #513438;border-radius:4px;cursor:pointer;text-decoration:none}button:hover,a:hover,button.on,.hot{background:#f23428;color:white;border-color:#ff675b}nav button{background:none;border:0}main{position:relative;min-height:70svh;overflow:hidden;background:radial-gradient(ellipse at 68%,#5a0d11,transparent 58%)}article{position:relative;pointer-events:none;padding:9vh 5vw 6vh;width:fit-content}article button,article input,article select{pointer-events:auto}h1{font-size:clamp(72px,12vw,205px);line-height:.83;letter-spacing:-.085em;margin:28px 0;background:linear-gradient(#fff,#e4cbcb 44%,#8c6260 49%,#fff 60%,#ba7773);background-clip:text;color:transparent}p{line-height:1.55;max-width:48ch}small{color:#ff7767}section{padding:22px 4vw;border-block:1px solid #432127;display:grid;gap:16px}label{display:flex;align-items:center;gap:8px}input{accent-color:#f32;padding:6px;max-width:100%}dialog{background:#120c10;color:inherit;border:1px solid #743236;padding:28px;width:min(640px,95vw)}dialog::backdrop{background:#060204ba;backdrop-filter:blur(10px)}h2{font-size:34px;margin:12px 0}#keys button{min-width:50px;height:53px;border-top:3px solid #fa4531}#wall{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}img{width:100%}#status{color:#ff9382;font:13px monospace} @media(max-width:720px){article{padding:36px 5vw 20px}article p{margin-top:33vh;background:#090708bd}nav{gap:0}nav button{padding:9px}header{padding:12px}main{min-height:0}h1{margin-top:16px}button{padding:10px}}
+@media print{body>*:not(dialog),button{display:none!important}dialog{position:static;color:black;background:white;border:0}dialog::backdrop{background:white}}</style>
+<header><a href="../">← BELENTANI</a><nav id=menu></nav></header>
+<main><canvas id=globe></canvas><article><small id=serial>001 / ESTUDIO ROJO</small><h1>ZION</h1><p>Metal líquido, órbitas de sonido.<br>Arrastra la superficie para torcer la señal.</p><div class=row><button class=hot id=play>▶ Iniciar sesión 8D</button><button id=next>↻ Mutar</button><button id=pause>Ⅱ Pausa visual</button></div></article></main>
+<section><div class=row><small>01 / SINTETIZADOR</small><select id=wave aria-label=Timbre><option value=sine>Cristal</option><option value=triangle>Cobre</option><option value=sawtooth>Acero</option></select><div class=row id=keys></div><label>Tempo <input type=range id=bpm min=45 max=165 value=88><output id=tempo>88</output></label><label>Volumen<input type=range id=vol min=0 max=100 value=35></label></div>
+<div class=row><small>02 / PLUGINS</small><button class=on id=orbit>Órbita 8D</button><button id=echo>Eco</button><button class=on id=pulse>Pulso GL</button><select id=quality aria-label=Resolución><option value=0>Auto FPS</option><option value=.4>Ligero</option><option value=1>Detalle</option></select><button id=save>＋ Galería</button><button id=png>↓ PNG</button><span id=status></span></div></section>
+<footer>belentani.eu ・ noiacore.com <span id=fps></span> Auriculares recomendados</footer>
+<dialog id=modal><button style="float:right" onclick="modal.close()">Cerrar ×</button><div id=page></div></dialog>
+<script>
+const $=id=>document.getElementById(id),report=t=>$('status').textContent=t;
+let seed=1,time=0,spin=0,bend=0,beat=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,scale=.74,prev=0,frames=0,last=0;
+const canvas=$('globe'),gl=canvas.getContext('webgl',{antialias:false,preserveDrawingBuffer:true});
+let u;
+if(gl){
+let pr=gl.createProgram();
+function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(pr,s)}
+shader(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
+shader(gl.FRAGMENT_SHADER,`precision highp float;
+uniform vec2 res; uniform vec4 v;uniform float amp;
+mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+float field(vec3 p){
+p.xz*=rot(v.x*.21+v.z);p.xy*=rot(.56+v.w);
+float a=atan(p.y,p.x),r=length(p.xy);
+vec2 q=vec2(r-.62-.085*sin(3.*a+v.x),p.z-.24*cos(a*2.+v.x*.46));
+q*=rot(a*(1.+floor(mod(v.y,5.))*.5)+v.x*.45);
+return length(q*vec2(.73,1.26))-.205-.044*amp-.019*cos(22.*q.x+v.x*2.);}
+void main(){
+vec2 c=res.x<res.y*1.35?vec2(.5,.52):vec2(.69,.5);
+vec2 p=(gl_FragCoord.xy-res*c)*2.25/min(res.y,res.x*.76);
+float r=length(p);vec3 col=vec3(.029,.021,.029)+vec3(.21,.006,.003)*exp(-2.*abs(r-.67));
+for(int i=0;i<4;i++){float k=float(i);col+=vec3(.37,.067,.042)*.0015/(.002+abs(r-1.04-.044*k-.012*sin(atan(p.y,p.x)*8.+v.x+k)));}
+vec3 x=vec3(p,1.45);float d=1.;
+if(r<1.12)for(int j=0;j<52;j++){d=field(x);if(d<.002||x.z< -1.2)break;x.z-=d*.57;}
+if(d<.002){vec2 e=vec2(.002,0.);vec3 n=normalize(vec3(field(x+e.xyy),field(x+e.yxy),field(x+e.yyx))-d);
+vec3 h=reflect(vec3(0.,0.,-1.),n);float b=abs(h.y+.32*sin(h.x*4.+v.x*.35));
+col=vec3(.19,.003,.009)+vec3(.82,.018,.009)*(.5+.5*cos(9.*b))+vec3(1.,.72,.62)*pow(max(0.,1.-abs(b-.38)),24.)+vec3(.74,.13,.06)*pow(1.-abs(n.z),2.);
+col*=.8+.2*sin(220.*length(x.xy)+h.x);}
+gl_FragColor=vec4(col,1.);}`);
+gl.linkProgram(pr);gl.useProgram(pr);let buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);let a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);u=['res','v','amp'].map(n=>gl.getUniformLocation(pr,n))
+}
+function draw(){
+let k=(+$('quality').value||scale)*Math.min(1,1800/canvas.clientWidth),w=Math.floor(canvas.clientWidth*k),h=Math.floor(canvas.clientHeight*k);
+if(canvas.width!=w||canvas.height!=h){canvas.width=w;canvas.height=h}
+if(gl){gl.viewport(0,0,w,h);gl.uniform2f(u[0],w,h);gl.uniform4f(u[1],time,seed,spin,bend);gl.uniform1f(u[2],enabled('pulse')?beat:0);gl.drawArrays(gl.TRIANGLES,0,3)}
+else{let c=canvas.getContext('2d');c.clearRect(0,0,w,h);for(let i=0;i<70;i++){c.beginPath();c.strokeStyle='hsl(4 96% '+(48+30*Math.sin(i*.2))+'%)';c.ellipse(w*.65,h*.5,h*.33,h*(.12+beat*.04),time*.3+i*.012+spin,0,7);c.stroke()}}}
+function enabled(id){return $(id).classList.contains('on')}
+function tick(t){requestAnimationFrame(tick);if(document.hidden||paused)return;
+time+=Math.min(.06,(t-prev)/1000);prev=t;beat*=.92;draw();frames++;
+if(t-last>1200){let f=Math.round(frames*1000/(t-last));if(+$('quality').value===0)scale=Math.max(.32,Math.min(1,scale+(f<34?-.12:f>54?.045:0)));$('fps').textContent=(gl?'WEBGL':'2D')+' / '+f+' FPS';frames=0;last=t}}
+canvas.onpointermove=e=>{if(e.buttons){spin+=e.movementX*.012;bend+=e.movementY*.01;draw()}};
+$('pause').onclick=()=>{paused=!paused;pauseLabel()};function pauseLabel(){$('pause').textContent=paused?'▶ Movimiento':'Ⅱ Pausa visual'}
+pauseLabel();draw();requestAnimationFrame(tick);window.onresize=draw;$('quality').onchange=draw;
+let orbitTimer,ctx,pan,gain,wet,loop,step=0;
+function audio(){if(!ctx){
+ctx=new AudioContext();pan=ctx.createPanner();pan.panningModel='HRTF';pan.rolloffFactor=0;gain=ctx.createGain();gain.gain.value=$('vol').value/100;pan.connect(gain).connect(ctx.destination);
+let delay=ctx.createDelay();delay.delayTime.value=.32;wet=ctx.createGain();wet.gain.value=enabled('echo')?.32:0;pan.connect(delay).connect(wet).connect(gain);wet.connect(delay);
+orbitTimer=setInterval(()=>{if(!ctx||ctx.state!='running')return;let a=enabled('orbit')?ctx.currentTime*.66:0;[Math.sin(a),.34*Math.sin(2*a),-Math.cos(a)].forEach((v,i)=>pan[['positionX','positionY','positionZ'][i]].setTargetAtTime(v,ctx.currentTime,.035))},40)
+}ctx.resume()}
+function note(i){audio();let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
+o.frequency.value=164.81*2**([0,2,3,5,7,10,12,15][i]/12);o.type=$('wave').value;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g).connect(pan);o.start();o.stop(t+1.61);beat=1}
+function btn(root,name,fn){let b=document.createElement('button');b.textContent=name;b.onclick=fn;$(root).append(b);return b}
+'Mi Fa♯ Sol La Si Re Mi⁺ Sol⁺'.split(' ').forEach((n,i)=>btn('keys',n,()=>note(i)));
+function seq(){note((seed+step*3+Math.floor(step/4)*seed)%8);step++;loop=setTimeout(seq,30000/+$('bpm').value)}
+$('play').onclick=()=>{if(loop){clearTimeout(loop);loop=null;ctx.close();ctx=null;wet=gain=null;clearInterval(orbitTimer);$('play').textContent='▶ Iniciar sesión 8D'}else{seq();$('play').textContent='■ Detener sonido'}};
+$('vol').oninput=e=>{if(gain)gain.gain.setTargetAtTime(e.target.value/100,ctx.currentTime,.04)};
+$('bpm').oninput=e=>$('tempo').value=e.target.value;
+for(let id of ['orbit','pulse','echo'])$(id).onclick=()=>{$(id).classList.toggle('on');if(wet)wet.gain.setTargetAtTime(enabled('echo')?.32:0,ctx.currentTime,.03)};
+function mutate(s){seed=s;step=0;spin=s*1.77;bend=Math.sin(s)*.7;$('serial').textContent=String(s).padStart(3,'0')+' / ESTUDIO ROJO';draw()}
+$('next').onclick=()=>mutate(seed+1);
+$('png').onclick=()=>{draw();let a=document.createElement('a');a.href=canvas.toDataURL();a.download='ZION-'+seed+'.png';a.click()};
+let library=JSON.parse(localStorage.getItem('zion.sessions')||'[]');
+$('save').onclick=()=>{draw();let c=document.createElement('canvas');c.width=300;c.height=150;c.getContext('2d').drawImage(canvas,0,0,300,150);library.unshift({seed,time,spin,bend,bpm:$('bpm').value,wave:$('wave').value,img:c.toDataURL('image/jpeg')});try{localStorage.setItem('zion.sessions',JSON.stringify(library));report('Sesión guardada en este navegador')}catch{library.shift();report('Sin espacio local. Exporta PNG.')}};
+let model;
+const pages={
+'Artista':`<small>CV / PORTAFOLIO</small><h2>BELENTANI</h2><p>L’Hospitalet de Llobregat · Barcelona</p><p>Artista y productor. Cruzo R&B, pop y electrónica con programación creativa. Trabajo con síntesis de sonido, interfaces generativas y sistemas de IA.</p><h3>Obra seleccionada</h3><p>Music Living Planet — composición espacial.<br>Omega — universo visual navegable.<br>ZION HyperGL — experimentación en tiempo real.</p><button onclick="window.print()">Imprimir CV</button>`,
+'Lore':`<small>ARCHIVO / CAPÍTULO 01</small><h2>El primer pulso</h2><p>Antes de la imagen hubo un mi grave. DUCK lo sostuvo hasta que el aire tomó la forma de un anillo. En la cara interior del metal quedó grabada la primera vuelta.</p><p>NOIACORE escuchó el surco y devolvió la nota con un retraso de 320 milisegundos. Entre ambas apareció ZION. Desde entonces cada órbita deja dos huellas, la que oyes y la que se queda vibrando en el rojo.</p><p>Al guardar una sesión, el museo conserva la torsión de ese instante. Al recuperarla, la partitura vuelve al primer compás.</p>`,
+'Museo':`<small>ARTEFACTOS / CÓDIGO</small><h2>Museo</h2><p>Entra en una pieza interactiva del archivo.</p><div class=row id=artifacts></div>`,
+'Galería':'<h2>Sesiones</h2><p>Guarda una variación con ＋ Galería. Pulsa una imagen para recuperar su forma, tempo y timbre.</p><div id=wall></div>',
+'Aula':`<h2>Laboratorio de escucha</h2><p>01 · Usa auriculares. Inicia la sesión y alterna Órbita 8D. ¿Qué cambia al desactivarla?</p><div id=q0></div><p>02 · Prueba Cristal y Acero en la misma nota. ¿Qué cambia?</p><div id=q1></div><p>03 · Compara Ligero con Detalle. ¿Qué reduce Ligero?</p><div id=q2></div><p id=score></p>`,
+'IA':`<h2>Texto a sesión</h2><p>Describe una atmósfera. El modelo multilingüe de Hugging Face convierte el texto en un vector que modula el tempo, el metal y la partitura.</p><p>Primera descarga de unos 120 MB. El texto se procesa en el navegador.</p><input id=promptText value="Lluvia sobre cobre" maxlength=180 aria-label=Atmósfera><button id=generate>Generar</button><p id=loading></p>`
+};
+for(let title in pages)btn('menu',title,()=>{
+$('page').innerHTML=pages[title];$('modal').showModal();
+if($('artifacts'))for(const [name,url] of [['Omega','../ZionCity/'],['Motor 3D','../zion/'],['NOIACORE','../noiacore/'],['Laboratorio','../laboratorio.html']]){let a=document.createElement('a');a.textContent=name;a.href=url;$('artifacts').append(a)}
+if($('wall'))library.forEach(x=>{let b=btn('wall','ZION '+x.seed+' / '+x.bpm+' BPM',()=>{mutate(x.seed);time=x.time;spin=x.spin;bend=x.bend;$('bpm').value=$('tempo').value=x.bpm;$('wave').value=x.wave;beat=0;draw();$('modal').close()});let img=new Image();img.src=x.img;b.prepend(img)});
+if($('score')){let done=JSON.parse(localStorage.getItem('zion.aula')||'[false,false,false]');function score(){$('score').textContent=done.filter(Boolean).length+' / 3 prácticas resueltas'}score();
+[['La altura','La posición'],['El timbre','El tempo'],['El volumen','La resolución']].forEach((opts,i)=>opts.forEach((v,j)=>btn('q'+i,v,()=>{if(j==[1,0,1][i]){done[i]=true;localStorage.setItem('zion.aula',JSON.stringify(done));score();$('q'+i).textContent='✓ '+v}else $('score').textContent='Vuelve a comparar y prueba otra respuesta.'})))}
+if($('generate'))$('generate').onclick=async e=>{let b=e.target,l=$('loading'),t=$('promptText').value.trim();if(!t)return;b.disabled=true;l.textContent='Cargando modelo…';try{let {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');env.allowLocalModels=false;model??=await pipeline('feature-extraction','Xenova/paraphrase-multilingual-MiniLM-L12-v2');let x=(await model(t,{pooling:'mean',normalize:true})).data;mutate(Math.floor(Math.abs(x[0])*100000)+1);$('bpm').value=$('tempo').value=65+Math.floor(Math.abs(x[1])*1000)%90;$('wave').selectedIndex=seed%3;l.textContent='Sesión creada · '+seed}catch{l.textContent='No se pudo cargar el modelo. Comprueba la red y la memoria disponible.'}finally{b.disabled=false}}
+});
+const dimension=Number(new URLSearchParams(location.search).get('dimension'))
+if(Number.isSafeInteger(dimension)&&dimension>0){mutate(1+dimension%10000);$('bpm').value=$('tempo').value=65+dimension%90;$('wave').selectedIndex=dimension%3}
+</script></html>

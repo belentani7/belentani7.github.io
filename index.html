@@ -8,14 +8,7 @@
   <title>BELENTANI — OMEGA Living Universe</title>
   <link rel="canonical" href="https://www.belentani.es/">
 
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
-    }
-  }
-  </script>
+  
 
   <style>
     @property --glass-angle {
@@ -1004,7 +997,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
 #zion-panel{background:linear-gradient(145deg,#160b18ed,#050508f5);border-color:#e7a5c43b;box-shadow:0 0 45px #66002b20,0 20px 70px #000b}
 #zion-panel .zion-sound{display:block;width:100%;margin-top:16px;padding:12px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff06;color:#ddceda;font:inherit;text-align:left;cursor:pointer}
 #webgl{touch-action:manipulation}
-</style></head>
+</style><style>#zion-enter::before{content:"ENTRAR";position:absolute;top:80%;color:#fff;font:12px system-ui;letter-spacing:3px}#boot:has(#zion-enter:focus) #zion-enter::before{color:#ff879e}</style></head>
 <body>
   <div id="scene" aria-hidden="true">
     <div class="css-fallback"></div>
@@ -1019,8 +1012,8 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
     <header class="topbar glass">
       <div class="brand">
         <div class="brand-mark"></div>
-        <div class="brand-copy">
-          <strong>BELENTANI</strong>
+        <div class="brand-copy" style="pointer-events:auto">
+          <strong><a href="./atlas/" style="text-decoration:none;color:inherit" aria-label="BELENTANI · Atlas orbital">BELENTANI</a></strong>
           <span>LIVING UNIVERSE VISUAL ENGINE · R185</span>
         </div>
       </div>
@@ -1103,7 +1096,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
   </main>
 
   <aside id="zion-panel" hidden aria-labelledby="zion-title"><button id="zion-close" type="button" aria-label="Cerrar">×</button><h2 id="zion-title"></h2><div id="zion-content"></div></aside>
-<div id="boot"><button id="zion-enter" type="button" aria-label="Entrar en el universo BELENTANI"></button>
+<div id="boot"><a href="./atlas/" style="position:absolute;bottom:max(8%,36px);left:50%;transform:translateX(-50%);z-index:4;font:14px system-ui;letter-spacing:2px;color:#ffadc0;padding:14px 22px;text-decoration:none;border:1px solid #ff41634a;border-radius:28px;white-space:nowrap;pointer-events:auto">ATLAS ORBITAL ↗</a><button id="zion-enter" type="button" aria-label="Entrar en el universo BELENTANI"></button>
     <div class="boot-core">
       <div class="boot-symbol"></div>
       <h2 class="boot-title">Omega visual engine</h2>
@@ -1118,7 +1111,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
     <p>
       El motor WebGL no se ha podido cargar en este navegador. Puedes acceder a la música desde el menú inferior.
     </p>
-    <code id="fatalMessage">Error desconocido</code>
+    <a style="color:white;display:block;padding:18px" href="./atlas/">Abrir Atlas sin WebGL →</a><code id="fatalMessage">Error desconocido</code>
   </div>
 
   <script>
@@ -1159,7 +1152,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         var message = document.getElementById("fatalMessage");
         if (fatal && message) {
           message.textContent = window.__OMEGA_BOOT_ERROR__ ||
-            "No se cargaron los módulos remotos de Three.js. Usa INICIAR_OMEGA.ps1 y verifica la conexión.";
+            "No se cargó el motor 3D. Puedes abrir el Atlas sin WebGL.";
           fatal.classList.add("show");
           document.body.classList.add("zion-error");
           document.getElementById("boot")?.classList.add("done");
@@ -1169,15 +1162,9 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
   </script>
 
   <script type="module">
-    import * as THREE from "three";
-    import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-    import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
-    import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-    import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
-    import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
-    import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-
+    import { THREE,EffectComposer,RenderPass,UnrealBloomPass,ShaderPass,OutputPass,RoomEnvironment } from "./atlas/three-185.js";
     window.__OMEGA_STARTED__ = true;
+    if(!window.__ZION_REQUESTED__) await new Promise(resolve=>document.getElementById('zion-enter').addEventListener('click',resolve,{once:true}));
 
     const canvas = document.getElementById("webgl");
     const fatal = document.getElementById("fatal");
@@ -1205,9 +1192,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
 
     if (!supportsWebGL()) {
       fail(new Error("WebGL no está disponible en este navegador o equipo."));
-      throw new Error("WebGL unavailable");
-    }
-
+      } else {
     try {
       const clock = new THREE.Clock();
       const scene = new THREE.Scene();
@@ -2571,7 +2556,8 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
     } catch (error) {
       fail(error);
     }
-  </script>
+  }
+</script>
 <script id="zion-navigation">
 (()=>{'use strict';
 const platforms=[{group:'diamond',name:'Spotify',logo:'≋',color:'#167a40',url:'https://open.spotify.com/artist/2bU5Ir70YHHuUnq2f3WCYl'},{group:'diamond',name:'Apple Music',logo:'♪',color:'#c52851',url:'https://music.apple.com/es/artist/belentani/1522171354'},{group:'machine',name:'YouTube',logo:'▶',color:'#b90022',url:'https://www.youtube.com/@belentani'},{group:'machine',name:'SoundCloud',logo:'☁',color:'#b94d0a',url:'https://soundcloud.com/belentani'},{group:'key',name:'Amazon Music',logo:'a',color:'#117080',url:'https://music.amazon.com/artists/B08CCL64PF/belentani'},{group:'key',name:'Deezer',logo:'♥',color:'#713dcc',url:'https://www.deezer.com/artist/99797362'},{group:'diamond',name:'Tidal',logo:'◈',color:'#0f4c5c',search:true,url:'https://tidal.com/search?q=Belentani'},{group:'diamond',name:'YouTube Music',logo:'♫',color:'#c4161c',search:true,url:'https://music.youtube.com/search?q=Belentani'},{group:'machine',name:'Bandcamp',logo:'b',color:'#1d7f9c',search:true,url:'https://bandcamp.com/search?q=Belentani'},{group:'machine',name:'Audiomack',logo:'◉',color:'#b86400',search:true,url:'https://audiomack.com/search?q=Belentani'},{group:'key',name:'Qobuz',logo:'Q',color:'#2a64d0',search:true,url:'https://www.qobuz.com/us-en/search?q=Belentani'},{group:'key',name:'Beatport',logo:'▲',color:'#0a7a55',search:true,url:'https://www.beatport.com/search?q=Belentani'},{group:'ticket',name:'BELENTANI · Portal',logo:'✳',color:'#9f1240',url:'https://www.belentani.es/portal.html',description:'Biografía, proyectos, educación y contacto'}];
