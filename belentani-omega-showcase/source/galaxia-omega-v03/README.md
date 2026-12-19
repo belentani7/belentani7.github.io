@@ -46,3 +46,9 @@ The current visual direction was benchmarked against recent, relevant Awwwards/C
 - Technical/product changelog: `CHANGELOG_v0.3.md`
 
 This comparison is an internal design benchmark only. It is not an award submission or award claim.
+
+## Reconstrucción de fuentes
+
+Las siete fuentes TypeScript de src se recuperaron de los campos sourcesContent de los mapas index-wr7vAXN9.js.map y Galaxy-DIwddiBT.js.map de galaxia-omega/assets. Se conservó la hoja de estilos del proyecto. Los archivos compilados históricos permanecen intactos.
+
+Con Node 22.12 o posterior, ejecuta npm ci y después npm run build. Para servir el resultado desde un subdirectorio, usa npm run build -- --base=./. El paquete incluye versiones fijadas en package-lock.json.
