@@ -1143,7 +1143,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
     window.addEventListener("pagehide",e=>{if(!e.persisted)zionSound?.ctx.close().catch(()=>{});});
     const zionHandheld=matchMedia("(pointer: coarse)").matches;
     let zionAuto=0;
-    function requestZion(sound){clearTimeout(zionAuto);if(sound){zionMuted=false;startZionSound();setZionSound(false)}if(window.__ZION_REQUESTED__)return;window.__ZION_REQUESTED__=true;document.dispatchEvent(new Event("zion-request"));if(document.body.classList.contains("zion-rescue"))startRescue();}
+    function requestZion(sound){clearTimeout(zionAuto);if(sound){zionMuted=false;startZionSound();setZionSound(false)}if(window.__ZION_REQUESTED__)return;window.__ZION_REQUESTED__=true;setTimeout(()=>{if(!document.body.classList.contains("zion-rendered")&&!document.body.classList.contains("zion-arrived"))rescue()},22000);document.dispatchEvent(new Event("zion-request"));if(document.body.classList.contains("zion-rescue"))startRescue();}
     document.getElementById("zion-enter").addEventListener("click",()=>requestZion(true));
     if(!zionHandheld)zionAuto=setTimeout(()=>requestZion(false),1400);
     document.getElementById("zion-skip").addEventListener("click",()=>document.dispatchEvent(new Event("zion-skip")));
@@ -1151,8 +1151,8 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
     function startRescue(){
       if(rescueStarted||!window.__ZION_REQUESTED__)return;rescueStarted=true;document.body.classList.add("zion-rescue","zion-error");document.getElementById("boot").classList.add("done");const c=document.getElementById("zion-rescue"),g=c.getContext("2d");if(!g){document.body.classList.remove("zion-rescue");document.getElementById("fatal").classList.add("show");return}
       const skip=document.getElementById("zion-skip");skip.hidden=false;let w=0,h=0,last=0,elapsed=0,done=false;const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;const pts=Array.from({length:500},(_,i)=>{const a=i*2.39996323,r=Math.sqrt((i+.5)/500);return [Math.cos(a)*r,Math.sin(a)*r,(i*0.61803398875)%1]});
-      function resize(){w=c.width=Math.max(1,Math.round(innerWidth*Math.min(devicePixelRatio,1)));h=c.height=Math.max(1,Math.round(innerHeight*Math.min(devicePixelRatio,1)))}resize();addEventListener("resize",resize,{passive:true});function finish(){done=true;skip.hidden=true;document.body.classList.add("zion-arrived");document.body.dataset.zionStage="arrived";window.__ZION_SOUND__?.arrive()}document.addEventListener("zion-skip",finish);document.addEventListener("keydown",e=>{if(e.key==="Escape")finish()});
-      document.addEventListener("visibilitychange",()=>{last=0});function frame(now){requestAnimationFrame(frame);if(document.hidden)return;let dt=last?Math.min(.08,(now-last)/1000):0;last=now;if(!done)elapsed+=dt;const p=done?1:Math.min(1,elapsed/42);if(reduced||p>=1)finish();const q=done?1:p,cx=w/2,cy=h*.46,u=Math.min(w,h);g.fillStyle="#000";g.fillRect(0,0,w,h);for(const [x,y,z] of pts){const depth=.12+((z-q*2.8+5)%1),sx=cx+x*u*.6/depth,sy=cy+y*u*.6/depth;g.fillStyle=z>.92?"#ffc4d4":z>.6?"#ae3656":"#504356";g.globalAlpha=Math.min(1,.17+depth*.7);g.fillRect(sx,sy,depth>0.6?1.4:1,depth>0.6?1.4:1)}g.globalAlpha=1;
+      function resize(){w=c.width=Math.max(1,Math.round(innerWidth*Math.min(devicePixelRatio,1)));h=c.height=Math.max(1,Math.round(innerHeight*Math.min(devicePixelRatio,1)))}resize();addEventListener("resize",resize,{passive:true});function finish(){if(done)return;done=true;skip.hidden=true;document.body.classList.add("zion-arrived");document.body.dataset.zionStage="arrived";window.__ZION_SOUND__?.arrive()}document.addEventListener("zion-skip",finish);document.addEventListener("keydown",e=>{if(e.key==="Escape")finish()});
+      document.addEventListener("visibilitychange",()=>{last=0});function frame(now){requestAnimationFrame(frame);if(document.hidden)return;let dt=last?Math.min(.08,(now-last)/1000):0;last=now;if(!done)elapsed+=dt;const p=done?1:Math.min(1,elapsed/42);if(!done&&(reduced||p>=1))finish();const q=done?1:p,cx=w/2,cy=h*.46,u=Math.min(w,h);g.fillStyle="#000";g.fillRect(0,0,w,h);for(const [x,y,z] of pts){const depth=.12+((z-q*2.8+5)%1),sx=cx+x*u*.6/depth,sy=cy+y*u*.6/depth;g.fillStyle=z>.92?"#ffc4d4":z>.6?"#ae3656":"#504356";g.globalAlpha=Math.min(1,.17+depth*.7);g.fillRect(sx,sy,depth>0.6?1.4:1,depth>0.6?1.4:1)}g.globalAlpha=1;
       const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};const rad=u*(q<.74?.006+.65*smooth(q/.74):.65-.36*smooth((q-.74)/.26));let halo=g.createRadialGradient(cx,cy,rad*.8,cx,cy,rad*1.35);halo.addColorStop(0,"#ff003c00");halo.addColorStop(.58,"#ff003c44");halo.addColorStop(1,"#ff003c00");g.fillStyle=halo;g.fillRect(cx-rad*1.4,cy-rad*1.4,rad*2.8,rad*2.8);g.save();g.beginPath();g.arc(cx,cy,rad,0,Math.PI*2);g.clip();const planet=g.createRadialGradient(cx-rad*.33,cy-rad*.4,rad*.03,cx+rad*.16,cy+rad*.16,rad*1.25);planet.addColorStop(0,"#ff486a");planet.addColorStop(.28,"#bc0c37");planet.addColorStop(.7,"#4c0019");planet.addColorStop(1,"#130008");g.fillStyle=planet;g.fillRect(cx-rad,cy-rad,rad*2,rad*2);for(let i=0;i<18;i++){g.beginPath();g.strokeStyle="rgba(255,35,70,.10)";g.lineWidth=Math.max(.4,rad*.007);for(let j=0;j<=60;j++){const x=-1+2*j/60,y=(i/18-.5)*1.8+.045*Math.sin(x*12+i+now*.00016)+.035*Math.sin(x*23-i*.6);j?g.lineTo(cx+x*rad,cy+y*rad):g.moveTo(cx+x*rad,cy+y*rad)}g.stroke()}g.restore();}requestAnimationFrame(frame)
     }
     function rescue(){document.body.classList.add("zion-rescue","zion-error");if(window.__ZION_REQUESTED__)startRescue();}
@@ -2376,55 +2376,6 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
 
       // ---------- BOOT ----------
       const boot = document.getElementById("boot");
-      const bootBar = document.getElementById("bootBar");
-      const bootPercent = document.getElementById("bootPercent");
-      const bootStatus = document.getElementById("bootStatus");
-      const bootSteps = [
-        [12, "Inicializando vacío procedural"],
-        [27, "Compilando shaders orgánicos"],
-        [44, "Calibrando refracción espectral"],
-        [61, "Activando metal PBR"],
-        [78, "Sincronizando máquina viva"],
-        [91, "Construyendo postproducción"],
-        [100, "Sistema estable"]
-      ];
-
-      let bootValue = 0;
-      const bootTimer = setInterval(() => {
-        bootValue += 1 + Math.random() * 4.2;
-        bootValue = Math.min(100, bootValue);
-        const step = bootSteps.find(([threshold]) => bootValue <= threshold) || bootSteps.at(-1);
-        bootStatus.textContent = step[1];
-        bootBar.style.width = `${bootValue}%`;
-        bootPercent.textContent = `${String(Math.floor(bootValue)).padStart(3, "0")}%`;
-
-        if (bootValue >= 100) {
-          clearInterval(bootTimer);
-          /* reveal on first successful original render */
-        }
-      }, 58);
-
-      // ---------- TELEMETRÍA ----------
-      let frameCount = 0;
-      let fpsTime = performance.now();
-      const fpsValue = document.getElementById("fpsValue");
-      const fpsMeter = document.getElementById("fpsMeter");
-      const gpuValue = document.getElementById("gpuValue");
-      const pulseValue = document.getElementById("pulseValue");
-
-      function updateTelemetry(now, time) {
-        frameCount++;
-        if (now - fpsTime >= 650) {
-          const fps = Math.round((frameCount * 1000) / (now - fpsTime));
-          fpsValue.textContent = Math.min(99, fps);
-          fpsMeter.style.setProperty("--value", `${Math.min(100, fps / 60 * 100)}%`);
-          gpuValue.textContent = `${Math.round(55 + Math.sin(time * 0.47) * 8 + currentDpr * 7)}%`;
-          pulseValue.textContent = `${Math.round(82 + Math.sin(time * 1.35) * 9)}%`;
-          frameCount = 0;
-          fpsTime = now;
-        }
-      }
-
       // ---------- CICLO DE VIDA ----------
       let pageVisible = true;
       document.addEventListener("visibilitychange", () => {
@@ -2437,7 +2388,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
       let lastRaycast = 0;
 
       function animate(nowMs) {
-        if (!pageVisible) return;
+        if (!pageVisible||document.body.classList.contains('zion-rescue')) return;
         if(!window.__ZION_REQUESTED__&&document.body.classList.contains("zion-rendered"))return;
         const raw=lastFrame?Math.max(0,nowMs-lastFrame):0;lastFrame=nowMs;const dt=Math.min(80,raw);if(raw>0)frameEMA=frameEMA*.95+Math.min(250,raw)*.05;
         if(qualityMode==="auto"&&nowMs-qualityAt>2500&&raw){qualityAt=nowMs;const next=frameEMA>42?Math.max(.5,autoScale-.15):frameEMA<22?Math.min(1,autoScale+.05):autoScale;if(Math.abs(next-autoScale)>.025){autoScale=next;applyQuality()}}
@@ -2573,7 +2524,6 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
 <script id="zion-navigation">
 (()=>{'use strict';
 const platforms=[{group:'diamond',name:'Spotify',logo:'≋',color:'#167a40',url:'https://open.spotify.com/artist/2bU5Ir70YHHuUnq2f3WCYl'},{group:'diamond',name:'Apple Music',logo:'♪',color:'#c52851',url:'https://music.apple.com/es/artist/belentani/1522171354'},{group:'machine',name:'YouTube',logo:'▶',color:'#b90022',url:'https://www.youtube.com/@belentani'},{group:'machine',name:'SoundCloud',logo:'☁',color:'#b94d0a',url:'https://soundcloud.com/belentani'},{group:'key',name:'Amazon Music',logo:'a',color:'#117080',url:'https://music.amazon.com/artists/B08CCL64PF/belentani'},{group:'key',name:'Deezer',logo:'♥',color:'#713dcc',url:'https://www.deezer.com/artist/99797362'},{group:'diamond',name:'Tidal',logo:'◈',color:'#0f4c5c',search:true,url:'https://tidal.com/search?q=Belentani'},{group:'diamond',name:'YouTube Music',logo:'♫',color:'#c4161c',search:true,url:'https://music.youtube.com/search?q=Belentani'},{group:'machine',name:'Bandcamp',logo:'b',color:'#1d7f9c',search:true,url:'https://bandcamp.com/search?q=Belentani'},{group:'machine',name:'Audiomack',logo:'◉',color:'#b86400',search:true,url:'https://audiomack.com/search?q=Belentani'},{group:'key',name:'Qobuz',logo:'Q',color:'#2a64d0',search:true,url:'https://www.qobuz.com/us-en/search?q=Belentani'},{group:'key',name:'Beatport',logo:'▲',color:'#0a7a55',search:true,url:'https://www.beatport.com/search?q=Belentani'},{group:'ticket',name:'BELENTANI · Portal',logo:'✳',color:'#9f1240',url:'https://www.belentani.es/portal.html',description:'Biografía, proyectos, educación y contacto'}];
-const lore=[{"title":"LA GÉNESIS","genre":"PRIMERA CONSTELACIÓN · IDENTIDAD","body":"BELENTANI no nace de una única canción. Nace de convertir experiencias, idiomas, imágenes y contradicciones en un lenguaje propio. Génesis es el lugar donde un artista deja de explicarse y empieza a construir su propia mitología."},{"title":"JUDAS","genre":"ERA JUDAS · DARK POP","body":"JUDAS es una figura teatral dentro de una obra de pop oscuro. Entre cuero rojo, lluvia, neón y memoria, el relato transforma el acto de traicionar en un espejo: ¿qué ocurre cuando el personaje observado se convierte en quien observa?"},{"title":"SHARK EYES","genre":"RETRATO · TRANSFORMACIÓN","body":"SHARK EYES nace como un ejercicio de presencia, confrontación e identidad visual. Sin adornos. El rostro frente a la cámara deja de pedir una explicación: sostiene la mirada hasta que el espectador decide qué significa."},{"title":"CASSANDRA","genre":"MITO · DRAMA · VOZ","body":"CASSANDRA habita la frontera entre mito y música contemporánea. La imagen del fuego, la intuición y las voces en conflicto se transforma en una puesta en escena sobre el precio de ver y no ser escuchado."},{"title":"O AVESSO DO MAR","genre":"CANCIÓN EN PORTUGUÉS · POESÍA","body":"En O AVESSO DO MAR, los recuerdos adoptan leyes imposibles: un mapa en un bolsillo, un faro en el forro de un abrigo, una vela antes del viento. El amor se expresa en imágenes de realismo mágico, no en explicaciones."},{"title":"CAT L’HOME","genre":"PERSONAJES · EXPERIMENTO POP","body":"CAT L’HOME pertenece al territorio en el que BELENTANI juega con identidades y personajes. Un laboratorio de máscaras, deseo de libertad y expresión musical que convive con otros nombres de su cosmología."},{"title":"OMEGA CORE","genre":"ARQUITECTURA · INFINITO","body":"OMEGA no es una canción: es la gramática espacial del universo. Aquí los mundos dejan de ser páginas aisladas y empiezan a relacionarse. El mapa es dinámico; las constelaciones son vivas; el artista permanece reconocible en cada mutación."},{"title":"EL ARCHIVO","genre":"OBRA · HUELLAS · VERSIONES","body":"El archivo se concibe como un lugar de acceso a la evolución artística: ideas, canciones, imágenes, personajes y procesos seleccionados. No promete material privado ni grabaciones que no hayan sido autorizadas para publicación."},{"title":"LA SEÑAL","genre":"BELENTANI · CONTACTO","body":"La última constelación no es un cierre. Es una salida hacia la presencia pública del artista y el universo que seguirá transformándose. Explora la página oficial y descubre qué se ha convertido en obra real."}];
 const panel=document.getElementById('zion-panel'),content=document.getElementById('zion-content'),title=document.getElementById('zion-title');let selected=null,trigger=null;
 function close(){panel.hidden=true;selected=null;trigger?.focus?.({preventScroll:true})}
 function open(group,button){if(group==='all'||group==='planet'){close();return}if(!['diamond','machine','key','ticket'].includes(group))return;if(group===selected&&!panel.hidden){close();return}selected=group;trigger=button||null;title.textContent=({diamond:'Streaming',machine:'Vídeo y audio',key:'Plataformas',ticket:'BELENTANI'})[group];content.replaceChildren();for(const p of platforms.filter(p=>p.group===group)){const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';const i=document.createElement('i');i.style.setProperty('--p',p.color);i.textContent=p.logo;const span=document.createElement('span');span.textContent=p.name;if(p.search)a.setAttribute("aria-label",p.name+" · buscar artista");a.append(i,span);content.append(a)}
