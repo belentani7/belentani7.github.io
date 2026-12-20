@@ -997,11 +997,11 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
 #zion-panel{background:linear-gradient(145deg,#160b18ed,#050508f5);border-color:#e7a5c43b;box-shadow:0 0 45px #66002b20,0 20px 70px #000b}
 #zion-panel .zion-sound{display:block;width:100%;margin-top:16px;padding:12px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff06;color:#ddceda;font:inherit;text-align:left;cursor:pointer}
 #webgl{touch-action:manipulation}
-</style><style>#zion-enter::before{content:"ENTRAR";position:absolute;top:80%;color:#fff;font:12px system-ui;letter-spacing:3px}#boot:has(#zion-enter:focus) #zion-enter::before{color:#ff879e}</style></head>
+</style><style id="zion-v6-clean">#zion-enter{width:120px;height:120px}#zion-enter::before{content:none}#zion-enter::after{width:7px;height:7px;box-shadow:0 0 12px #ff003c,0 0 30px #ff003c80}.bottom-dock{left:50%!important;right:auto!important;transform:translateX(-50%)!important;gap:12px!important}#zion-panel{background:#050307f5;border:1px solid #ff315630;border-radius:8px;box-shadow:0 20px 70px #000b;padding:18px}#zion-panel h2{font-size:14px;letter-spacing:.08em;font-weight:500}#zion-panel a{border:0;border-bottom:1px solid #ffffff12;background:none;border-radius:0;padding:12px 4px;margin:0}#zion-panel a:hover{background:#ff003c10}#zion-panel .zion-sound{background:none;border:0;border-top:1px solid #ffffff12;border-radius:0;padding:12px 4px;margin:0}#zion-panel a i{background:transparent;color:var(--p);font-size:20px}#zion-skip{position:fixed;z-index:95;right:16px;bottom:max(18px,env(safe-area-inset-bottom));width:44px;height:44px;border:1px solid #ffffff20;background:#0006;color:#e3bac5;border-radius:50%;font-size:19px;cursor:pointer}#zion-skip[hidden]{display:none}#zion-rescue{position:fixed;inset:0;width:100%;height:100%;display:none;background:#000}body.zion-rescue #zion-rescue{display:block;z-index:3}body.zion-rescue #webgl{visibility:hidden}body.zion-rescue #fatal{display:none!important}body.zion-rescue:not(.zion-arrived) .bottom-dock{visibility:hidden!important}body.zion-rescue.zion-arrived .bottom-dock .nav-btn{opacity:1}body.zion-rescue.zion-arrived .bottom-dock{visibility:visible!important}.noise{display:none!important}</style></head>
 <body>
   <div id="scene" aria-hidden="true">
     <div class="css-fallback"></div>
-    <canvas id="webgl"></canvas>
+    <canvas id="webgl"></canvas><canvas id="zion-rescue" aria-hidden="true"></canvas>
     <div class="vignette"></div>
     <div class="scanlines"></div>
     <div class="noise"></div>
@@ -1096,7 +1096,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
   </main>
 
   <aside id="zion-panel" hidden aria-labelledby="zion-title"><button id="zion-close" type="button" aria-label="Cerrar">×</button><h2 id="zion-title"></h2><div id="zion-content"></div></aside>
-<div id="boot"><a href="./atlas/" style="position:absolute;bottom:max(8%,36px);left:50%;transform:translateX(-50%);z-index:4;font:14px system-ui;letter-spacing:2px;color:#ffadc0;padding:14px 22px;text-decoration:none;border:1px solid #ff41634a;border-radius:28px;white-space:nowrap;pointer-events:auto">ATLAS ORBITAL ↗</a><button id="zion-enter" type="button" aria-label="Entrar en el universo BELENTANI"></button>
+<button id="zion-skip" type="button" aria-label="Saltar viaje" hidden>»</button><div id="boot"><button id="zion-enter" type="button" aria-label="Entrar en el universo BELENTANI"></button>
     <div class="boot-core">
       <div class="boot-symbol"></div>
       <h2 class="boot-title">Omega visual engine</h2>
@@ -1137,11 +1137,25 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         zionSound={ctx,master,filter,nodes};ctx.resume().then(()=>setZionSound(zionMuted)).catch(()=>{});
       }catch(e){console.warn("ZION audio unavailable",e);}
     }
-    window.__ZION_SOUND__={toggle(){if(!zionSound)startZionSound();setZionSound(!zionMuted);return !zionMuted},isOn(){return !!zionSound&&!zionMuted},arrive(){if(zionSound){zionSound.filter.frequency.setTargetAtTime(420,zionSound.ctx.currentTime,.8);}}};
+    window.__ZION_SOUND__={toggle(){if(!zionSound){zionMuted=false;startZionSound();return !!zionSound}setZionSound(!zionMuted);return !zionMuted},isOn(){return !!zionSound&&!zionMuted},arrive(){if(zionSound){zionSound.filter.frequency.setTargetAtTime(420,zionSound.ctx.currentTime,.8);}}};
     document.addEventListener("visibilitychange",()=>setZionSound(zionMuted));
     document.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="m"&&!e.repeat&&window.__ZION_REQUESTED__)window.__ZION_SOUND__.toggle();});
     window.addEventListener("pagehide",e=>{if(!e.persisted)zionSound?.ctx.close().catch(()=>{});});
-    document.getElementById("zion-enter").addEventListener("click", () => { window.__ZION_REQUESTED__ = true;startZionSound(); });
+    const zionHandheld=matchMedia("(pointer: coarse)").matches;
+    let zionAuto=0;
+    function requestZion(sound){clearTimeout(zionAuto);if(sound){zionMuted=false;startZionSound();setZionSound(false)}if(window.__ZION_REQUESTED__)return;window.__ZION_REQUESTED__=true;document.dispatchEvent(new Event("zion-request"));if(document.body.classList.contains("zion-rescue"))startRescue();}
+    document.getElementById("zion-enter").addEventListener("click",()=>requestZion(true));
+    if(!zionHandheld)zionAuto=setTimeout(()=>requestZion(false),1400);
+    document.getElementById("zion-skip").addEventListener("click",()=>document.dispatchEvent(new Event("zion-skip")));
+    let rescueStarted=false;
+    function startRescue(){
+      if(rescueStarted||!window.__ZION_REQUESTED__)return;rescueStarted=true;document.body.classList.add("zion-rescue","zion-error");document.getElementById("boot").classList.add("done");const c=document.getElementById("zion-rescue"),g=c.getContext("2d");if(!g){document.body.classList.remove("zion-rescue");document.getElementById("fatal").classList.add("show");return}
+      const skip=document.getElementById("zion-skip");skip.hidden=false;let w=0,h=0,last=0,elapsed=0,done=false;const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;const pts=Array.from({length:500},(_,i)=>{const a=i*2.39996323,r=Math.sqrt((i+.5)/500);return [Math.cos(a)*r,Math.sin(a)*r,(i*0.61803398875)%1]});
+      function resize(){w=c.width=Math.max(1,Math.round(innerWidth*Math.min(devicePixelRatio,1)));h=c.height=Math.max(1,Math.round(innerHeight*Math.min(devicePixelRatio,1)))}resize();addEventListener("resize",resize,{passive:true});function finish(){done=true;skip.hidden=true;document.body.classList.add("zion-arrived");document.body.dataset.zionStage="arrived";window.__ZION_SOUND__?.arrive()}document.addEventListener("zion-skip",finish);document.addEventListener("keydown",e=>{if(e.key==="Escape")finish()});
+      document.addEventListener("visibilitychange",()=>{last=0});function frame(now){requestAnimationFrame(frame);if(document.hidden)return;let dt=last?Math.min(.08,(now-last)/1000):0;last=now;if(!done)elapsed+=dt;const p=done?1:Math.min(1,elapsed/42);if(reduced||p>=1)finish();const q=done?1:p,cx=w/2,cy=h*.46,u=Math.min(w,h);g.fillStyle="#000";g.fillRect(0,0,w,h);for(const [x,y,z] of pts){const depth=.12+((z-q*2.8+5)%1),sx=cx+x*u*.6/depth,sy=cy+y*u*.6/depth;g.fillStyle=z>.92?"#ffc4d4":z>.6?"#ae3656":"#504356";g.globalAlpha=Math.min(1,.17+depth*.7);g.fillRect(sx,sy,depth>0.6?1.4:1,depth>0.6?1.4:1)}g.globalAlpha=1;
+      const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};const rad=u*(q<.74?.006+.65*smooth(q/.74):.65-.36*smooth((q-.74)/.26));let halo=g.createRadialGradient(cx,cy,rad*.8,cx,cy,rad*1.35);halo.addColorStop(0,"#ff003c00");halo.addColorStop(.58,"#ff003c44");halo.addColorStop(1,"#ff003c00");g.fillStyle=halo;g.fillRect(cx-rad*1.4,cy-rad*1.4,rad*2.8,rad*2.8);g.save();g.beginPath();g.arc(cx,cy,rad,0,Math.PI*2);g.clip();const planet=g.createRadialGradient(cx-rad*.33,cy-rad*.4,rad*.03,cx+rad*.16,cy+rad*.16,rad*1.25);planet.addColorStop(0,"#ff486a");planet.addColorStop(.28,"#bc0c37");planet.addColorStop(.7,"#4c0019");planet.addColorStop(1,"#130008");g.fillStyle=planet;g.fillRect(cx-rad,cy-rad,rad*2,rad*2);for(let i=0;i<18;i++){g.beginPath();g.strokeStyle="rgba(255,35,70,.10)";g.lineWidth=Math.max(.4,rad*.007);for(let j=0;j<=60;j++){const x=-1+2*j/60,y=(i/18-.5)*1.8+.045*Math.sin(x*12+i+now*.00016)+.035*Math.sin(x*23-i*.6);j?g.lineTo(cx+x*rad,cy+y*rad):g.moveTo(cx+x*rad,cy+y*rad)}g.stroke()}g.restore();}requestAnimationFrame(frame)
+    }
+    function rescue(){document.body.classList.add("zion-rescue","zion-error");if(window.__ZION_REQUESTED__)startRescue();}
     window.__OMEGA_BOOT_ERROR__ = "";
     window.addEventListener("error", function (event) {
       window.__OMEGA_BOOT_ERROR__ = event.message || "Error de carga";
@@ -1153,9 +1167,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         if (fatal && message) {
           message.textContent = window.__OMEGA_BOOT_ERROR__ ||
             "No se cargó el motor 3D. Puedes abrir el Atlas sin WebGL.";
-          fatal.classList.add("show");
-          document.body.classList.add("zion-error");
-          document.getElementById("boot")?.classList.add("done");
+          rescue();
         }
       }
     }, 12000);
@@ -1164,7 +1176,8 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
   <script type="module">
     import { THREE,EffectComposer,RenderPass,UnrealBloomPass,ShaderPass,OutputPass,RoomEnvironment } from "./atlas/three-185.js";
     window.__OMEGA_STARTED__ = true;
-    if(!window.__ZION_REQUESTED__) await new Promise(resolve=>document.getElementById('zion-enter').addEventListener('click',resolve,{once:true}));
+    if(!window.__ZION_REQUESTED__) await new Promise(resolve=>document.addEventListener('zion-request',resolve,{once:true}));
+    if(document.body.classList.contains('zion-rescue'))throw new Error('Alternative renderer active');
 
     const canvas = document.getElementById("webgl");
     const fatal = document.getElementById("fatal");
@@ -1175,9 +1188,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
     function fail(error) {
       console.error(error);
       fatalMessage.textContent = String(error?.stack || error?.message || error);
-      fatal.classList.add("show");
-      document.body.classList.add("zion-error");
-      document.getElementById("boot")?.classList.add("done");
+      rescue();
     }
 
     function supportsWebGL() {
@@ -1205,7 +1216,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         canvas,
         antialias: !isMobile,
         alpha: false,
-        powerPreference: "high-performance",
+        powerPreference: isMobile ? "low-power" : "high-performance",
         stencil: false,
         depth: true
       });
@@ -1215,12 +1226,12 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
       renderer.toneMappingExposure = 1.07;
 
       let qualityMode = "auto";
-      let currentDpr = 1;
+      let currentDpr = 1, autoScale=1;
 
       function desiredPixelRatio() {
         if (qualityMode === "eco") return 1;
         if (qualityMode === "ultra") return Math.min(devicePixelRatio, 2);
-        return Math.min(devicePixelRatio, isMobile ? 1.25 : 1.6);
+        return Math.max(.5,Math.min(devicePixelRatio, isMobile ? 1.1 : 1.25,Math.sqrt((isMobile?650000:1100000)/(innerWidth*innerHeight)))*autoScale);
       }
 
       currentDpr = desiredPixelRatio();
@@ -2127,8 +2138,8 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         }
       };
 
-      const journeyDuration=reducedMotion?0:20000;
-      let flightStart=null,arrived=false,flightSkip=false;
+      const journeyDuration=reducedMotion?0:42000;
+      let flightStart=null,arrived=false,flightSkip=false,flightElapsed=0,lastFrame=0,frameEMA=20,qualityAt=0;document.addEventListener("zion-skip",()=>{flightSkip=true});
       const arrivePosition=focusPresets.all.position.clone(),flightOrigin=new THREE.Vector3(0,.1,53);
       function arrivalDistance(){return THREE.MathUtils.clamp(1.56/(Math.tan(THREE.MathUtils.degToRad(43*.5))*Math.min(.62,.85*innerWidth/innerHeight)),6.7,14.4);}
       arrivePosition.z=arrivalDistance();focusPresets.all.position.z=arrivePosition.z;
@@ -2335,7 +2346,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         cinematicPass.uniforms.uResolution.value.set(innerWidth * currentDpr, innerHeight * currentDpr);
 
         bloomPass.strength = qualityMode === "eco" ? 0.62 : qualityMode === "ultra" ? 1.06 : (isMobile ? 0.78 : 0.96);
-        cinematicPass.uniforms.uGrain.value = qualityMode === "eco" ? 0.008 : 0.012;
+        cinematicPass.uniforms.uGrain.value = 0;
         qualityBtn.title = `Calidad: ${qualityMode.toUpperCase()}`;
       }
 
@@ -2418,7 +2429,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
       let pageVisible = true;
       document.addEventListener("visibilitychange", () => {
         pageVisible = !document.hidden;
-        if (pageVisible) clock.getDelta();
+        lastFrame=0;if (pageVisible) clock.getDelta();
       });
 
       const tempCameraPosition = new THREE.Vector3();
@@ -2428,6 +2439,8 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
       function animate(nowMs) {
         if (!pageVisible) return;
         if(!window.__ZION_REQUESTED__&&document.body.classList.contains("zion-rendered"))return;
+        const raw=lastFrame?Math.max(0,nowMs-lastFrame):0;lastFrame=nowMs;const dt=Math.min(80,raw);if(raw>0)frameEMA=frameEMA*.95+Math.min(250,raw)*.05;
+        if(qualityMode==="auto"&&nowMs-qualityAt>2500&&raw){qualityAt=nowMs;const next=frameEMA>42?Math.max(.5,autoScale-.15):frameEMA<22?Math.min(1,autoScale+.05):autoScale;if(Math.abs(next-autoScale)>.025){autoScale=next;applyQuality()}}
 
         const time = clock.getElapsedTime();
         const motion = reducedMotion ? 0.18 : 1.0;
@@ -2440,21 +2453,21 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         tempCameraPosition.y += mouseSmooth.y * (activeFocus === "all" ? 0.24 : 0.09);
         let dockAmount=0,flightProgress=0;
         if(!arrived){
-          if(window.__ZION_REQUESTED__ && flightStart===null)flightStart=nowMs;
+          if(window.__ZION_REQUESTED__ && flightStart===null){flightStart=nowMs;flightElapsed=0;document.getElementById("zion-skip").hidden=!!reducedMotion;}
           if(flightStart===null){camera.position.copy(flightOrigin);camera.fov=43;camera.updateProjectionMatrix();camera.lookAt(0,0,0);}
           else {
-            flightProgress=journeyDuration&&!flightSkip?Math.min(1,(nowMs-flightStart)/journeyDuration):1;
+            flightElapsed+=dt;flightProgress=journeyDuration&&!flightSkip?Math.min(1,flightElapsed/journeyDuration):1;
             const p=flightProgress;
             const dive=ease(p/.73),settle=ease((p-.73)/.27);
             const curve=Math.sin(dive*Math.PI)*Math.sin(dive*Math.PI);
-            camera.position.set(Math.sin(dive*Math.PI)*.6,THREE.MathUtils.lerp(.1,.24,settle)+curve*.35,p<.73?THREE.MathUtils.lerp(53,3.8,dive):THREE.MathUtils.lerp(3.8,arrivePosition.z,settle));
+            camera.position.set(Math.sin(dive*Math.PI)*1.8+Math.sin(dive*Math.PI*2)*.24,THREE.MathUtils.lerp(.1,.24,settle)+curve*.68,p<.73?THREE.MathUtils.lerp(53,3.8,dive):THREE.MathUtils.lerp(3.8,arrivePosition.z,settle));
             camera.fov=43+Math.sin(Math.PI*Math.min(1,p/.73))*15;
             camera.updateProjectionMatrix();camera.lookAt(0,0,0);
             dockAmount=ease((p-.66)/.34);
             const intensity=Math.pow(Math.max(0,Math.sin(Math.PI*Math.min(1,p/.8))),1.2);
             flightTrails.visible=p<.8;trailMat.opacity=intensity*.66;
             if(flightTrails.visible){for(let i=0;i<trailCount;i++){const [x,y,seed]=trailSeeds[i];const z=-1.4-((seed+p*3.7)%1)*32;const j=i*6;trailPositions[j]=x;trailPositions[j+1]=y;trailPositions[j+2]=camera.position.z+z;trailPositions[j+3]=x;trailPositions[j+4]=y;trailPositions[j+5]=camera.position.z+z+Math.min(-z-.2,.18+intensity*5.2);}trailGeo.attributes.position.needsUpdate=true;}
-            if(p>=1){arrived=true;dockAmount=1;flightTrails.visible=false;camera.position.copy(arrivePosition);camera.fov=43;camera.updateProjectionMatrix();camera.lookAt(0,0,0);document.body.classList.add("zion-arrived");document.body.dataset.zionStage="arrived";window.__ZION_SOUND__?.arrive();}
+            if(p>=1){arrived=true;dockAmount=1;flightTrails.visible=false;camera.position.copy(arrivePosition);camera.fov=43;camera.updateProjectionMatrix();camera.lookAt(0,0,0);document.body.classList.add("zion-arrived");document.body.dataset.zionStage="arrived";document.getElementById("zion-skip").hidden=true;window.__ZION_SOUND__?.arrive();}
           }
         }else{camera.position.lerp(tempCameraPosition,0.045);camera.lookAt(currentTarget);dockAmount=1;}
         
@@ -2513,7 +2526,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         cinematicPass.uniforms.uTime.value = time;
 
         // Raycast limitado a ~20 Hz para evitar coste innecesario.
-        if (!isMobile && nowMs - lastRaycast > 48) {
+        if (arrived && !isMobile && nowMs - lastRaycast > 65) {
           lastRaycast = nowMs;
           raycaster.setFromCamera(mouse, camera);
           const hits = raycaster.intersectObjects(clickable, true);
@@ -2523,8 +2536,7 @@ body:not(.zion-rendered) #boot:not(.done){opacity:1;visibility:visible}.hero,.sy
         }
 
         if(flightStart!==null||arrived)dockLayout(dockAmount,time);
-        updateLabels();
-        updateTelemetry(nowMs,time);
+        // Invisible legacy diagnostics intentionally not updated.
         try{composer.render();}catch(e){renderer.setAnimationLoop(null);fail(e);return;}
         if(!document.body.classList.contains("zion-rendered")){document.body.classList.add("zion-rendered");document.body.dataset.zionStage="ready";}
         if(flightStart!==null&&!boot.classList.contains("done")){boot.classList.add("done");if(!arrived)document.body.dataset.zionStage="flight";}
@@ -2564,8 +2576,8 @@ const platforms=[{group:'diamond',name:'Spotify',logo:'≋',color:'#167a40',url:
 const lore=[{"title":"LA GÉNESIS","genre":"PRIMERA CONSTELACIÓN · IDENTIDAD","body":"BELENTANI no nace de una única canción. Nace de convertir experiencias, idiomas, imágenes y contradicciones en un lenguaje propio. Génesis es el lugar donde un artista deja de explicarse y empieza a construir su propia mitología."},{"title":"JUDAS","genre":"ERA JUDAS · DARK POP","body":"JUDAS es una figura teatral dentro de una obra de pop oscuro. Entre cuero rojo, lluvia, neón y memoria, el relato transforma el acto de traicionar en un espejo: ¿qué ocurre cuando el personaje observado se convierte en quien observa?"},{"title":"SHARK EYES","genre":"RETRATO · TRANSFORMACIÓN","body":"SHARK EYES nace como un ejercicio de presencia, confrontación e identidad visual. Sin adornos. El rostro frente a la cámara deja de pedir una explicación: sostiene la mirada hasta que el espectador decide qué significa."},{"title":"CASSANDRA","genre":"MITO · DRAMA · VOZ","body":"CASSANDRA habita la frontera entre mito y música contemporánea. La imagen del fuego, la intuición y las voces en conflicto se transforma en una puesta en escena sobre el precio de ver y no ser escuchado."},{"title":"O AVESSO DO MAR","genre":"CANCIÓN EN PORTUGUÉS · POESÍA","body":"En O AVESSO DO MAR, los recuerdos adoptan leyes imposibles: un mapa en un bolsillo, un faro en el forro de un abrigo, una vela antes del viento. El amor se expresa en imágenes de realismo mágico, no en explicaciones."},{"title":"CAT L’HOME","genre":"PERSONAJES · EXPERIMENTO POP","body":"CAT L’HOME pertenece al territorio en el que BELENTANI juega con identidades y personajes. Un laboratorio de máscaras, deseo de libertad y expresión musical que convive con otros nombres de su cosmología."},{"title":"OMEGA CORE","genre":"ARQUITECTURA · INFINITO","body":"OMEGA no es una canción: es la gramática espacial del universo. Aquí los mundos dejan de ser páginas aisladas y empiezan a relacionarse. El mapa es dinámico; las constelaciones son vivas; el artista permanece reconocible en cada mutación."},{"title":"EL ARCHIVO","genre":"OBRA · HUELLAS · VERSIONES","body":"El archivo se concibe como un lugar de acceso a la evolución artística: ideas, canciones, imágenes, personajes y procesos seleccionados. No promete material privado ni grabaciones que no hayan sido autorizadas para publicación."},{"title":"LA SEÑAL","genre":"BELENTANI · CONTACTO","body":"La última constelación no es un cierre. Es una salida hacia la presencia pública del artista y el universo que seguirá transformándose. Explora la página oficial y descubre qué se ha convertido en obra real."}];
 const panel=document.getElementById('zion-panel'),content=document.getElementById('zion-content'),title=document.getElementById('zion-title');let selected=null,trigger=null;
 function close(){panel.hidden=true;selected=null;trigger?.focus?.({preventScroll:true})}
-function open(group,button){if(group==='all'||group==='planet'){close();return}if(!['diamond','machine','key','ticket'].includes(group))return;if(group===selected&&!panel.hidden){close();return}selected=group;trigger=button||null;title.textContent=({diamond:'Streaming',machine:'Vídeo y audio',key:'Plataformas',ticket:'ZION · Lore'})[group];content.replaceChildren();for(const p of platforms.filter(p=>p.group===group)){const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';const i=document.createElement('i');i.style.setProperty('--p',p.color);i.textContent=p.logo;const span=document.createElement('span');span.textContent=p.name;const note=document.createElement('small');note.textContent=p.description||(p.search?'Búsqueda de BELENTANI':'Perfil musical');span.append(note);a.append(i,span);content.append(a)}
-if(group==='ticket'){const intro=document.createElement('p');intro.textContent='ZION no es un lugar: es la frecuencia donde el dato se vuelve emoción.';content.prepend(intro);for(const w of lore){const d=document.createElement('details'),s=document.createElement('summary'),g=document.createElement('small'),p=document.createElement('p');s.textContent=w.title;g.textContent=w.genre;p.textContent=w.body;d.append(s,g,p);content.append(d)}const n=document.createElement('p');n.textContent='Universo narrativo; no es una taquilla ni implica lanzamientos independientes.';content.append(n);const s=document.createElement('button');s.type='button';s.className='zion-sound';const label=()=>{s.textContent=window.__ZION_SOUND__?.isOn()?'NeuroSound · silenciar ambiente':'NeuroSound · activar ambiente';s.setAttribute('aria-pressed',String(!!window.__ZION_SOUND__?.isOn()))};label();s.addEventListener('click',()=>{window.__ZION_SOUND__?.toggle();label()});content.append(s)}panel.hidden=false;document.getElementById('zion-close').focus({preventScroll:true})}
+function open(group,button){if(group==='all'||group==='planet'){close();return}if(!['diamond','machine','key','ticket'].includes(group))return;if(group===selected&&!panel.hidden){close();return}selected=group;trigger=button||null;title.textContent=({diamond:'Streaming',machine:'Vídeo y audio',key:'Plataformas',ticket:'BELENTANI'})[group];content.replaceChildren();for(const p of platforms.filter(p=>p.group===group)){const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';const i=document.createElement('i');i.style.setProperty('--p',p.color);i.textContent=p.logo;const span=document.createElement('span');span.textContent=p.name;if(p.search)a.setAttribute("aria-label",p.name+" · buscar artista");a.append(i,span);content.append(a)}
+if(group==='ticket'){const atlas=document.createElement('a');atlas.href='./atlas/';atlas.textContent='✦  Atlas orbital';content.append(atlas);const s=document.createElement('button');s.type='button';s.className='zion-sound';const label=()=>{s.textContent=window.__ZION_SOUND__?.isOn()?'NeuroSound · silenciar':'NeuroSound · activar';s.setAttribute('aria-pressed',String(!!window.__ZION_SOUND__?.isOn()))};label();s.addEventListener('click',()=>{window.__ZION_SOUND__?.toggle();label()});content.append(s)}panel.hidden=false;document.getElementById('zion-close').focus({preventScroll:true})}
 document.querySelectorAll('.bottom-dock [data-focus]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.focus,b)));document.getElementById('zion-ticket').addEventListener('click',e=>open('ticket',e.currentTarget));document.addEventListener('zion-select',e=>open(e.detail,null));document.getElementById('zion-close').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});})();
 </script></body>
 </html>
