@@ -48,30 +48,29 @@
   *, *::before, *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }</style>
 <style id="belentani-archive-return">#belentani-return{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483640;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 13px;color:#fff4f7;background:#080207e8;border:1px solid #ff31578c;border-radius:22px;text-decoration:none;font:500 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 0 20px #ff003c35;backdrop-filter:blur(8px)}#belentani-return:focus-visible{outline:2px solid #ff7b96;outline-offset:3px}#belentani-return span{width:9px;height:9px;border-radius:50%;background:#ff3157;box-shadow:0 0 10px #ff003c}</style>
-</head>
+<style>#core-enter{min-height:44px;padding:8px 13px;border:1px solid #ff31578c;border-radius:22px;background:#10040bd9;color:#fff4f7;font:500 11px system-ui;cursor:pointer;white-space:nowrap}#core-enter:focus-visible{outline:2px solid #ff6388;outline-offset:3px}.topbar{flex-wrap:wrap}.topbar .hint{margin-left:0}canvas{touch-action:pan-y}@media(max-width:550px){.topbar{padding:10px 12px;gap:8px}.topbar h1{width:100%;font-size:13px}.topbar .hint{font-size:10px}.lore{left:12px;bottom:70px;width:calc(100vw - 24px);padding:10px 12px}}</style></head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
 <main id="main">
 <canvas id="gl"></canvas>
 <div class="vignette"></div>
-<div class="topbar"><h1>BEL<span>ENTANI</span> · GALAXIA INMERSIVA 3D</h1><div class="hint">mueve el raton: paralaje · scroll: zoom · easter egg: escribe "belentani"</div></div>
-<div class="lore"><h2>Universo Belentani · Lore</h2><p>La galaxia de Belentani nacio como un susurro cosmico entre el Bosque de Cristal y la Catedral del Archivo Vivo. Los OMEGA son los susurros activados por la conciencia colectiva. Cada estrella apagada guarda una memoria; cada brazo es una era.</p></div>
-<div class="easter" id="easter"><div><h2>✦ CONSECUENCIA ACTIVADA</h2><p>Estas dentro del nucleo. La flota se ha enterado.</p><button id="easterBtn" type="button">Volver a la galaxia</button></div></div>
+<div class="topbar"><h1>BEL<span>ENTANI</span> · GALAXIA INMERSIVA 3D</h1><div class="hint">Desliza para orbitar · rueda para zoom</div><button id="core-enter" type="button" aria-controls="easter" aria-expanded="false">Entrar en el núcleo</button></div>
+<div class="lore"><h2>Universo Belentani · Lore</h2><p>Cada estrella conserva una memoria. Cada brazo de la galaxia representa una era. El Bosque de Cristal y la Catedral del Archivo Vivo forman parte del mismo universo artístico.</p></div>
+<div class="easter" id="easter"><div><h2>NÚCLEO · ARCHIVO VIVO</h2><p>Has llegado al centro de la galaxia. Desde aquí puedes regresar o explorar otras órbitas.</p><button id="easterBtn" type="button">Volver a la galaxia</button></div></div>
 <nav aria-label="Navegación"><a href="/">Volver al inicio</a></nav>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
+<script type="module">
+import { THREE } from "/atlas/three-185.js";
 (function(){
   const canvas = document.getElementById("gl");
   const easterEl = document.getElementById("easter");
   const easterBtn = document.getElementById("easterBtn");
-  if (!window.THREE) { easterEl.innerHTML = '<div><h2>Error</h2><p>No se pudo cargar Three.js desde el CDN.</p></div>'; easterEl.classList.add("show"); return; }
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x03040a);
   scene.fog = new THREE.Fog(0x03040a, 2200, 7000);
   const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 12000);
   camera.position.set(0, 140, 1500);
-  const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+  let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'low-power'});}catch(e){canvas.style.background='radial-gradient(ellipse at 50% 40%,#5d0928,#03040a 70%)';document.getElementById('core-enter').addEventListener('click',()=>{easterEl.classList.add('show');easterBtn.focus()});easterBtn.addEventListener('click',()=>{easterEl.classList.remove('show');document.getElementById('core-enter').focus()});return;}
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
   function randn(){ let u=0,v=0; while(u===0) u=Math.random(); while(v===0) v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
@@ -123,11 +122,12 @@
   const coreMat=new THREE.PointsMaterial({size:120,color:0xbfe8ff,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false});
   const core=new THREE.Points(coreGeo,coreMat);
   scene.add(core);
-  let raf=0;
+  let raf=0;let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let stopped=false;
   const clock=new THREE.Clock();
   const mouse={x:0,y:0,tx:0,ty:0};
   const render=function(){
-    const t=clock.getElapsedTime();
+    if(stopped||document.hidden)return;
+    const t=reduced?0:clock.getElapsedTime();
     galaxy.rotation.y=t*0.045;
     galaxy.rotation.x=0.35+Math.sin(t*0.03)*0.08;
     bright.rotation.y=t*0.045;
@@ -139,35 +139,23 @@
     camera.position.y=140+mouse.y*180;
     camera.lookAt(0,0,0);
     renderer.render(scene,camera);
-    raf=requestAnimationFrame(render);
+    if(!stopped&&!document.hidden)raf=requestAnimationFrame(render);
   };
   render();
-  window.addEventListener("mousemove",function(e){ mouse.tx=(e.clientX/window.innerWidth)*2-1; mouse.ty=-((e.clientY/window.innerHeight)*2-1); });
+  window.addEventListener("pointermove",function(e){ mouse.tx=(e.clientX/window.innerWidth)*2-1; mouse.ty=-((e.clientY/window.innerHeight)*2-1); });
   canvas.addEventListener("wheel",function(e){ camera.position.z=Math.max(300,Math.min(4500,camera.position.z+e.deltaY*0.6)); },{passive:true});
   window.addEventListener("resize",function(){ camera.aspect=window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth,window.innerHeight); });
-  const EASTER="belentani";
-  let seq="";
-  let warp=false;
-  window.addEventListener("keydown",function(e){
-    if(e.key==="Escape"){ warp=false; easterEl.classList.remove("show"); return; }
-    seq=(seq+(e.key||"")).toLowerCase().slice(-EASTER.length);
-    if(seq===EASTER){
-      warp=true;
-      easterEl.classList.add("show");
-      seq="";
-      let start=performance.now();
-      const anim=function(){
-        if(!warp) return;
-        const k=Math.min(1,(performance.now()-start)/2500);
-        galaxy.rotation.y+=(0.5-0.045)*0.1;
-        camera.fov=70+k*40;
-        camera.updateProjectionMatrix();
-        if(k<1) requestAnimationFrame(anim);
-      };
-      anim();
-    }
-  });
-  easterBtn.addEventListener("click",function(){ warp=false; easterEl.classList.remove("show"); camera.fov=70; camera.updateProjectionMatrix(); });
+  const coreEnter=document.getElementById("core-enter");
+  function enterCore(){easterEl.classList.add("show");coreEnter.setAttribute("aria-expanded","true");easterBtn.focus();camera.fov=88;camera.updateProjectionMatrix()}
+  function exitCore(){easterEl.classList.remove("show");coreEnter.setAttribute("aria-expanded","false");camera.fov=70;camera.updateProjectionMatrix();coreEnter.focus()}
+  coreEnter.addEventListener("click",enterCore);
+  easterBtn.addEventListener("click",exitCore);
+  window.addEventListener("keydown",e=>{if(e.key==="Escape"&&easterEl.classList.contains("show"))exitCore()});
+  document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);if(!document.hidden&&!stopped)render()});
+  canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();stopped=true;cancelAnimationFrame(raf);canvas.style.background="radial-gradient(ellipse at 50% 40%,#5d0928,#03040a 70%)"});
+  canvas.addEventListener("webglcontextrestored",()=>{stopped=false;cancelAnimationFrame(raf);render()});
+  addEventListener("pagehide",e=>{if(!e.persisted){stopped=true;cancelAnimationFrame(raf);scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});renderer.dispose()}});
+
 })();
 </script>
 

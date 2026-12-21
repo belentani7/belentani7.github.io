@@ -98,3 +98,21 @@ test('artistic eras are published individually and unapproved drafts remain priv
     await assert.rejects(readFile(join(dir, '_site', 'eras', 'private-draft.txt')), /ENOENT/);
   });
 });
+
+
+test('recovered worlds load local renderer and expose public controls', async () => {
+  const root = new URL('../', import.meta.url);
+  for (const name of ["zion-hypergl-v5","zion-canonical-v4","zion-outta-v2","zion-outta-v3","music-living-planet","omega-living","galaxia-3d"]) {
+    const path = 'eras/' + name + '.html';
+    const html = await readFile(new URL(path, root), 'utf8');
+    assert.ok(PUBLIC_FILES.includes(path));
+    assert.ok(html.includes('from "/atlas/three-185.js"'));
+    assert.ok(!html.includes('cdn.jsdelivr.net/npm/three'));
+    assert.ok(!html.includes('cdnjs.cloudflare.com/ajax/libs/three'));
+    assert.ok(html.includes('id="belentani-return"'));
+    if (name === 'galaxia-3d') { assert.ok(html.includes('id="core-enter"')); assert.ok(!html.includes('const EASTER=')); }
+    if (name === 'zion-hypergl-v5' || name === 'zion-canonical-v4') { assert.ok(html.includes('aria-controls="v4Config"')); assert.ok(html.includes("hidden=!$('v4Config').hidden")); }
+  }
+  const renderer = await readFile(new URL('atlas/three-185.js', root), 'utf8');
+  assert.ok(renderer.includes('as THREE')); assert.ok(renderer.includes('as EffectComposer'));
+});
