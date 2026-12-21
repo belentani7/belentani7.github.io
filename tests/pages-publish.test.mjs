@@ -116,3 +116,41 @@ test('recovered worlds load local renderer and expose public controls', async ()
   const renderer = await readFile(new URL('atlas/three-185.js', root), 'utf8');
   assert.ok(renderer.includes('as THREE')); assert.ok(renderer.includes('as EffectComposer'));
 });
+
+
+test('atlas routes current products to their canonical Pages deployments and preserves offline archives', async () => {
+  const html = await readFile(new URL('../atlas/index.html', import.meta.url), 'utf8');
+  assert.match(html, /id="archive-launch" hidden/);
+  const registry = html.match(/const \$=q=>document\.querySelector\(q\), worlds=\[[\s\S]*?\]\s*\nconst canvas/);
+  const selection = html.match(/function select\(i\)\{[\s\S]*?\n\}\s*\nfunction paint/);
+  assert.ok(registry && selection, 'atlas registry and selection function are present');
+  const nodes = new Map();
+  for (const id of ['h1','p','#launch','#archive-launch','#code','#dimension','nav']) {
+    nodes.set(id, { children: [], removeAttribute(name) { delete this[name]; } });
+  }
+  const context = {
+    document: {
+      querySelector: key => nodes.get(key),
+      documentElement: { style: { setProperty() {} } },
+    },
+    history: { replaceState() {} },
+    index: 0,
+    dim: 42,
+    planet() {},
+    paint() {},
+  };
+  const { runInNewContext } = await import('node:vm');
+  const source = registry[0].replace(/\nconst canvas$/, '') + '\n' +
+    selection[0].replace(/\s*\nfunction paint$/, '');
+  runInNewContext(source + '\nselect(1);', context);
+  assert.equal(nodes.get('#launch').href, '/zion/');
+  assert.equal(nodes.get('#archive-launch').href, 'zion/?dimension=42');
+  assert.equal(nodes.get('#archive-launch').hidden, false);
+  runInNewContext('select(5);', context);
+  assert.equal(nodes.get('#launch').href, '/open-school/');
+  assert.equal(nodes.get('#archive-launch').href, 'escuela/cursos.html?dimension=42');
+  runInNewContext('select(2);', context);
+  assert.equal(nodes.get('#launch').href, 'estudio/?dimension=42');
+  assert.equal(nodes.get('#archive-launch').hidden, true);
+  assert.equal(nodes.get('#archive-launch').href, undefined);
+});
