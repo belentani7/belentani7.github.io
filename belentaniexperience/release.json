@@ -1,0 +1,57 @@
+{
+  "source_commit": "9b1e2ab692502aee1438011719ff66752a7f3652",
+  "artifact_sha256": "e978301697e5a016a9f1de31a180d6272790ec188732c483f31dcdacadfb6837",
+  "files": {
+    "404.html": "41f323a62b7ae0e411303458622b575263f9e55977f3ca4fc3fbebdab64d74b8",
+    "assets/Home-BoVm90Fy.js": "03a7650c215276c0b8e40cbeae63de37d12dbae8ac552b19c2ca30ea16b2fb9b",
+    "assets/index-Bq7DFgot.css": "6d37dade25b913e3fc5eedb7d7ffaf81eae6489ac2370f1eadf105936cb92b9a",
+    "assets/index-DwPNbeBx.js": "7426fb45bd3490487da802ba7e85bfd082d942df35bb3d01887db45b324f893d",
+    "assets/vendor-icons-BNr7hGSK.js": "03d1496691b2c8fb1d1427324ca260465ee11fde6a8ab9266e93ae70ce697f9e",
+    "assets/vendor-react-gLcKwamK.js": "07577f9f4debfb84d124163c11086b06b3893c121be11fd8c1667791705e7ff0",
+    "assets/vendor-ui-Do9caeoV.js": "e0c7cf85c75d7293dc47f6bb7b8ba6f0ba57aa1997de8af93d3746777d58eebf",
+    "gestalt/gestalt.css": "a9ed9cb4bc5be39370d2724786b1193b33f6dbef464f784fb8e42fbdf5259640",
+    "gestalt/index.html": "851d93ec6252325d3c71a77821ac2e84175ec34fc0ef23ff3f87e9e3fcd09e04",
+    "gestalt/scene-00.html": "a7944f5271dd9223c2493cec0fc5a9c495fefaad04768a24abc0d428aba31eba",
+    "gestalt/scene-01.html": "91c2214bce12fde6df4b93efb41f0be0f0e243b0f479adaa1d485765899318f8",
+    "gestalt/scene-02.html": "a133593c53d43f0c2f9fbb025b7309c078eb591df6c329c0ff644ba77df313e5",
+    "gestalt/scene-03.html": "9cc1f32ae20bcebad2ff3c3667dac12e1d0aa8be39208342359db23485e11878",
+    "gestalt/scene-04.html": "5d6d115e87f5f4be7292fe15f80e22bd23b4b7cde7cacab794912920d0e3980e",
+    "gestalt/scene-05.html": "8999e8a9fa461aa71f2f97b3da36db820f72b2c9348e83ac624312accf4ab21e",
+    "gestalt/scene-06.html": "484dfe53b8f5925e6e64afb7e2d0f90fa45028e0a5cc08a06f683f096443505e",
+    "gestalt/scene-07.html": "579c8eba5e61edd7663a79f41b4702dd8e691d3a37df37671993061cf1260dda",
+    "gestalt/scene-08.html": "4bd6a17baca59de46ee6ea61d86f2bf2403718c6ac7ccf4881d1dd7df54b7bee",
+    "gestalt/scene-09.html": "127bdb4ba31baf0ddaf68594ebd319d28bd5f1443356f14daaa401bb49e9b323",
+    "gestalt/scene-10.html": "8168dd06db3499733b6fd95c0ac61374cee015af13e0a6dafe7a50f222be3a84",
+    "gestalt/scene-11.html": "a954142662c412b78c8a8157ea2de4a8e3fe88652df66ad085a26dd02b1a1e34",
+    "gestalt/scene-12.html": "8e7afacf964489d92ebd46831a2318dbf66d74e698d1ddc86d3ec56c56e13956",
+    "gestalt/scene-13.html": "b798fde19a6a05a4fb4f3bfa95e3793f7402adfa6f8da1e3212db29d95520215",
+    "gestalt/scene-14.html": "16d20af8781e967d7d43b0bae533b1a7d220f7c564b5439085e6bd75d39e1203",
+    "gestalt/scene-15.html": "0ede63435c8028ff6221e2f26c8aa5bf98e3464a1fb042fabf5eee8d0cc4e525",
+    "gestalt/scene-16.html": "fb8316abc486909362a2d44d696617e178d66e2f862553851a3e5307695eb76c",
+    "gestalt/scene-17.html": "b8a5e47de4892ca50e33f52625f9adae0f178902c0205fa08a3c49bafb4c8bd4",
+    "gestalt/scene-18.html": "1fdbcf985835c7122bdb1481e29bd5901f04ec2e37a02a2c907e53001e39d15c",
+    "gestalt/scene-19.html": "b7da5236a2309040abd8f0f9e0fea6bb25fe4fed30fa0b98d5279777233eb378",
+    "index.html": "41f323a62b7ae0e411303458622b575263f9e55977f3ca4fc3fbebdab64d74b8",
+    "media/horizon.webp": "715bc3ca88ba281eb2e1954b2ec7ca541587c248622a26e73e78b9cf83b258f0",
+    "media/monogram.svg": "22bf4b1d4198d2ff5bf1975171968ca4eb266728e5e1c26b4fa5acdadef109af",
+    "media/portrait.jpg": "679697ad6cdff0c9dfaaec2be2a4c2ad736fc3c96985e6b7768c68896bd3fae4"
+  },
+  "browser_checks": [
+    {
+      "viewport": 1440,
+      "images": 10,
+      "horizontal_overflow": 0,
+      "errors": 0,
+      "local_failed": 0,
+      "dialog": "PASS"
+    },
+    {
+      "viewport": 390,
+      "images": 10,
+      "horizontal_overflow": 0,
+      "errors": 0,
+      "local_failed": 0,
+      "dialog": "PASS"
+    }
+  ]
+}
