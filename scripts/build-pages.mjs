@@ -8,6 +8,18 @@ import { fileURLToPath } from 'node:url';
  */
 export const PUBLIC_FILES = Object.freeze([
   'index.html',
+  'eras/zion-hypergl-v5.html',
+  'eras/zion-canonical-v4.html',
+  'eras/omega-living.html',
+  'eras/music-living-planet.html',
+  'eras/zion-outta-v2.html',
+  'eras/zion-outta-v3.html',
+  'eras/singularity-neon.html',
+  'eras/neon-planet.html',
+  'eras/omega-cosmos.html',
+  'eras/galaxia-3d.html',
+  'eras/artist-portal.html',
+  'eras/index.html',
   'portal.html',
   'ecosistema.html',
   'noiacore/index.html',

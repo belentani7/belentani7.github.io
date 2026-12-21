@@ -1,0 +1,90 @@
+{
+  "provenance": [
+    {
+      "path": "eras/zion-hypergl-v5.html",
+      "source": "Google Drive",
+      "original": "BELENTANI_ZION_V5_HYPERGL.html",
+      "originalChars": 326073,
+      "adaptedChars": 326872
+    },
+    {
+      "path": "eras/zion-canonical-v4.html",
+      "source": "Google Drive",
+      "original": "BELENTANI_ZION_V4_CANONICAL.html",
+      "originalChars": 319522,
+      "adaptedChars": 320333
+    },
+    {
+      "path": "eras/omega-living.html",
+      "source": "Google Drive",
+      "original": "08 · BELENTANI_OMEGA_LIVING_UNIVERSE_EXECUTADO.html",
+      "originalChars": 123025,
+      "adaptedChars": 123834
+    },
+    {
+      "path": "eras/music-living-planet.html",
+      "source": "Google Drive",
+      "original": "03 · BELENTANI_MUSIC_LIVING_PLANET.html",
+      "originalChars": 70675,
+      "adaptedChars": 71494
+    },
+    {
+      "path": "eras/zion-outta-v2.html",
+      "source": "Google Drive",
+      "original": "06 · BELENTANI_ZION_OUTTA_SPACE_v2.html",
+      "originalChars": 169815,
+      "adaptedChars": 170632
+    },
+    {
+      "path": "eras/zion-outta-v3.html",
+      "source": "Google Drive",
+      "original": "05 · BELENTANI_ZION_OUTTA_SPACE_v3.html",
+      "originalChars": 169068,
+      "adaptedChars": 169885
+    },
+    {
+      "path": "eras/singularity-neon.html",
+      "source": "Google Drive",
+      "original": "BELENTANI-SINGULARITY-NEON-RED.html",
+      "originalChars": 13308,
+      "adaptedChars": 14126
+    },
+    {
+      "path": "eras/neon-planet.html",
+      "source": "Google Drive",
+      "original": "belentani-neon-planet-engine.html",
+      "originalChars": 12219,
+      "adaptedChars": 13037
+    },
+    {
+      "path": "eras/omega-cosmos.html",
+      "source": "Google Drive",
+      "original": "BELENTANI_OMEGA_COSMOS_ABRIR.html",
+      "originalChars": 197491,
+      "adaptedChars": 198316
+    },
+    {
+      "path": "eras/galaxia-3d.html",
+      "source": "belentani.es",
+      "original": "public/galaxia.html",
+      "ref": "ef9961baa106f82e94e4388a8f958e18af84d473",
+      "originalChars": 9862,
+      "adaptedChars": 10200
+    },
+    {
+      "path": "eras/artist-portal.html",
+      "source": "belentani.es",
+      "original": "index.html",
+      "ref": "4d616e7529126131aa3606913ee8b7bc44a63d7f",
+      "originalChars": 5813,
+      "adaptedChars": 6686
+    }
+  ],
+  "skipped": [
+    [
+      "bosque-cristal",
+      "incomplete HTML"
+    ]
+  ],
+  "scope": "Static source screening; browser and GPU measurements not executed."
+}
