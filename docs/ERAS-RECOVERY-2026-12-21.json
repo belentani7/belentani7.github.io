@@ -78,6 +78,14 @@
       "ref": "4d616e7529126131aa3606913ee8b7bc44a63d7f",
       "originalChars": 5813,
       "adaptedChars": 6686
+    },
+    {
+      "path": "eras/bosque-cristal-v1.html",
+      "source": "belentani7/belentani-webs-historicas",
+      "original": "archive/recovery-2026-12-19/originals/BOSQUE/1Ib4gPVFk2KnyriBBc9AczagjL3H94dFv.html",
+      "sourceBlob": "14881e475060dd4084cd189424f1fde98e22e3d5",
+      "originalChars": 1819814,
+      "adaptedChars": 1820638
     }
   ],
   "skipped": [
@@ -86,5 +94,6 @@
       "incomplete HTML"
     ]
   ],
-  "scope": "Static source screening; browser and GPU measurements not executed."
+  "scope": "Static source screening; browser and GPU measurements not executed.",
+  "recoveryNote": "Initial smaller Forest copy unavailable during recovery; recovered one full original. Second copy not published because screening was inconsistent. The Pages regression test now covers the explicitly allowlisted eras folder."
 }

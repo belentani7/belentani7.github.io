@@ -29,7 +29,7 @@ test('public bundle includes exactly the whitelisted static pages and CNAME', as
     const published = await buildPublicSite(dir);
     assert.deepEqual(published, PUBLIC_FILES);
     const top = (await readdir(join(dir, '_site'))).sort();
-    assert.deepEqual(top, ['CNAME', 'artista', 'atlas', 'ecosistema.html', 'editorial.css', 'index.html', 'noiacore', 'omega-cosmos', 'portal.html', 'prensa', 'professional', 'ps-lm', 'psychodecode', 'robots.txt', 'sitemap.xml', 'ux-academy']);
+    assert.deepEqual(top, ['CNAME', 'artista', 'atlas', 'ecosistema.html', 'editorial.css', 'eras', 'index.html', 'noiacore', 'omega-cosmos', 'portal.html', 'prensa', 'professional', 'ps-lm', 'psychodecode', 'robots.txt', 'sitemap.xml', 'ux-academy']);
     assert.deepEqual(await readdir(join(dir, '_site', 'artista')), ['index.html']);
     assert.deepEqual(await readdir(join(dir, '_site', 'prensa')), ['index.html']);
     assert.deepEqual(await readdir(join(dir, '_site', 'noiacore')), ['index.html']);
@@ -84,5 +84,17 @@ test('Omega Cosmos keeps its own HTML and publishes only the requested assets', 
     assert.equal(await readFile(join(dir, '_site', name), 'utf8'), html);
     assert.notEqual(await readFile(join(dir, '_site', 'index.html'), 'utf8'), html);
     await assert.rejects(readFile(join(dir, '_site', 'omega-cosmos', 'private-backup.zip')), /ENOENT/);
+  });
+});
+
+
+test('artistic eras are published individually and unapproved drafts remain private', async () => {
+  await fixture(async (dir) => {
+    const eras = PUBLIC_FILES.filter(name => name.startsWith('eras/')).sort();
+    assert.ok(eras.length >= 13);
+    await writeFile(join(dir, 'eras', 'private-draft.txt'), 'not for publication');
+    await buildPublicSite(dir);
+    assert.deepEqual((await readdir(join(dir, '_site', 'eras'))).sort(), eras.map(name => name.slice(5)).sort());
+    await assert.rejects(readFile(join(dir, '_site', 'eras', 'private-draft.txt')), /ENOENT/);
   });
 });
