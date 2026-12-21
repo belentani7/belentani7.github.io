@@ -2,17 +2,17 @@
 <link rel=stylesheet href="atlas.css">
 <body><header><a href="../">◈ BELENTANI</a><a href="campus.html">Campus ↗</a></header>
 <main><canvas aria-hidden=true></canvas>
-<article><small id=code></small><h1></h1><p></p><a id=launch>Entrar ↗</a></article>
+<article><small id=code></small><h1></h1><p></p><div class="row"><a id=launch>Entrar ↗</a><a id="archive-launch" hidden>Archivo local ↗</a></div></article>
 <aside><button id=prev aria-label="Anterior">←</button><button id=motion>Ⅱ</button><button id=next aria-label="Siguiente">→</button></aside></main>
 <nav></nav><footer><a href="laboratorio.html">Java + Python</a><button id=another>＋ Dimensión</button><span id=dimension></span></footer>
 <script>
 const $=q=>document.querySelector(q), worlds=[
 ['ZionCity','Explora las cuatro crónicas de Omega. Sigue las señales entre galaxias y descubre la Pentada.','ZionCity/',14],
-['ZION','Motor visual de partículas y composición. Entra en Omega para recorrer sus 44 nodos.','zion/',186],
+['ZION','Motor visual de partículas y composición. Recorre los 44 nodos en la edición actual o conserva el acceso al archivo del atlas.','zion/',186,'/zion/'],
 ['Estudio rojo','Moldea metal con el pulso de un sintetizador orbital. Guarda la sesión y exporta la imagen.','estudio/',354],
 ['NOIACORE','Laboratorio de percepción, shaders y proyectos guardados en este dispositivo.','noiacore/',266],
 ['Alejandría','Busca en el archivo histórico, practica idiomas o sigue una ruta de programación.','campus.html',42],
-['Open School','428 materiales de estudio. Marca tus favoritos y conserva tus avances.','escuela/cursos.html',150],
+['Open School','428 materiales de estudio. Accede a la plataforma actual o vuelve al archivo local del atlas.','escuela/cursos.html',150,'/open-school/'],
 ['Room','Una habitación 3D con vestuario, ensayo vocal, estudio musical y pasarela.','room/',324]]
 const canvas=$('canvas'),g=canvas.getContext('2d'),tex=document.createElement('canvas'),c=tex.getContext('2d')
 let index=0,dim=0,t=0,last=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -29,9 +29,9 @@ function planet(){
  c.putImageData(data,0,0)
 }
 function select(i){
- index=(i+worlds.length)%worlds.length;let [name,desc,url,hue]=worlds[index]
+ index=(i+worlds.length)%worlds.length;let [name,desc,url,hue,canonical]=worlds[index]
  document.documentElement.style.setProperty('--tone',hue+dim%50)
- $('h1').textContent=name;$('p').textContent=desc;$('#launch').href=url+(dim?'?dimension='+dim:'');$('#code').textContent='ÓRBITA 0'+(index+1)+' / 07'
+ $('h1').textContent=name;$('p').textContent=desc;const local=url+(dim?'?dimension='+dim:'');const launch=$('#launch'),archive=$('#archive-launch');launch.href=canonical||local;launch.textContent=canonical?'Versión actual ↗':'Entrar ↗';archive.hidden=!canonical;if(canonical)archive.href=local;else archive.removeAttribute('href');$('#code').textContent='ÓRBITA 0'+(index+1)+' / 07'
  $('#dimension').textContent='DIM · '+dim.toString(36).toUpperCase().padStart(4,'0')
  Array.from($('nav').children).forEach((el,k)=>el.classList.toggle('active',k===index))
  history.replaceState(null,'','#'+dim+'-'+index);planet();paint()
