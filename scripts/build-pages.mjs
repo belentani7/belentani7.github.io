@@ -18,6 +18,7 @@ export const PUBLIC_FILES = Object.freeze([
   'eras/singularity-neon.html',
   'eras/neon-planet.html',
   'eras/omega-cosmos.html',
+  'eras/o-oceano.html',
   'eras/galaxia-3d.html',
   'eras/artist-portal.html',
   'eras/index.html',
