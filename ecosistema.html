@@ -73,6 +73,19 @@
       html { scroll-behavior: auto; }
       .card { transition: none; }
     }
+    .card, .card-meta span, .filter-bar input { min-width: 0; overflow-wrap: anywhere; }
+    .card-meta { flex-wrap: wrap; }
+    .filter-bar input, .filter-bar button { min-height: 46px; font-size: 1rem; }
+    .filter-bar button { background: var(--gold); color: #10080b; border: 0; border-radius: .55rem; padding: 0 1rem; cursor: pointer; }
+    .filter-bar :focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    section.cluster { scroll-margin-top: 9rem; }
+    @media(max-width: 900px) {
+      .site-header { position: static; }
+      section.cluster { scroll-margin-top: 1rem; }
+      .nav-links a { display: flex; align-items: center; min-height: 44px; }
+      .card-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); }
+      body { overflow-wrap: anywhere; }
+    }
   </style>
 </head>
 <body>
@@ -102,7 +115,8 @@
     <div class="filter-bar" role="search">
       <label for="circuit-filter">Filtrar plataforma / tecnologia:</label>
       <input id="circuit-filter" type="search" placeholder="Ex.: Dark Gospel, WebGL, Trust &amp; Safety, AES-256, Manos Abiertas, MCP..." autocomplete="off">
-      <span id="circuit-count" class="count-pill">32 superfícies ativas</span>
+      <button type="button" id="clear-filter" hidden>Limpar</button>
+      <span id="circuit-count" class="count-pill" role="status"></span>
     </div>
 
     <section class="cluster" id="musica-webgl" aria-labelledby="h-musica">
@@ -433,7 +447,7 @@
   <footer class="site-footer">
     <div class="shell">
       <p><a href="./index.html">← Voltar ao portal principal (www.belentani.es)</a> · <a href="./noiacore/index.html">Arquitetura NOIACORE</a> · <a href="https://belentanies.vercel.app/dark-gospel">Ouvir The Dark Gospel</a> · <a href="https://belentani-portfolio.vercel.app">Portfólio Executivo</a></p>
-      <p>© 2026 Pedro Marcos Santos Belentani · São Paulo ↔ Barcelona · Zero links órfãos · Verificado pelo HTML Identity Gate V30.</p>
+      <p>© 2026 Pedro Marcos Santos Belentani · São Paulo ↔ Barcelona.</p>
     </div>
   </footer>
 
@@ -444,19 +458,32 @@
       const cards = Array.from(document.querySelectorAll('.card'));
       if (!input || !countEl) return;
 
+      const clear = document.getElementById('clear-filter');
+      const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const index = cards.map(card => [card, normalize(card.textContent + ' ' + card.dataset.tags)]);
+      const groups = document.querySelectorAll('section.cluster');
       function update() {
-        const q = input.value.trim().toLowerCase();
+        const words = normalize(input.value.trim()).split(/\s+/);
         let shown = 0;
-        for (const card of cards) {
-          const hay = (card.textContent + ' ' + (card.getAttribute('data-tags') || '')).toLowerCase();
-          const match = !q || hay.includes(q);
-          card.hidden = !match;
-          if (match) shown++;
+        for (const [card, text] of index) {
+          card.hidden = !words.every(word => text.includes(word));
+          if (!card.hidden) shown++;
         }
-        countEl.textContent = shown + (shown === 1 ? ' superfície ativa' : ' superfícies ativas');
+        groups.forEach(group => { group.hidden = !group.querySelector('.card:not([hidden])'); });
+        clear.hidden = !input.value;
+        countEl.textContent = shown ? shown + ' de ' + cards.length + ' resultados' :
+          'Nenhum resultado. Tente outra palavra ou limpe a busca.';
       }
-
+      function reset() {
+        input.value = '';
+        update();
+      }
+      clear.addEventListener('click', () => { reset(); input.focus(); });
       input.addEventListener('input', update);
+      document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
+        link.addEventListener('click', reset);
+      });
+      window.addEventListener('pageshow', update);
       update();
     })();
   </script>

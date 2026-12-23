@@ -1127,7 +1127,7 @@ body.zion-arrived #zion-era-trigger,body.zion-error #zion-era-trigger{display:gr
     <p>
       El motor WebGL no se ha podido cargar en este navegador. Puedes acceder a la música desde el menú inferior.
     </p>
-    <a style="color:white;display:block;padding:18px" href="./atlas/">Abrir Atlas sin WebGL →</a><code id="fatalMessage">Error desconocido</code>
+    <a style="color:white;display:block;padding:18px" href="./atlas/">Abrir Atlas sin WebGL →</a><a style="color:white;display:block;padding:18px" href="./ecosistema.html">Explorar el ecosistema sin WebGL →</a><code id="fatalMessage">Error desconocido</code>
   </div>
 
   <script>
@@ -2546,7 +2546,14 @@ const eraWorlds=[["","TODAS LAS ERAS","Archivo completo de las obras y sus versi
 function appendEras(){const note=document.createElement('p');note.className='era-archive';note.textContent='Archivo vivo · todas las experiencias recuperadas y sus versiones';content.append(note);for(const [chapter,name,lore,url] of eraWorlds){const a=document.createElement('a');a.className='era-portal';a.href=url;const orb=document.createElement('span');orb.className='era-orbit';orb.textContent=chapter||'·';orb.setAttribute('aria-hidden','true');const copy=document.createElement('span');copy.className='era-copy';const strong=document.createElement('strong');strong.textContent=name;const small=document.createElement('small');small.textContent=lore;copy.append(strong,small);a.append(orb,copy);content.append(a)}}
 function close(){panel.hidden=true;selected=null;eraTrigger.setAttribute('aria-expanded','false');trigger?.focus?.({preventScroll:true});trigger=null}
 function open(group,button){if(group==='all'){close();return}if(!['diamond','machine','key','ticket','planet'].includes(group))return;if(group===selected&&!panel.hidden){close();return}selected=group;trigger=button||(group==='planet'?eraTrigger:null);title.textContent=({diamond:'Streaming',machine:'Vídeo y audio',key:'Plataformas',ticket:'BELENTANI',planet:'BELENTANI · ERAS'})[group];content.replaceChildren();eraTrigger.setAttribute('aria-expanded',String(group==='planet'));if(group==='planet')appendEras();for(const p of platforms.filter(p=>p.group===group)){const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';const i=document.createElement('i');i.style.setProperty('--p',p.color);i.textContent=p.logo;const span=document.createElement('span');span.textContent=p.name;if(p.search)a.setAttribute("aria-label",p.name+" · buscar artista");a.append(i,span);content.append(a)}
-if(group==='ticket'){appendEras();const atlas=document.createElement('a');atlas.href='./atlas/';atlas.textContent='✦  Atlas orbital';content.append(atlas);const s=document.createElement('button');s.type='button';s.className='zion-sound';const label=()=>{s.textContent=window.__ZION_SOUND__?.isOn()?'NeuroSound · silenciar':'NeuroSound · activar';s.setAttribute('aria-pressed',String(!!window.__ZION_SOUND__?.isOn()))};label();s.addEventListener('click',()=>{window.__ZION_SOUND__?.toggle();label()});content.append(s)}panel.hidden=false;document.getElementById('zion-close').focus({preventScroll:true})}
+if(group==='ticket'){appendEras();const atlas=document.createElement('a');atlas.href='./atlas/';atlas.textContent='✦  Atlas orbital';content.append(atlas);
+for (const [label, href] of [['Explorar el ecosistema','./ecosistema.html'],['Cursos y comunidad','./ecosistema.html#educacao']]) {
+  const link=document.createElement('a');
+  link.href=href;
+  link.textContent=label;
+  content.append(link);
+}
+const s=document.createElement('button');s.type='button';s.className='zion-sound';const label=()=>{s.textContent=window.__ZION_SOUND__?.isOn()?'NeuroSound · silenciar':'NeuroSound · activar';s.setAttribute('aria-pressed',String(!!window.__ZION_SOUND__?.isOn()))};label();s.addEventListener('click',()=>{window.__ZION_SOUND__?.toggle();label()});content.append(s)}panel.hidden=false;document.getElementById('zion-close').focus({preventScroll:true})}
 eraTrigger.addEventListener('click',()=>open('planet',eraTrigger));document.querySelectorAll('.bottom-dock [data-focus]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.focus,b)));document.getElementById('zion-ticket').addEventListener('click',e=>open('ticket',e.currentTarget));document.addEventListener('zion-select',e=>open(e.detail,null));document.getElementById('zion-close').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});})();
 </script></body>
 </html>
