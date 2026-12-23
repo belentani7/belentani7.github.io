@@ -86,6 +86,24 @@
       .card-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); }
       body { overflow-wrap: anywhere; }
     }
+    .filter-bar { background:linear-gradient(115deg,#23121b,#100c13); }
+    .filter-bar input { border-color:#96717e; }
+    .filter-bar input::placeholder { color:#cbb8bc; }
+    .cluster { scroll-margin-top:8rem; }
+    section.cluster { margin-top:2rem; }
+    .card:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    @media(max-width:900px){
+      .nav { gap:.45rem; padding:.75rem 0; }
+      .nav-links { width:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; }
+      .nav-links a { justify-content:center; border-radius:.6rem; border:1px solid var(--line); font-size:.8rem; }
+      main.shell { padding-top:1.6rem; }
+      h1 { font-size:clamp(2rem,9vw,3rem); margin-bottom:.8rem; }
+      .lede { font-size:1rem; }
+      .filter-bar { padding:.85rem; margin:1.2rem 0; gap:.6rem; }
+      .filter-bar label { flex-basis:100%; }
+      .filter-bar input { flex-basis:100%; width:100%; }
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
@@ -94,27 +112,27 @@
     <div class="shell nav">
       <a class="brand" href="./index.html">
         <span class="dot" aria-hidden="true"></span>
-        <span>BELENTANI · ECOSYSTEM CIRCUIT</span>
+        <span>BELENTANI</span>
       </a>
       <nav class="nav-links" aria-label="Navegação do circuito">
-        <a href="./index.html">← Início (belentani.es)</a>
-        <a href="#musica-webgl">Música &amp; Galáxias 3D</a>
-        <a href="#engenharia-ia">Engenharia &amp; IA</a>
-        <a href="#educacao">Educação &amp; Comunidade</a>
-        <a href="#codigo">Repositórios GitHub</a>
+        <a href="./index.html">← Início</a>
+        <a href="#musica-webgl">Música e 3D</a>
+        <a href="#engenharia-ia">Engenharia</a>
+        <a href="#educacao">Educação</a>
+        <a href="#codigo">Código</a>
         <a href="./noiacore/index.html">NOIACORE</a>
       </nav>
     </div>
   </header>
 
   <main id="contenido" class="shell">
-    <p class="eyebrow">CIRCUITO VERIFICADO V30 · PORTUGUÊS · ESPAÑOL · ENGLISH · CATALÀ</p>
-    <h1>Ecossistema Belentani em Produção</h1>
-    <p class="lede">Catálogo integral das superfícies vivas de Pedro Marcos Santos Belentani: álbum e teatro binaural <em>The Dark Gospel</em>, motores WebGL 3D governados para Intel UHD 620, portfólio executivo com criptografia AES-256-GCM, arquitetura multi-agente NOIACORE e plataformas de educação aberta. Todos os cartões abaixo apontam a URLs públicas ativas.</p>
+    <p class="eyebrow">BELENTANI / DIRETÓRIO</p>
+    <h1>Explore o ecossistema</h1>
+    <p class="lede">Encontre música, mundos 3D, cursos e ferramentas de IA.</p>
 
     <div class="filter-bar" role="search">
-      <label for="circuit-filter">Filtrar plataforma / tecnologia:</label>
-      <input id="circuit-filter" type="search" placeholder="Ex.: Dark Gospel, WebGL, Trust &amp; Safety, AES-256, Manos Abiertas, MCP..." autocomplete="off">
+      <label for="circuit-filter">Buscar no catálogo</label>
+      <input id="circuit-filter" type="search" placeholder="Ex.: WebGL, idiomas, IA…" autocomplete="off">
       <button type="button" id="clear-filter" hidden>Limpar</button>
       <span id="circuit-count" class="count-pill" role="status"></span>
     </div>
@@ -327,7 +345,7 @@
           <div class="card-meta"><span>belentani7.github.io/Cruzando-el-charco</span><span>LIVE ↗</span></div>
         </a>
 
-        <a class="card" href="./lingua-aberta/lectura/" data-tags="lingua aberta catalan portugues espanhol cursos educacao">
+        <a class="card" href="./lingua-aberta/lectura/" data-tags="lingua aberta idiomas línguas catalan portugues espanhol cursos educacao">
           <div>
             <span class="badge gold">CAMPUS MULTILÍNGUE</span>
             <h3>Língua Aberta · Catálogo de cursos</h3>

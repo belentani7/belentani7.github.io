@@ -7,3 +7,23 @@ article h3[id]{scroll-margin-top:1.5rem}
 article h3:target{border-inline-start:4px solid var(--accent);padding-inline-start:.7rem}
 main{overflow-wrap:anywhere}
 @media print{#temario,.return-index{display:none}}
+
+.library .intro{padding:clamp(1.5rem,5vw,3rem) 0}
+.library small{font-weight:750;letter-spacing:.1em;color:var(--accent)}
+.library h1{margin:.45rem 0 1rem}
+.library .intro p{max-width:52ch;margin:0 0 .6rem}
+.shelf{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.shelf .card{margin:0;display:flex;flex-direction:column;border-top:4px solid #12665b}
+.shelf .card:nth-child(2){border-top-color:#bd6d39}
+.shelf .card:nth-child(3){border-top-color:#6266a5}
+.shelf :is(h2,h3){margin:.6rem 0}
+.shelf :is(h2,h3) a{text-decoration:none;color:var(--ink)}
+.shelf :is(h2,h3) a:hover{text-decoration:underline}
+.shelf p{margin:0 0 1rem}
+.shelf span{margin-top:auto;color:#42675b;font-size:.95rem}
+.shelf .card>a{margin-top:.7rem;padding:.65rem 1rem;border-radius:.6rem;background:#105d50;color:white;text-decoration:none;text-align:center;font-weight:650}
+.shelf .card>a:hover{background:#093d35}
+#talleres{margin:2.5rem 0 1rem;scroll-margin-top:1rem}
+.library footer{margin-top:2rem}
+nav a,.intro a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:540px){nav{gap:.3rem 1rem}header{padding:.5rem 0}.library .intro{padding:1rem 0}.library h1{font-size:2.1rem}}
