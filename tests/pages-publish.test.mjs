@@ -29,7 +29,7 @@ test('public bundle includes exactly the whitelisted static pages and CNAME', as
     const published = await buildPublicSite(dir);
     assert.deepEqual(published, PUBLIC_FILES);
     const top = (await readdir(join(dir, '_site'))).sort();
-    assert.deepEqual(top, ['CNAME', 'artista', 'atlas', 'ecosistema.html', 'editorial.css', 'eras', 'index.html', 'noiacore', 'omega-cosmos', 'portal.html', 'prensa', 'professional', 'ps-lm', 'psychodecode', 'robots.txt', 'sitemap.xml', 'ux-academy']);
+    assert.deepEqual(top, ['CNAME', 'artista', 'atlas', 'ecosistema.html', 'editorial.css', 'eras', 'index.html', 'lingua-aberta', 'noiacore', 'omega-cosmos', 'portal.html', 'prensa', 'professional', 'ps-lm', 'psychodecode', 'robots.txt', 'sitemap.xml', 'ux-academy']);
     assert.deepEqual(await readdir(join(dir, '_site', 'artista')), ['index.html']);
     assert.deepEqual(await readdir(join(dir, '_site', 'prensa')), ['index.html']);
     assert.deepEqual(await readdir(join(dir, '_site', 'noiacore')), ['index.html']);
@@ -153,4 +153,15 @@ test('atlas routes current products to their canonical Pages deployments and pre
   assert.equal(nodes.get('#launch').href, 'estudio/?dimension=42');
   assert.equal(nodes.get('#archive-launch').hidden, true);
   assert.equal(nodes.get('#archive-launch').href, undefined);
+});
+
+test('weekly reading pages expose working native chapter links', async () => {
+  const weeks = PUBLIC_FILES.filter(name => /^lingua-aberta\/lectura\/[^/]+\/semana-\d+\.html$/.test(name));
+  assert.equal(weeks.length, 11);
+  for (const file of weeks) {
+    const html = await readFile(new URL('../' + file, import.meta.url), 'utf8');
+    const links = [...html.matchAll(/href="#(apartado-\d+)"/g)];
+    assert.ok(links.length, file);
+    for (const [, id] of links) assert.ok(html.includes('id="' + id + '"'), file + '#' + id);
+  }
 });
