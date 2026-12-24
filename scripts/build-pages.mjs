@@ -9,6 +9,9 @@ import { fileURLToPath } from 'node:url';
 export const PUBLIC_FILES = Object.freeze([
   'index.html',
   'judas.html',
+  'aula/index.html',
+  'aula/aula.css',
+  'aula/aula.js',
   'eras/bosque-cristal-v1.html',
   'eras/zion-hypergl-v5.html',
   'eras/zion-canonical-v4.html',

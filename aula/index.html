@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#122953">
+<meta name="referrer" content="no-referrer">
+<title>Aula · Educación abierta de Belentani</title>
+<meta name="description" content="Aprende a interpretar datos, diseñar servicios accesibles y proteger información. Casos, ejercicios y corrección explicada. Sin registro.">
+<link rel="stylesheet" href="aula.css">
+<script defer src="aula.js"></script>
+</head>
+<body>
+<a href="#catalogo" class="skip">Saltar al catálogo</a>
+<header><div class="wrap bar">
+<a class="brand" href="./" aria-label="Aula Belentani, inicio"><svg viewBox="0 0 42 38" aria-hidden="true"><path d="M3 32 19 5 35 32H3M12 32 22 16 32 32"/></svg>Aula<span>Belentani</span></a>
+<nav aria-label="Principal"><a href="#catalogo">Cursos</a><a href="#metodo">Método</a></nav>
+<button id="access">Mi token</button></div></header>
+<main>
+<section class="hero"><div class="wrap grid">
+<div><small>EDUCACIÓN ABIERTA　 /　 BELENTANI</small>
+<h1>Aprende a tomar<br>mejores <i>decisiones.</i></h1>
+<p>Trabaja con situaciones reales de estudio y trabajo. Elige una respuesta, contrasta tu razonamiento y vuelve a intentarlo.</p>
+<div class="actions"><a class="primary" href="#catalogo">Explorar cursos ↓</a><button id="resume" hidden>Continuar →</button></div>
+</div>
+<svg class="art" viewBox="0 0 460 385" aria-hidden="true">
+<defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#bbcbfb"/></pattern>
+<g id="book"><path fill="currentColor" d="M37 139 254 52 426 114 207 209Z"/><path fill="#faf7ec" d="M207 209 426 114V145L207 240Z"/><path d="M37 139 207 209V240L37 170Z" fill="currentColor"/><path d="M37 139 207 209V240L37 170Z" opacity=".22"/><path d="M37 170 207 240 426 145" fill="none" stroke="currentColor" stroke-width="6"/><path d="M221 210 415 126M221 222 415 138" stroke="#bbc5c8"/><path d="M60 164 160 204" stroke="white" stroke-width="3"/></g></defs>
+<path fill="url(#grid)" d="M0 0H460V385H0Z"/><circle cx="230" cy="180" r="166" fill="#e1e9ff"/><use href="#book" y="115" color="#17386a"/><use href="#book" y="65" color="#ed7449"/><use href="#book" y="14" color="#3057dd"/>
+<path d="M113 149 Q168 82 206 57L275 88 Q307 40 395 35L334 113Q280 115 232 159Z" fill="#fffdf5" stroke="#193977" stroke-width="2"/><path d="M232 159 275 88M161 128 210 78M184 136 229 87M205 144 246 98M286 92Q316 65 361 58M272 115Q307 89 345 83" fill="none" stroke="#8e9dc4" stroke-width="2"/>
+<path d="M271 176 299 164V241L285 237 271 253Z" fill="#ffb940"/></svg>
+</div></section>
+<div class="wrap">
+<div class="status"><span id="profile">Modo visitante · Sin registro</span><progress id="progress" max="12" value="0" aria-label="Actividades superadas"></progress><span id="count" aria-live="polite"></span></div>
+<section id="catalogo"><div class="heading"><h2>Elige tu curso</h2><label>Buscar <input id="search" type="search" placeholder="Tema o habilidad"></label></div>
+<div class="actions" id="filters"><button aria-pressed="true">Todos</button><button aria-pressed="false">Datos</button><button aria-pressed="false">Diseño</button><button aria-pressed="false">Seguridad</button><button aria-pressed="false">Comunicación</button></div>
+<p id="empty" hidden>No hay resultados. Prueba otro término o selecciona Todos.</p><div id="cards"></div>
+<noscript>Activa JavaScript para resolver los ejercicios. Puedes leer los materiales de <a href="https://www.belentani.es/ManosAbiertas/">ManosAbiertas</a>.</noscript></section>
+<section id="metodo"><small>MÉTODO DE ESTUDIO</small><h2>De la pregunta a la práctica</h2>
+<p>Lee el ejemplo, resuelve tres decisiones y compara tu trabajo con la rúbrica. El progreso indica actividades resueltas, sin otorgar una acreditación. No introduzcas documentos, contraseñas ni datos reales.</p>
+<a href="https://www.belentani.es/secure-t/">Secure T ↗</a> · <a href="https://www.belentani.es/open-school/">Open School ↗</a> · <a href="https://www.belentani.es/ManosAbiertas/">ManosAbiertas ↗</a></section>
+</div></main>
+<footer><div class="wrap">© Belentani · Uso personal dentro de la plataforma. Se prohíbe descargar para reutilizar, redistribuir o integrar el material original en otros proyectos sin autorización. Se respetan los derechos de terceros, las licencias previas y las excepciones legales.</div></footer>
+<dialog id="account" aria-labelledby="tokenTitle">
+<form method="dialog"><button class="close" aria-label="Cerrar">×</button></form>
+<h2 id="tokenTitle">Mi token</h2><p id="privacy"></p>
+<div id="enter"><button id="create" class="primary">Crear token</button>
+<form id="login"><label>Recuperar mi progreso<input id="token" autocomplete="off" type="password" maxlength="64" required></label><button>Entrar</button></form></div>
+<div id="issued" hidden><label>Guárdalo ahora. Solo se muestra una vez.<input id="code" readonly></label><button id="copy">Copiar token</button></div>
+<div id="leave" hidden><button id="logout">Cerrar sesión</button> <button id="erase">Eliminar progreso</button></div>
+<p id="notice" role="status"></p></dialog>
+<dialog id="lesson" aria-labelledby="lessonTitle"><form method="dialog"><button class="close" aria-label="Cerrar lección">×</button></form><div id="page"></div></dialog>
+</body></html>
