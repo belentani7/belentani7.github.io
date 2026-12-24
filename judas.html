@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://www.belentani.es/judas.html">
+<meta name="theme-color" content="#0d080a">
+<meta property="og:title" content="The Judas Experience · BELENTANI">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.belentani.es/judas.html">
 <title>The Judas Experience · BELENTANI</title>
 <meta name="description" content="Pedro Belentani, su música y una lectura de Judas a través de la llave, el espejo y la deuda emocional.">
 <style>
@@ -12,9 +17,14 @@ body{margin:auto;max-width:1450px;font:18px/1.65 system-ui}
 a{color:inherit;text-underline-offset:.32em}
 a:hover,a:focus-visible{color:#ffabb2}
 header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+footer{flex-wrap:wrap}
 header,footer{padding:1rem 5%;background:#0d080af5;position:sticky;top:0;z-index:2}
 header,footer,small,summary,.line{font:600 .75rem/1.6 system-ui;text-transform:uppercase;letter-spacing:.13em}
 header a,footer a{text-decoration:none;padding:10px 0}
+a:focus-visible,summary:focus-visible{outline:2px solid #ffe1af;outline-offset:4px}
+#progress{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#ffb6a8;transform:scaleX(0);transform-origin:left}
+#artefact details{border-block:1px solid #864350;padding:.3em 0}
+#artefact details[open]{background:linear-gradient(100deg,#40111d,transparent);padding-inline:1em}
 summary{cursor:pointer;padding:12px 0;color:#ffb6a8}
 nav{position:absolute;right:4%;top:92%;background:#210e14;border:1px solid #78404b;padding:1rem 2rem;max-height:75vh;overflow:auto}
 nav a{display:block}
@@ -38,13 +48,13 @@ h1{font-size:16vw}
 }
 @media(prefers-reduced-motion:no-preference){
 html{scroll-behavior:smooth}
-svg{animation:float 7s ease-in-out infinite alternate}
+svg{animation:float 4s ease-in-out}
 @keyframes float{to{transform:translateY(9px)}}
 }
 </style>
 </head>
 <body>
-<header><a href="./">← Belentani</a>
+<header><span id="progress" aria-hidden="true"></span><a href="./">← Belentani</a>
 <details><summary>Capítulos</summary><nav aria-label="Capítulos">
 <a href="#bio">01 Bio</a><a href="#artist">02 The Artist</a><a href="#music">03 Music</a>
 <a href="#era">04 La era</a><a href="#story">05 Belentani y Judas</a>
@@ -89,15 +99,35 @@ svg{animation:float 7s ease-in-out infinite alternate}
 <section id="archetypes"><div><small>07 / The Archetypes</small><h2>Tres papeles</h2></div>
 <div><p><b>Judas</b> conoce el precio de la entrega. ¿Qué parte del trato se guarda para sí?</p><p><b>Pedro</b> desenvaina la espada. ¿A quién intenta defender cuando ya ha ocurrido el beso?</p><p><b>El testigo</b> ocupa tu lugar frente al espejo. Puede ver lo que los otros dos aún ignoran. ¿En qué momento intervendrías?</p></div></section>
 <section id="artefact"><div><small>08 / The Artefact</small><h2>El espejo</h2></div>
-<div><p>En esta lectura, el espejo conserva dos imágenes del mismo gesto. De frente ves la ternura de dos caras que se acercan. Desde atrás ves a quienes esperan la señal.</p><p>La llave te ha devuelto al mismo segundo con un ángulo distinto. Ahora puedes sostener las dos imágenes a la vez.</p></div></section>
+<div><p>En esta lectura, el espejo conserva dos imágenes del mismo gesto. De frente ves la ternura de dos caras que se acercan. Desde atrás ves a quienes esperan la señal.</p><p>La llave te ha devuelto al mismo segundo con un ángulo distinto. Ahora puedes sostener las dos imágenes a la vez.</p>
+<details><summary>Girar el espejo</summary><p>Ahora estás al otro lado. Ves a Pedro levantar la mano y a Judas cerrar los ojos. Hay un segundo antes de que alguien dé la orden. ¿A quién llamarías por su nombre?</p><a href="#archetypes">Volver a elegir un papel ↑</a></details></div></section>
 <section id="deuda"><div><small>09 / La deuda emocional</small><h2>Lo que queda por cobrar</h2></div>
 <div><p>Judas tiene una cifra para su deuda. Pedro sigue contando en otra moneda. Una explicación que no llegó. Una noche más en vela. Una versión del pasado en la que habría sabido detenerse.</p><p>Volver a la canción permite ensayar otro final. Tal vez aún darías el beso. Tal vez ya no le pedirías a ese instante que te devolviera todos los días que vinieron después.</p><a href="#music">Volver a la música ↑</a></div></section>
 </article></main>
-<footer><a href="#inicio">Inicio ↑</a><a href="eras/index.html">Todas las eras →</a></footer>
+<footer><a href="#inicio">Inicio ↑</a><a href="mailto:belentani7studio@proton.com">Contacto</a><a href="eras/index.html">Todas las eras →</a></footer>
 <script>
-const menu = document.querySelector('details');
+const menu = document.querySelector('header details');
+const progress = document.getElementById('progress');
+function showProgress() {
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  const fraction = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
+  progress.style.transform = 'scaleX(' + fraction + ')';
+}
+addEventListener('scroll', showProgress, {passive:true});
+addEventListener('resize', showProgress);
+document.querySelector('#artefact details').addEventListener('toggle', showProgress);
+showProgress();
+menu.addEventListener('focusout', event => {
+  if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+});
 document.addEventListener('click', event => {
-  if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+  const link = event.target.closest('nav a');
+  if (link) {
+    const section = document.getElementById(link.hash.slice(1));
+    section.tabIndex = -1;
+    section.focus({preventScroll:true});
+  }
+  if (!menu.contains(event.target) || link) menu.open = false;
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.open) {
