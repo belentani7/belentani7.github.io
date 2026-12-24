@@ -68,3 +68,12 @@ nav{display:none}
 .heading label,input{width:100%}
 h1{font-size:clamp(2.1rem,8vw,3.8rem)}
 }
+
+#escuelas{padding-top:2rem}
+.studio{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;background:#08212f;color:white;padding:2rem;border-radius:16px}
+.studio strong{font-size:1.5rem}
+.studio p{margin-bottom:0;color:#d0e3f0}
+.studio a{color:#c0fb86;font-weight:700}
+.schools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,395px),1fr));gap:0 2rem;list-style:none;padding:0}
+.schools li{padding:1rem 0;border-bottom:1px solid var(--line)}
+.schools a{color:var(--blue);font-weight:600}

@@ -12,6 +12,8 @@ export const PUBLIC_FILES = Object.freeze([
   'aula/index.html',
   'aula/aula.css',
   'aula/aula.js',
+  'aula/william.html',
+  'aula/lingua.html',
   'eras/bosque-cristal-v1.html',
   'eras/zion-hypergl-v5.html',
   'eras/zion-canonical-v4.html',
