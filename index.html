@@ -1110,8 +1110,7 @@ body:not(.zion-arrived):not(.zion-error) #zion-era-trigger,body:not(.zion-arrive
         <span class="outline">Universe</span>
       </h1>
       <p class="hero-description">
-        Un sistema visual en tiempo real donde <strong>la materia respira</strong>: planeta procedural,
-        máquina orgánica, diamante refractivo y llave dorada PBR dentro de un vacío de neón rojo.
+        Explora el universo de <strong>BELENTANI</strong>. Elige el diamante para escuchar música, la máquina para ver vídeos o el planeta para recorrer las eras.
       </p>
       <div class="hero-actions">
         <button class="pill-btn primary" type="button" data-focus="planet">
@@ -1128,8 +1127,8 @@ body:not(.zion-arrived):not(.zion-error) #zion-era-trigger,body:not(.zion-arrive
         <span>Engine telemetry</span>
         <span class="live-indicator">Live</span>
       </div>
-      <h2 class="panel-title">Organic Machine</h2>
-      <p class="panel-subtitle">Materia física, shaders procedurales y postproducción adaptativa en una sola escena.</p>
+      <h2 class="panel-title">Universo vivo</h2>
+      <p class="panel-subtitle">Elige un objeto para verlo de cerca.</p>
 
       <div class="telemetry">
         <div class="telemetry-row">
@@ -1154,9 +1153,9 @@ body:not(.zion-arrived):not(.zion-error) #zion-era-trigger,body:not(.zion-arrive
 
     <nav class="bottom-dock glass" aria-label="Objetos de la escena"><button class="nav-btn active" type="button" data-focus="all" aria-label="Sistema" title="Sistema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='12' cy='12' r='8'/><path d='M4 12h16M12 4v16'/></svg></button><button class="nav-btn" type="button" data-focus="diamond" aria-label="Diamante · streaming" title="Diamante · streaming"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 9l4-5h10l4 5-9 12zM3 9h18M7 4l5 17 5-17'/></svg></button><button class="nav-btn" type="button" data-focus="planet" aria-label="Planeta vivo" title="Planeta vivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='12' cy='12' r='7'/><ellipse cx='12' cy='12' rx='11' ry='4' transform='rotate(-28 12 12)'/></svg></button><button class="nav-btn" type="button" data-focus="machine" aria-label="Máquina · vídeo y audio" title="Máquina · vídeo y audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='4'/><path d='M12 3v3m0 12v3M3 12h3m12 0h3'/></svg></button><button class="nav-btn" type="button" data-focus="key" aria-label="Llave dorada · plataformas" title="Llave dorada · plataformas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='8' cy='8' r='5'/><path d='M12 12l9 9m-3-3 3-3m-6 0 3-3'/></svg></button><button class="nav-btn" type="button" id="zion-ticket" aria-label="Ticket · lore" title="Ticket · lore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM15 7v2m0 2v2m0 2v2'/></svg></button></nav>
 
-    <button class="world-label" id="label-diamond" type="button" data-focus="diamond"><span>Diamond / IOR 2.417</span></button>
-    <button class="world-label" id="label-planet" type="button" data-focus="planet"><span>Living planet / bio pulse</span></button>
-    <button class="world-label" id="label-key" type="button" data-focus="key"><span>Golden key / PBR</span></button>
+    <button class="world-label" id="label-diamond" type="button" data-focus="diamond"><span>Diamante</span></button>
+    <button class="world-label" id="label-planet" type="button" data-focus="planet"><span>Planeta vivo</span></button>
+    <button class="world-label" id="label-key" type="button" data-focus="key"><span>Llave dorada</span></button>
 
     <div class="cursor-reticle"></div>
     <div class="interaction-hint"><kbd>MOUSE</kbd><span>Parallax · click object to focus</span></div>
@@ -1213,7 +1212,7 @@ body:not(.zion-arrived):not(.zion-error) #zion-era-trigger,body:not(.zion-arrive
     }
     window.__ZION_SOUND__={toggle(){if(!zionSound){zionMuted=false;startZionSound();return !!zionSound}setZionSound(!zionMuted);return !zionMuted},isOn(){return !!zionSound&&!zionMuted},arrive(){if(zionSound){zionSound.filter.frequency.setTargetAtTime(420,zionSound.ctx.currentTime,.8);}}};
     document.addEventListener("visibilitychange",()=>setZionSound(zionMuted));
-    document.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="m"&&!e.repeat&&window.__ZION_REQUESTED__)window.__ZION_SOUND__.toggle();});
+    document.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="m"&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,[contenteditable]')&&window.__ZION_REQUESTED__){const control=document.querySelector('.zion-sound');if(control)control.click();else window.__ZION_SOUND__.toggle();}});
     window.addEventListener("pagehide",e=>{if(!e.persisted)zionSound?.ctx.close().catch(()=>{});});
     const zionHandheld=matchMedia("(pointer: coarse)").matches;
     let zionAuto=0;
@@ -2273,11 +2272,11 @@ body:not(.zion-arrived):not(.zion-error) #zion-era-trigger,body:not(.zion-arrive
         });
 
         const titles = {
-          all: ["Organic Machine", "Todos los sistemas sincronizados en una única escena."],
-          diamond: ["Spectral Diamond", "Transmisión física, IOR 2.417 y dispersión cromática."],
-          planet: ["Living Planet", "Superficie procedural, respiración y venas bioeléctricas."],
-          machine: ["Alive Machine", "Iris, anillos y placas metálicas con pulso orgánico."],
-          key: ["Golden Key", "Metal PBR, microarañazos y energía ritual dorada."]
+          all: ["Universo vivo", "Elige un objeto para verlo de cerca."],
+          diamond: ["Diamante", "La luz roja se divide en destellos de color."],
+          planet: ["Planeta vivo", "Cada latido ilumina la superficie del planeta."],
+          machine: ["Máquina viva", "Iris, anillos y placas metálicas con pulso orgánico."],
+          key: ["Llave dorada", "Una llave de oro marcada por el paso del tiempo."]
         };
 
         const [title, subtitle] = titles[name];
@@ -2426,6 +2425,7 @@ body:not(.zion-arrived):not(.zion-error) #zion-era-trigger,body:not(.zion-arrive
         bloomPass.strength = qualityMode === "eco" ? 0.62 : qualityMode === "ultra" ? 1.06 : (isMobile ? 0.78 : 0.96);
         cinematicPass.uniforms.uGrain.value = 0;
         qualityBtn.title = `Calidad: ${qualityMode.toUpperCase()}`;
+        qualityBtn.setAttribute("aria-label", qualityBtn.title + ". Cambiar calidad gráfica");
       }
 
       qualityBtn.addEventListener("click", () => {
@@ -2607,7 +2607,7 @@ const eraTrigger=document.getElementById('zion-era-trigger');
 const eraWorlds=[["","TODAS LAS ERAS","Archivo completo de las obras y sus versiones.","./eras/index.html"],["I","BELENTANI · ARCHIVO DEL ARTISTA","La materia descubre su nombre.","./eras/artist-portal.html"],["II","MUSIC · LIVING PLANET","La música toma forma en un planeta vivo.","./eras/music-living-planet.html"],["III","SINGULARITY · NEON RED","El vacío adquiere luz y movimiento.","./eras/singularity-neon.html"],["III","NEON PLANET ENGINE","A matéria aprende a emitir luz.","./eras/neon-planet.html"],["III","GALAXIA INMERSIVA","Cada estrella conserva una memoria.","./eras/galaxia-3d.html"],["IV","JUDAS · OMEGA COSMOS","El espejo, la llave y ocho mundos vivos.","./eras/omega-cosmos.html"],["IV","THE JUDAS EXPERIENCE","O erro ganha um nome. A memória transforma a ferida em sinal.","./omega-cosmos/index.html"],["V","OMEGA · LIVING UNIVERSE","Ocho mundos y una travesía de 4:20.","./eras/omega-living.html"],["V","OMEGA · LIVING UNIVERSE","A matéria respira. Cada fim regressa ao princípio.","./atlas/zion/assets/aistudio/omega-artist-original.html"],["V","GALAXIA OMEGA","Cuatro crónicas, una arquitectura que vuelve sobre sí misma.","./atlas/ZionCity/index.html"],["V","EL BOSQUE DE CRISTAL","La luz se convierte en memoria, entre árboles de cristal.","./eras/bosque-cristal-v1.html"],["VI","ZION · HYPERGL V5","Más allá de las ondas del sonido.","./eras/zion-hypergl-v5.html"],["VI","ZION · CANONICAL V4","Una órbita anterior del universo infinito.","./eras/zion-canonical-v4.html"],["VI","OUTTA SPACE · V2","Una transmisión musical desde ZION.","./eras/zion-outta-v2.html"],["VI","OUTTA SPACE · V3","La luz roja vuelve a su expresión esencial.","./eras/zion-outta-v3.html"],["VI","ZION · OUTTA SPACE","Beyond the waves of sound.","./atlas/ZionCity/assets/aistudio/BELENTANI_ZION_OUTTA_SPACE_e60e39ec.html"],["VI","ZION · PROTOCOLO OMEGA","Un universo en construcción. Como su creador.","./atlas/zion/index.html"],["","ATLAS ORBITAL","Otros mundos del universo BELENTANI.","./atlas/index.html"]];
 function appendEras(){const note=document.createElement('p');note.className='era-archive';note.textContent='Archivo vivo · todas las experiencias recuperadas y sus versiones';content.append(note);for(const [chapter,name,lore,url] of eraWorlds){const a=document.createElement('a');a.className='era-portal';a.href=url;const orb=document.createElement('span');orb.className='era-orbit';orb.textContent=chapter||'·';orb.setAttribute('aria-hidden','true');const copy=document.createElement('span');copy.className='era-copy';const strong=document.createElement('strong');strong.textContent=name;const small=document.createElement('small');small.textContent=lore;copy.append(strong,small);a.append(orb,copy);content.append(a)}}
 function close(){panel.hidden=true;selected=null;eraTrigger.setAttribute('aria-expanded','false');trigger?.focus?.({preventScroll:true});trigger=null}
-function open(group,button){if(group==='all'){close();return}if(!['diamond','machine','key','ticket','planet'].includes(group))return;if(group===selected&&!panel.hidden){close();return}selected=group;trigger=button||(group==='planet'?eraTrigger:null);title.textContent=({diamond:'Streaming',machine:'Vídeo y audio',key:'Plataformas',ticket:'BELENTANI',planet:'BELENTANI · ERAS'})[group];content.replaceChildren();eraTrigger.setAttribute('aria-expanded',String(group==='planet'));if(group==='planet')appendEras();for(const p of platforms.filter(p=>p.group===group)){const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';const i=document.createElement('i');i.style.setProperty('--p',p.color);i.textContent=p.logo;const span=document.createElement('span');span.textContent=p.name;if(p.search)a.setAttribute("aria-label",p.name+" · buscar artista");a.append(i,span);content.append(a)}
+function open(group,button){if(group==='all'){close();return}if(!['diamond','machine','key','ticket','planet'].includes(group))return;if(group===selected&&!panel.hidden){close();return}selected=group;trigger=button||(group==='planet'?eraTrigger:null);title.textContent=({diamond:'Escuchar música',machine:'Vídeo y audio',key:'Plataformas',ticket:'BELENTANI',planet:'BELENTANI · ERAS'})[group];content.replaceChildren();eraTrigger.setAttribute('aria-expanded',String(group==='planet'));if(group==='planet')appendEras();for(const p of platforms.filter(p=>p.group===group)){const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';const i=document.createElement('i');i.style.setProperty('--p',p.color);i.textContent=p.logo;const span=document.createElement('span');span.textContent=p.name;if(p.search)a.setAttribute("aria-label",p.name+" · buscar artista");a.append(i,span);content.append(a)}
 if(group==='ticket'){appendEras();const atlas=document.createElement('a');atlas.href='./atlas/';atlas.textContent='✦  Atlas orbital';content.append(atlas);
 for (const [label, href] of [['Explorar el ecosistema','./ecosistema.html'],['Cursos y comunidad','./ecosistema.html#educacao']]) {
   const link=document.createElement('a');
@@ -2615,7 +2615,7 @@ for (const [label, href] of [['Explorar el ecosistema','./ecosistema.html'],['Cu
   link.textContent=label;
   content.append(link);
 }
-const s=document.createElement('button');s.type='button';s.className='zion-sound';const label=()=>{s.textContent=window.__ZION_SOUND__?.isOn()?'NeuroSound · silenciar':'NeuroSound · activar';s.setAttribute('aria-pressed',String(!!window.__ZION_SOUND__?.isOn()))};label();s.addEventListener('click',()=>{window.__ZION_SOUND__?.toggle();label()});content.append(s)}panel.hidden=false;document.getElementById('zion-close').focus({preventScroll:true})}
+const s=document.createElement('button');s.type='button';s.className='zion-sound';const label=()=>{s.textContent=window.__ZION_SOUND__?.isOn()?'Silenciar sonido ambiental':'Activar sonido ambiental';s.setAttribute('aria-pressed',String(!!window.__ZION_SOUND__?.isOn()))};label();s.addEventListener('click',()=>{window.__ZION_SOUND__?.toggle();label()});content.append(s)}panel.scrollTop=0;panel.hidden=false;document.getElementById('zion-close').focus({preventScroll:true})}
 eraTrigger.addEventListener('click',()=>open('planet',eraTrigger));document.querySelectorAll('.bottom-dock [data-focus]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.focus,b)));document.getElementById('zion-ticket').addEventListener('click',e=>open('ticket',e.currentTarget));document.addEventListener('zion-select',e=>open(e.detail,null));document.getElementById('zion-close').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});})();
 </script>
 <script id="belentani-dimensional-runtime">
