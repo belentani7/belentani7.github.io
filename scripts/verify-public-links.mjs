@@ -6,10 +6,10 @@ import { fileURLToPath } from "node:url";
 const destinations = new Map([
   ["JUDAS", "/judas"],
   ["MUSIC", "/musica"],
-  ["AI LAB", "/ai-lab"],
-  ["ACADEMIA", "/school"],
+  ["ARTISTA", "/artista"],
+  ["GALERIA", "/galeria"],
   ["GALAXIA INFINITA", "/starfield"],
-  ["ECOSISTEMA", "./ecosistema.html"],
+  ["ERAS", "./eras/index.html"],
 ]);
 const allowedHosts = new Set([
   "www.belentani.es",

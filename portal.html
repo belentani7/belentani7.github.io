@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pedro Belentani · Engenharia de Sistemas de IA, WebGL 3D &amp; Obra Vocal</title>
-  <meta name="description" content="Portal oficial de Pedro Marcos Santos Belentani (BELENTANI · NOIACORE · 2938680 Records DK): engenharia de sistemas de IA, 7 anos em Trust &amp; Safety, WebGL 3D e o álbum The Dark Gospel.">
+  <title>Pedro Belentani · Música e eras</title>
+  <meta name="description" content="A voz de Pedro Belentani. De São Paulo a Barcelona, entre o R&amp;B e a eletrônica.">
   <link rel="canonical" href="https://www.belentani.es/portal.html">
   <meta name="theme-color" content="#080406">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Pedro Belentani · Engenharia de IA, WebGL 3D &amp; Obra Vocal">
-  <meta property="og:description" content="Engenharia de IA aplicada, experiências WebGL, Trust &amp; Safety e música independente.">
+  <meta property="og:title" content="Pedro Belentani · Música e eras">
+  <meta property="og:description" content="A voz de Pedro Belentani. De São Paulo a Barcelona, entre o R&amp;B e a eletrônica.">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080406'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ff304f'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23f2eee7'/%3E%3C/svg%3E" type="image/svg+xml">
   <style>
@@ -123,6 +123,12 @@
       .module, .surface-card, .button { transition: none; }
       .module:hover, .surface-card:hover, .button:hover { transform: none; }
     }
+  #bio{margin:0}main{padding:clamp(36px,8vh,94px) 0}
+#hero-title{font:400 clamp(38px,12vw,145px)/1 Georgia,serif;letter-spacing:-.05em}
+#modulos{margin:3rem 0 0}.module{min-height:110px;display:grid;align-content:space-between;gap:14px}
+.module-grid{grid-template-columns:repeat(3,1fr)}.module strong{font:24px Georgia,serif}
+.site-footer .shell{display:flex;align-items:center;justify-content:space-between;gap:18px}
+@media(max-width:680px){.module-grid{grid-template-columns:repeat(2,1fr)}.module{padding:14px}.module strong{font-size:19px}.nav{padding:.75rem 0;gap:0}.actions{gap:6px}.button{padding:.75rem .8rem;font-size:14px}.nav-links{gap:18px}}
   </style>
 </head>
 <body>
@@ -135,190 +141,34 @@
         <span>Pedro Belentani</span>
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#bio">Bio</a><a href="./professional/">Professional CV</a>
-        <a href="https://belentanies.vercel.app/dark-gospel">The Dark Gospel</a>
-        <a href="https://belentanies.vercel.app/galaxia">Galáxia</a>
-        <a href="https://belentanies.vercel.app/musica">Música</a>
-        <a href="https://belentani-portfolio.vercel.app">Portfólio</a>
-        <a href="https://www.belentani.es/ManosAbiertas/">Manos Abiertas</a>
-        <a href="./noiacore/index.html">NOIACORE</a>
-        <a href="./ecosistema.html">Ecossistema</a>
+        <a href="./judas.html">Judas</a><a href="./eras/">Eras</a><a href="mailto:belentani7studio@proton.com">Contato</a>
       </nav>
     </div>
   </header>
   <main id="contenido" class="shell" tabindex="-1">
-    <section aria-labelledby="hero-title">
-      <p class="breadcrumb">São Paulo ↔ Barcelona · Engenharia de IA · WebGL 3D · 2938680 Records DK</p>
-      <h1 id="hero-title">Pedro Belentani.</h1>
-      <p class="lede">Engenharia de IA aplicada, desenvolvimento full-stack e experiência profissional em Trust &amp; Safety (TELUS Digital, 2018–2025). Artista independente e criador de experiências interativas WebGL.</p>
+    <section id="bio" aria-labelledby="hero-title">
+      <p class="breadcrumb">São Paulo　/　Barcelona</p>
+      <h1 id="hero-title">BELENTANI</h1>
+      <p class="lede">Pedro Belentani canta entre o R&amp;B e a eletrônica.<br>Em <i>Judas</i>, é ele quem dá o beijo.</p>
       <div class="actions">
-        <a class="button primary" href="https://belentanies.vercel.app/dark-gospel">Ouvir The Dark Gospel (14 Mundos 3D) ↗</a>
-        <a class="button gold" href="https://belentani-portfolio.vercel.app">Portfólio Executivo &amp; Cofre AES-256 ↗</a>
-        <a class="button" href="https://belentanies.vercel.app/galaxia">Atravessar a Galáxia ↗</a>
-        <a class="button" href="./judas.html" lang="es">Judas · Historia y música (ES) ↗</a>
-        <a class="button" href="./aula/" lang="es">Aula · Cursos sin registro (ES) ↗</a>
-        <a class="button" href="./ecosistema.html">Circuito Completo ↗</a>
-        <button class="button galaxy-btn" type="button" id="galaxy-toggle" aria-label="Animação da galáxia" aria-pressed="false" hidden>Galáxia: pausada</button>
-      </div>
-      <div class="terminal" id="bio" aria-label="Biografia executiva e artística em terminal">
-        <div class="terminal-bar"><span class="orb" aria-hidden="true"></span><span>BELENTANI.EXE — Perfil Global Verificado (PT · ES · EN · CA)</span></div>
-        <pre><span class="prompt">BELENTANI / PROFESSIONAL</span>
-PEDRO BELENTANI
-Applied AI &amp; LLM Evaluation / Full-stack Development / Trust &amp; Safety
-São Paulo – Barcelona
-
-2018–2025: TELUS Digital — Trust &amp; Safety
-Independent practice: Python, TypeScript, React, Java, WebGL and AI tooling.
-<a href="./professional/">Read professional profile and selected evidence</a>
-</pre>
+        <a class="button primary" href="https://open.spotify.com/artist/2bU5Ir70YHHuUnq2f3WCYl">Spotify ↗</a>
+        <a class="button" href="https://music.apple.com/es/artist/belentani/1522171354">Apple Music ↗</a>
+        <a class="button" href="https://www.youtube.com/@belentani">YouTube ↗</a>
       </div>
     </section>
-
-    <section id="modulos" aria-labelledby="modules-title">
-      <p class="breadcrumb">Hub Imersivo / belentanies.vercel.app</p>
-      <h2 id="modules-title">obra e capítulos principais</h2>
-      <p class="section-intro">Portas diretas para o hub imersivo público e suas experiências gráficas.</p>
-      <div class="module-grid">
-        <a class="module" href="https://belentanies.vercel.app/judas">
-          <div>
-            <span class="module-id">JUDAS</span>
-            <h3>The Judas Experience</h3>
-            <p>A era visual e narrativa em 4 capítulos: Génesis, Traición, La Deuda e Redención.</p>
-          </div>
-        </a>
-        <a class="module" href="https://belentanies.vercel.app/musica">
-          <div>
-            <span class="module-id">MUSIC</span>
-            <h3>Belentani Music</h3>
-            <p>Lançamentos oficiais (2938680 Records DK), estética vocal close-mic e catálogos.</p>
-          </div>
-        </a>
-        <a class="module" href="https://belentanies.vercel.app/ai-lab">
-          <div>
-            <span class="module-id">AI LAB</span>
-            <h3>NOIACORE AI Lab</h3>
-            <p>Agentes soberanos, roteamento multi-modelo, MCP Hub e ferramentas de inspeção.</p>
-          </div>
-        </a>
-        <a class="module" href="https://belentanies.vercel.app/school">
-          <div>
-            <span class="module-id">ACADEMIA</span>
-            <h3>Academia Aberta</h3>
-            <p>Educação técnica acessível, trilhas multilíngues e formação comunitária.</p>
-          </div>
-        </a>
-        <a class="module" href="https://belentanies.vercel.app/starfield">
-          <div>
-            <span class="module-id">GALAXIA INFINITA</span>
-            <h3>Starfield &amp; Universo 3D</h3>
-            <p>Mapa estelar interativo, constelações navegáveis e telemetria UHD 620.</p>
-          </div>
-        </a>
-        <a class="module" href="./ecosistema.html">
-          <div>
-            <span class="module-id">ECOSISTEMA</span>
-            <h3>Índice completo</h3>
-            <p>Circuito integral de plataformas ativas, motores WebGL, educação e código-fonte.</p>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section id="superficies-verificadas" aria-labelledby="verified-title">
-      <p class="breadcrumb">Ecossistema / superfícies públicas</p>
-      <h2 id="verified-title">ecossistema em produção</h2>
-      <p class="section-intro">Índice das aplicações independentes em Vercel e GitHub Pages, organizado por finalidade.</p>
-      <div class="surface-grid"><a class="surface-card" href="https://belentani-portfolio.vercel.app/evaluation"><div><span class="surface-tag">APPLIED AI / REACT / JAVA 21</span><h3>Trust &amp; Safety Evaluation Lab</h3><p>Interactive synthetic classification cases, confusion matrix, precision, recall and F1, with reproducible tests.</p></div><span class="surface-url">Open evaluation lab</span></a>
-        <a class="surface-card" href="https://belentanies.vercel.app/dark-gospel">
-          <div>
-            <span class="surface-tag">ÁLBUM INTERATIVO · BINAURAL 360°</span>
-            <h3>The Dark Gospel &amp; O Perdido Que Trouxe A Palavra</h3>
-            <p>Galáxia de 14 mundos reativa à voz em tempo real (FFT 432 Hz, linha de 7 atos 4:20 e teatro espacial HRTF).</p>
-          </div>
-          <span class="surface-url">belentanies.vercel.app/dark-gospel ↗</span>
-        </a>
-        <a class="surface-card" href="https://belentani-portfolio.vercel.app">
-          <div>
-            <span class="surface-tag">EXECUTIVO · TRUST &amp; SAFETY · RGPD</span>
-            <h3>Executive Portfolio &amp; Sovereign AES-256 Lab</h3>
-            <p>Posicionamento global em 4 idiomas (PT/ES/EN/CA) + laboratório criptográfico Web Crypto AES-256-GCM / PBKDF2 210k.</p>
-          </div>
-          <span class="surface-url">belentani-portfolio.vercel.app ↗</span>
-        </a>
-        <a class="surface-card" href="https://omega-web.vercel.app">
-          <div>
-            <span class="surface-tag">COSMOLOGIA · 50 GALÁXIAS</span>
-            <h3>OMEGA Web v2.0</h3>
-            <p>8 mundos canónicos e coleção preservada de 50 galáxias procedurais interativas com áudio generativo.</p>
-          </div>
-          <span class="surface-url">omega-web.vercel.app ↗</span>
-        </a>
-        <a class="surface-card" href="https://judas-experience.vercel.app">
-          <div>
-            <span class="surface-tag">THREE.JS · 300 CONSTELAÇÕES</span>
-            <h3>Judas Experience Standalone</h3>
-            <p>Experiência cinematográfica dedicada com 300 galáxias, partículas governadas para GPU integrada e dossiê artístico.</p>
-          </div>
-          <span class="surface-url">judas-experience.vercel.app ↗</span>
-        </a>
-        <a class="surface-card" href="https://belentani-webgl-engine.vercel.app">
-          <div>
-            <span class="surface-tag">GLSL SHADERS · 432 HZ</span>
-            <h3>Belentani WebGL Engine</h3>
-            <p>Motor gráfico customizado com shaders acoplados ao espectro de áudio (`uAudioEnergy`) e orçamentos de DPR dinâmicos.</p>
-          </div>
-          <span class="surface-url">belentani-webgl-engine.vercel.app ↗</span>
-        </a>
-        <a class="surface-card" href="https://www.belentani.es/ManosAbiertas/">
-          <div>
-            <span class="surface-tag">EDUCAÇÃO SOCIAL · 5.000 GUIAS</span>
-            <h3>Manos Abiertas</h3>
-            <p>5.000 guias práticos e 832 lições abertas para migrantes e formação profissional (espelho: manosabiertas-nine.vercel.app).</p>
-          </div>
-          <span class="surface-url">www.belentani.es/ManosAbiertas/ ↗</span>
-        </a>
-        <a class="surface-card" href="https://open-school-sage.vercel.app">
-          <div>
-            <span class="surface-tag">CAMPUS ABERTO · 420 PÁGINAS</span>
-            <h3>Open School</h3>
-            <p>Catálogo educacional estático de acesso livre, rápido e auditável sem rastreadores externos.</p>
-          </div>
-          <span class="surface-url">open-school-sage.vercel.app ↗</span>
-        </a>
-        <a class="surface-card" href="https://belentanicv-ai.vercel.app">
-          <div>
-            <span class="surface-tag">CARREIRA IA · PRIVACIDADE</span>
-            <h3>Belentani.cv-ai</h3>
-            <p>Estúdio de engenharia curricular com criptografia local, conformidade RGPD e exportação estruturada.</p>
-          </div>
-          <span class="surface-url">belentanicv-ai.vercel.app ↗</span>
-        </a>
-        <a class="surface-card" href="./noiacore/index.html">
-          <div>
-            <span class="surface-tag">ARQUITETURA · MCP 26 TOOLS</span>
-            <h3>NOIACORE Sovereign Kernel</h3>
-            <p>Documentação técnica do orquestrador multi-agente, conselho multi-modelo e governança de segurança.</p>
-          </div>
-          <span class="surface-url">www.belentani.es/noiacore/ →</span>
-        </a>
-      </div>
-    </section>
-
-    <section aria-labelledby="principles-title">
-      <p class="breadcrumb">Critério / Engenharia &amp; Arte</p>
-      <h2 id="principles-title">uma identidade, rigor verificável</h2>
-      <div class="principles">
-        <article class="principle"><strong>rotas públicas reais</strong><p>Cada cartão identifica uma superfície do ecossistema e permite abrir sua versão pública quando disponível.</p></article>
-        <article class="principle"><strong>soberania &amp; privacidade</strong><p>Zero rastreadores de terceiros, zero CDNs externas nesta porta de entrada e criptografia AES-256-GCM nos fluxos sensíveis.</p></article>
-        <article class="principle"><strong>acessível &amp; otimizado</strong><p>HTML semântico, foco visível, suporte a movimento reduzido e canvas 2D governado para Intel UHD 620.</p></article>
-      </div>
-    </section>
+    <section id="modulos" aria-label="Obras"><div class="module-grid">
+      <a class="module" href="https://belentanies.vercel.app/judas"><span class="module-id">JUDAS</span><strong>A história ↗</strong></a>
+      <a class="module" href="https://belentanies.vercel.app/musica"><span class="module-id">MUSIC</span><strong>Discografia ↗</strong></a>
+      <a class="module" href="https://belentanies.vercel.app/artista"><span class="module-id">ARTISTA</span><strong>Biografia ↗</strong></a>
+      <a class="module" href="https://belentanies.vercel.app/galeria"><span class="module-id">GALERIA</span><strong>Galeria ↗</strong></a>
+      <a class="module" href="https://belentanies.vercel.app/starfield"><span class="module-id">GALAXIA INFINITA</span><strong>Galáxia ↗</strong></a>
+      <a class="module" href="./eras/index.html"><span class="module-id">ERAS</span><strong>Arquivo ↗</strong></a>
+    </div></section>
   </main>
-  <footer class="site-footer">
-    <div class="shell">
-      <p>© 2026 Pedro Marcos Santos Belentani · Engenharia de Sistemas de IA &amp; 2938680 Records DK · <a href="mailto:belentani7studio@proton.com">belentani7studio@proton.com</a> · <a href="https://belentanies.vercel.app/">hub imersivo (Vercel)</a> · <a href="https://belentani-portfolio.vercel.app/">portfólio executivo</a> · <a href="https://github.com/belentani7">GitHub @belentani7</a></p>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="shell">
+    <button class="button galaxy-btn" type="button" id="galaxy-toggle" aria-pressed="false" hidden>Pausar</button>
+    <a href="./professional/">Perfil profissional</a>
+  </div></footer>
   <script>
     (() => {
       const canvas = document.getElementById('galaxy-infinite');
@@ -338,7 +188,7 @@ Independent practice: Python, TypeScript, React, Java, WebGL and AI tooling.
       function syncToggle() {
         if (!toggle) return;
         toggle.setAttribute('aria-pressed', String(active));
-        toggle.textContent = active ? 'Galáxia: animada' : 'Galáxia: pausada';
+        toggle.textContent = active ? 'Pausar galáxia' : 'Animar galáxia';
       }
       const COUNT = lowPowerGpu ? 260 : 380;
       const palette = ['#ff304f', '#ff7588', '#f1c7cb', '#64f0d2', '#b98cff', '#ffffff'];
