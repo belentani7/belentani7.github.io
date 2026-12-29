@@ -11,8 +11,14 @@ test('professional profile separates employment and independent work',()=>{
  assert.match(html,/https:\/\/belentani-portfolio.vercel.app\/evaluation/);
  assert.match(html,/id="print"/);
 });
-test('public portal and sitemap link to professional profile',()=>{
- assert.match(read('portal.html'),/href="\.\/professional\/"/);
+test('the artist entrance stays separate while the professional profile remains indexed',()=>{
+ for (const file of ['index.html','portal.html']) {
+   assert.doesNotMatch(read(file), /href=["'][^"']*\/(?:professional|aula|secure-t|ManosAbiertas|school)\//i);
+ }
+ for (const id of ['music','bio','story']) {
+   assert.ok(read('portal.html').includes('./judas.html#' + id));
+   assert.ok(read('judas.html').includes('id="' + id + '"'));
+ }
  assert.match(read('sitemap.xml'),/https:\/\/www.belentani.es\/professional\//);
  assert.match(read('robots.txt'),/https:\/\/www.belentani.es\/sitemap.xml/);
 });

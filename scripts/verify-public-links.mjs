@@ -4,9 +4,9 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const destinations = new Map([
-  ["JUDAS", "/judas"],
-  ["MUSIC", "/musica"],
-  ["ARTISTA", "/artista"],
+  ["JUDAS", "./judas.html#story"],
+  ["MUSIC", "./judas.html#music"],
+  ["ARTISTA", "./judas.html#bio"],
   ["GALERIA", "/galeria"],
   ["GALAXIA INFINITA", "/starfield"],
   ["ERAS", "./eras/index.html"],
