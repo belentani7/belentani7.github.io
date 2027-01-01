@@ -22,8 +22,8 @@ for (const path of pages) {
     }
     assert.doesNotMatch(html, /bbios|repo-cursor-superpowers|WebGL listo para servir/i);
     assert.match(html, /aria-label="Navegación principal"/);
-    assert.match(html, /href="\\/privacidad\\.html"/);
-    assert.match(html, /href="\\/accesibilidad\\.html"/);
+    assert.ok(html.includes('href="/privacidad.html"'));
+    assert.ok(html.includes('href="/accesibilidad.html"'));
   });
 }
 
