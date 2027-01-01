@@ -1,0 +1,524 @@
+{
+  "resumen": {
+    "fecha_corte": "2027-01-01",
+    "flota": {
+      "publicos": 60,
+      "registro_historico": 383,
+      "por_categoria": {
+        "03_JUDAS_OMEGA_NOIACORE": 7,
+        "05_PLATAFORMA_Y_HERRAMIENTAS": 46,
+        "90_PERSONAL_NO_DESPLEGAR": 3,
+        "02_EDUCATIVA": 4
+      },
+      "detalle": {
+        "03_JUDAS_OMEGA_NOIACORE": [
+          "noiacore-site",
+          "zion",
+          "belentani-omega-immersive-portal",
+          "belentani-judas-web",
+          "omega-web",
+          "BELENTANI-JUDAS-ERA-FULLSTACK",
+          "heyduck"
+        ],
+        "05_PLATAFORMA_Y_HERRAMIENTAS": [
+          "nuvora",
+          "opendesign",
+          "fazluiz3d-ecosystem",
+          "open-manus",
+          "keyrotor",
+          "Cruzando-el-charco",
+          "tender-words-connect",
+          "belentani7.github.io",
+          "meta-skill",
+          "gpu-cost-optimizer",
+          "michelle-relayze-web",
+          "Belentani",
+          "vibe-termux-p30pro",
+          "llm-vfx-orchestrator",
+          "omniagent",
+          "nexus-os",
+          "github-profile-proof",
+          "kepler",
+          "trama-trans-bcn",
+          "terratrack-isr",
+          "xp",
+          "mentorai-windows",
+          "belentani-forge",
+          "nemotron-tools",
+          "belentani-webgl-engine",
+          "Belentani.cv-ai",
+          "belentani-design",
+          "belentani-portfolio",
+          "qr-pro-enterprise",
+          "OmniRoute",
+          "profile-lint",
+          "safe-exec",
+          "ace-step-ui",
+          "mimo_patch",
+          "skills-registry",
+          "hbo-noir-icons",
+          "entrenador-jorge-bcn",
+          "assurance-pvcu",
+          "agent-linux",
+          "cuidar-conecta-marcia",
+          "el-raco-nuevo",
+          "neural-git-tui",
+          "ia-creativa-lab",
+          "premium-factory-api",
+          "belentani7",
+          "arte-que-veste"
+        ],
+        "90_PERSONAL_NO_DESPLEGAR": [
+          "belentani.es",
+          "music-os-pedro-belentani",
+          "vibe-engine"
+        ],
+        "02_EDUCATIVA": [
+          "ManosAbiertas",
+          "open-school",
+          "aprende-brasil",
+          "ctg-psicologia-next"
+        ]
+      }
+    },
+    "hallazgos": 28,
+    "por_severidad": {
+      "P0": 10,
+      "P1": 12,
+      "P2": 6
+    },
+    "por_categoria": {
+      "A": 3,
+      "B": 4,
+      "C": 5,
+      "D": 2,
+      "E": 3,
+      "F": 3,
+      "G": 4,
+      "H": 2,
+      "I": 2
+    },
+    "linear_pendientes": [
+      "BEL-32",
+      "BEL-31",
+      "BEL-30",
+      "BEL-29",
+      "BEL-28",
+      "BEL-27",
+      "BEL-26",
+      "BEL-24",
+      "BEL-22",
+      "BEL-21",
+      "BEL-17",
+      "BEL-16",
+      "BEL-15",
+      "BEL-14",
+      "BEL-13",
+      "BEL-12",
+      "BEL-11",
+      "BEL-10",
+      "BEL-9"
+    ],
+    "vercel_errores": [
+      "secure-t",
+      "bluesails-phone",
+      "bluesails-phone-release",
+      "belentanislide",
+      "rotalog",
+      "belentani-galactic-omniverse"
+    ],
+    "auditoria_noi-a-core": {
+      "proyecto": "NOIACORE.COM LAB",
+      "release": "1.0.0",
+      "sha": "490545a6e8c74dd961542553682112696604e555",
+      "generated": "2026-12-31T11:56:12Z",
+      "checks": 20,
+      "fallos": 0,
+      "pruebas": 97,
+      "lineas": 7132,
+      "dependencias": 0,
+      "rutas": 14,
+      "enlaces": 17,
+      "contraste_peor_caso": "6.91:1",
+      "publicado": "https://noiacore-lab.vercel.app",
+      "dominio_propio": "noiacore.com (404 GitHub Pages; DNS en Cloudflare → pendiente)"
+    }
+  },
+  "plan": [
+    {
+      "id": "H-01",
+      "categoria": "A",
+      "severidad": "P0",
+      "titulo": "La separación matriz/división no está aplicada al lanzamiento",
+      "detalle": "BELENTANI aglutina la artista, el ecosistema y la ingeniería sin una división legal/técnica clara. El 'universo real' declarado es dual. Falta un doc único que fije: qué es marca, qué es obra, qué es servicio y quién lo responde.",
+      "evidencia": "NOIACORE 1.0 se publica como belentani7/noiacore-site (persona) en noiacore-lab.vercel.app (cuenta Vercel del artista).",
+      "origenes": [
+        "Drive:00_LEEME",
+        "Linear BEL-27",
+        "RELATORIO GENERAL"
+      ],
+      "accion": "A-01",
+      "destino": "GitHub (CODEOWNERS + docs/GOBIERNO.md) y Drive (doc único)"
+    },
+    {
+      "id": "H-02",
+      "categoria": "A",
+      "severidad": "P0",
+      "titulo": "70 repos con licencia propietaria y 18/20 permisivas neutralizadas",
+      "detalle": "La superficie de código publicable no es uniforme: 70 de 383 repos declaran licencia propietaria y 18 de 20 licencias permisivas están neutralizadas. Sin un criterio único (qué se libera y qué no) cualquier 'push to main' mezcla código libre con protegido.",
+      "evidencia": "RELATORIO GENERAL · Plataforma BELENTANI 2027 (grupo 03).",
+      "origenes": [
+        "RELATORIO GENERAL",
+        "Drive:03_SEGURIDAD"
+      ],
+      "accion": "A-02",
+      "destino": "GitHub (CODEOWNERS + docs/GOBIERNO.md) y Drive (doc único)"
+    },
+    {
+      "id": "H-04",
+      "categoria": "B",
+      "severidad": "P0",
+      "titulo": "Despliegue en 'main' sin filtro de 'go / no go'",
+      "detalle": "Hay 2.230 ramas y 383 repos. El criterio de qué sube a main no está automatizado: no hay label de release, ni checklist de merge, ni rama protegida auditada. Es el riesgo principal de 'el día antes de lanzar todo'.",
+      "evidencia": "RELATORIO GENERAL; BEL-15 (44 ramas uape/*); BEL-16.",
+      "origenes": [
+        "Linear",
+        "RELATORIO GENERAL"
+      ],
+      "accion": "A-03",
+      "destino": "GitHub (ramas protegidas, labels) y repo canónico"
+    },
+    {
+      "id": "H-08",
+      "categoria": "C",
+      "severidad": "P0",
+      "titulo": "6 despliegues en ERROR en producción",
+      "detalle": "secure-t, bluesails-phone, bluesails-phone-release, belentanislide, rotalog y belentani-galactic-omniverse están en ERROR en producción con errores de build reproducibles. Son la deuda más visible del lanzamiento.",
+      "evidencia": "Vercel deployments (state=ERROR) con reason exacto.",
+      "origenes": [
+        "Vercel API"
+      ],
+      "accion": "A-04",
+      "destino": "Vercel (fix builds + dominios) y GitHub (canonical)"
+    },
+    {
+      "id": "H-09",
+      "categoria": "C",
+      "severidad": "P0",
+      "titulo": "noiacore.com no despliega en su dominio",
+      "detalle": "noiacore.com da 404 (GitHub Pages) y el DNS en Cloudflare apunta a las IP de Pages. El dominio está añadido a Vercel pero 'misconfigured'. NOIACORE 1.0 está publicado solo en noiacore-lab.vercel.app.",
+      "evidencia": "BEL-28; Drive:ENTREGA NOIACORE; Vercel domains.",
+      "origenes": [
+        "Linear BEL-28",
+        "Drive",
+        "Vercel"
+      ],
+      "accion": "A-05",
+      "destino": "Vercel (fix builds + dominios) y GitHub (canonical)"
+    },
+    {
+      "id": "H-15",
+      "categoria": "E",
+      "severidad": "P0",
+      "titulo": "Clave DeepSeek expuesta en el historial de secure-t (commit 732eba5)",
+      "detalle": "Una clave real está en el log. Rotarla es la única acción; borrar el commit no la retira de quien ya la vio.",
+      "evidencia": "BEL-14 (P0, prio 1).",
+      "origenes": [
+        "Linear BEL-14"
+      ],
+      "accion": "A-06",
+      "destino": "Vercel/GitHub/entorno (rotación) + registro de secretos"
+    },
+    {
+      "id": "H-16",
+      "categoria": "E",
+      "severidad": "P0",
+      "titulo": "6+ secretos de Vercel marcados readable-secret",
+      "detalle": "En 2 proyectos muestreados de ~19 hay secretos con permiso de lectura (integraciones Marketplace). Son legibles para el equipo de Vercel sin justificación operativa.",
+      "evidencia": "BEL-24 (P0, prio 1).",
+      "origenes": [
+        "Linear BEL-24"
+      ],
+      "accion": "A-07",
+      "destino": "Vercel/GitHub/entorno (rotación) + registro de secretos"
+    },
+    {
+      "id": "H-18",
+      "categoria": "F",
+      "severidad": "P0",
+      "titulo": "La 'release' depende de evidencia que no se reproduce",
+      "detalle": "NOIACORE 1.0 tiene 20 checks, 97 tests y 7.132 líneas, pero la evidencia está en Drive y en un JSON; no hay GitHub Actions que la regenere. BEL-31 pide evidencia reproducible sin Actions.",
+      "evidencia": "audit-490545a.json; BEL-31.",
+      "origenes": [
+        "Drive",
+        "Linear"
+      ],
+      "accion": "A-08",
+      "destino": "CI reproducible (Actions o script) + Drive evidencia"
+    },
+    {
+      "id": "H-21",
+      "categoria": "G",
+      "severidad": "P0",
+      "titulo": "El contexto maestro está duplicado en Drive (3 copias de la copia)",
+      "detalle": "El checkpoint de 31/12 está en Drive 3 veces (misma fecha, distinto id) y el 1/1 está en 2. Además context.json devuelve 404. La 'fuente de verdad' de cualquier agente es ambigua.",
+      "evidencia": "07/08_CHECKPOINT ×2, 08_CHECKPOINT_FIX_ALL; context.json → 404.",
+      "origenes": [
+        "Drive"
+      ],
+      "accion": "A-09",
+      "destino": "Drive (única copia) + índice navegable"
+    },
+    {
+      "id": "H-25",
+      "categoria": "H",
+      "severidad": "P0",
+      "titulo": "Expediente 148/2026 y deuda EPI sin cierre declarado",
+      "detalle": "Hay un expediente legal en curso y una EPI (equipo de protección individual) pendiente que condiciona el pago único del SEPE. No se toca con automatización.",
+      "evidencia": "BEL-12; BEL-13.",
+      "origenes": [
+        "Linear"
+      ],
+      "accion": "A-10",
+      "destino": "Solo humano: vía legal/personal separada"
+    },
+    {
+      "id": "H-03",
+      "categoria": "A",
+      "severidad": "P1",
+      "titulo": "No hay CODEOWNERS ni plantilla de PR/cambio",
+      "detalle": "El SENIOR-CONTEXT declara 'una escritura por repo, resto revisores', pero no existe CODEOWNERS por carpeta. La regla vive en un markdown, no en el repositorio.",
+      "evidencia": "SENIOR-CONTEXT.md; BEL-27 (revisión PR #1 hecha a mano).",
+      "origenes": [
+        "SENIOR-CONTEXT",
+        "Linear"
+      ],
+      "accion": "A-11",
+      "destino": "GitHub (CODEOWNERS + docs/GOBIERNO.md) y Drive (doc único)"
+    },
+    {
+      "id": "H-05",
+      "categoria": "B",
+      "severidad": "P1",
+      "titulo": "Duplicados de repo: 2 desplegados 2 veces",
+      "detalle": "tender-words-connect y abrazo-tender-words son el mismo repo y commit, desplegado dos veces. Es la prueba de que no hay registro canónico de despliegue ni deduplicación automática.",
+      "evidencia": "BEL-23 (Done, verificado 17 ms).",
+      "origenes": [
+        "Linear BEL-23"
+      ],
+      "accion": "A-12",
+      "destino": "GitHub (ramas protegidas, labels) y repo canónico"
+    },
+    {
+      "id": "H-06",
+      "categoria": "B",
+      "severidad": "P1",
+      "titulo": "Repos-canónicos sin clonar en el control de agentes",
+      "detalle": "belentani-repository-knowledge y noiacore-lab son privados o inaccesibles para el agente (404 anónimo). Toda la operativa remota depende de que esos repos existan y sean públicos; hoy son una caja negra.",
+      "evidencia": "git clone → 'could not read Username'; /repos/belentani7/noiacore-lab → 404.",
+      "origenes": [
+        "GitHub API",
+        "SENIOR-CONTEXT"
+      ],
+      "accion": "A-13",
+      "destino": "GitHub (ramas protegidas, labels) y repo canónico"
+    },
+    {
+      "id": "H-10",
+      "categoria": "C",
+      "severidad": "P1",
+      "titulo": "canonical/og apuntan a dominios ajenos",
+      "detalle": "opendesign y otros repos declaran canonical/og hacia opendesign.vercel.app (dominio de terceros, 402) en lugar de su URL propia. Difunde un 'yo' que no es el del repositorio.",
+      "evidencia": "BEL-25 (Done → opendesign-gules.vercel.app).",
+      "origenes": [
+        "Linear BEL-25"
+      ],
+      "accion": "A-14",
+      "destino": "Vercel (fix builds + dominios) y GitHub (canonical)"
+    },
+    {
+      "id": "H-11",
+      "categoria": "C",
+      "severidad": "P1",
+      "titulo": "44 GitHub Pages + 10 Vercel sin inventario de URL",
+      "detalle": "El RELATORIO GENERAL lista ~50 URLs bajo www.belentani.es/<repo>/ y 44 sitios Pages, pero no hay un fichero único (URLs.csv) que los ordene por categoría, estado y canonicidad.",
+      "evidencia": "RELATORIO GENERAL; Drive:02_DESPLIEGUES_Y_URLS.",
+      "origenes": [
+        "RELATORIO GENERAL",
+        "Drive"
+      ],
+      "accion": "A-15",
+      "destino": "Vercel (fix builds + dominios) y GitHub (canonical)"
+    },
+    {
+      "id": "H-13",
+      "categoria": "D",
+      "severidad": "P1",
+      "titulo": "2 proyectos Supabase, uno de ellos inactivo y recién restaurado",
+      "detalle": "secure T (eu-west-1) está healthy 8/8 con 5 migraciones; el segundo (eu-central-1) aparecía INACTIVE y se restauró el 2027-01-01. Hay que verificar su estado real y decidir si ambos son necesarios.",
+      "evidencia": "list_projects + restore_project → SUCCESS.",
+      "origenes": [
+        "Supabase API"
+      ],
+      "accion": "A-16",
+      "destino": "Supabase (verificar + esquema doc)"
+    },
+    {
+      "id": "H-17",
+      "categoria": "E",
+      "severidad": "P1",
+      "titulo": "Suministro de secretos sin inventario",
+      "detalle": "CV-ai arranca sin UPSTASH_REDIS_* (BEL-17). No hay un registro de qué secreto necesita cada proyecto ni de quién lo rota.",
+      "evidencia": "BEL-26; BEL-17.",
+      "origenes": [
+        "Linear"
+      ],
+      "accion": "A-17",
+      "destino": "Vercel/GitHub/entorno (rotación) + registro de secretos"
+    },
+    {
+      "id": "H-19",
+      "categoria": "F",
+      "severidad": "P1",
+      "titulo": "Rendimiento 4K declarado sin medición",
+      "detalle": "El pipeline de video promete 4K solo con medición real; hoy no hay benchmark anclado.",
+      "evidencia": "BEL-30 (prio 4).",
+      "origenes": [
+        "Linear BEL-30"
+      ],
+      "accion": "A-18",
+      "destino": "CI reproducible (Actions o script) + Drive evidencia"
+    },
+    {
+      "id": "H-22",
+      "categoria": "G",
+      "severidad": "P1",
+      "titulo": "74.895 ficheros sin índice navegable",
+      "detalle": "El workspace tiene 28 ZIP íntegros y un MANIFEST con sha256, pero no hay un índice HTML navegable por categoría. Es la materia prima del plan y hoy no se puede explorar.",
+      "evidencia": "BELENTANI_WORKSPACE_2026-12-29_MANIFEST.json.",
+      "origenes": [
+        "Drive",
+        "Workspace"
+      ],
+      "accion": "A-19",
+      "destino": "Drive (única copia) + índice navegable"
+    },
+    {
+      "id": "H-23",
+      "categoria": "G",
+      "severidad": "P1",
+      "titulo": "Notion no es el hub",
+      "detalle": "La integración de Notion solo ve la base 'People' y una página de persona. Todo el registro vive en Drive/Linear/Supabase.",
+      "evidencia": "notion.search.",
+      "origenes": [
+        "Notion"
+      ],
+      "accion": "A-20",
+      "destino": "Drive (única copia) + índice navegable"
+    },
+    {
+      "id": "H-26",
+      "categoria": "H",
+      "severidad": "P1",
+      "titulo": "Datos personales mezclados con producto en Drive",
+      "detalle": "El banco de Drive incluye carpetas personales/archivo maestro. Sin una política de qué es personal y qué es producto, el 'portal de todo' expone lo privado.",
+      "evidencia": "Drive: carpetas 1muJxbpfx..., BELENTANI — Archivo maestro.",
+      "origenes": [
+        "Drive"
+      ],
+      "accion": "A-21",
+      "destino": "Solo humano: vía legal/personal separada"
+    },
+    {
+      "id": "H-27",
+      "categoria": "I",
+      "severidad": "P1",
+      "titulo": "Legacy en producción sin tracking ni valor",
+      "detalle": "judas-web-legacy y cruzando-el-charco-legacy están ERROR en producción sin seguimiento; son residuos que ensucian el inventario.",
+      "evidencia": "BEL-22; BEL-21.",
+      "origenes": [
+        "Linear"
+      ],
+      "accion": "A-22",
+      "destino": "Drive (archivo muerto) + nota en inventario"
+    },
+    {
+      "id": "H-07",
+      "categoria": "B",
+      "severidad": "P2",
+      "titulo": "2 repos con PRs no fusionables",
+      "detalle": "belentani-portfolio (#16/#13) y gpu-cost-optimizer (#6/#4) no son mergeable; bloquean el cierre de deuda técnica.",
+      "evidencia": "08_CHECKPOINT_FIX_ALL_2027-01-01.",
+      "origenes": [
+        "Drive checkpoint"
+      ],
+      "accion": "A-23",
+      "destino": "GitHub (ramas protegidas, labels) y repo canónico"
+    },
+    {
+      "id": "H-12",
+      "categoria": "C",
+      "severidad": "P2",
+      "titulo": "Clonación masiva de plantilla en Vercel",
+      "detalle": "Varios proyectos (p.ej. belentani-barcelona) repiten el mismo mensaje de commit y se crearon por CLI sin asociar repo: no se sabe si son clones vivos o huérfanos.",
+      "evidencia": "Vercel list_projects (source=cli, mismo commit sha).",
+      "origenes": [
+        "Vercel API"
+      ],
+      "accion": "A-24",
+      "destino": "Vercel (fix builds + dominios) y GitHub (canonical)"
+    },
+    {
+      "id": "H-14",
+      "categoria": "D",
+      "severidad": "P2",
+      "titulo": "Catálogo de datos sin dueño declarado",
+      "detalle": "Las migraciones fleet_seed_catalog_v2 / fleet_catamaran_request definen dominios de datos (flota, catamarán) sin un documento de esquema autorizado.",
+      "evidencia": "list_migrations secure T.",
+      "origenes": [
+        "Supabase API"
+      ],
+      "accion": "A-25",
+      "destino": "Supabase (verificar + esquema doc)"
+    },
+    {
+      "id": "H-20",
+      "categoria": "F",
+      "severidad": "P2",
+      "titulo": "Metadatos musicales sin fuentes autorizadas",
+      "detalle": "La metadata del catálogo se genera sin validar BPM/tonalidad contra una fuente autorizada.",
+      "evidencia": "BEL-32 (prio 4).",
+      "origenes": [
+        "Linear BEL-32"
+      ],
+      "accion": "A-26",
+      "destino": "CI reproducible (Actions o script) + Drive evidencia"
+    },
+    {
+      "id": "H-24",
+      "categoria": "G",
+      "severidad": "P2",
+      "titulo": "Drive sincroniza basura de repos",
+      "detalle": "El sync de Drive sube .git y temporales de repositorios, inflando el banco.",
+      "evidencia": "BEL-11.",
+      "origenes": [
+        "Linear BEL-11"
+      ],
+      "accion": "A-27",
+      "destino": "Drive (única copia) + índice navegable"
+    },
+    {
+      "id": "H-28",
+      "categoria": "I",
+      "severidad": "P2",
+      "titulo": "Repo insignia vacío",
+      "detalle": "the-judas-experience es un marcador de 6 KB, no un producto: la 'pieza insignia' del universo Judas no existe como deliverable.",
+      "evidencia": "RELATORIO GENERAL.",
+      "origenes": [
+        "RELATORIO GENERAL"
+      ],
+      "accion": "A-28",
+      "destino": "Drive (archivo muerto) + nota en inventario"
+    }
+  ]
+}

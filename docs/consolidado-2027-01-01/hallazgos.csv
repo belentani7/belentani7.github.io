@@ -1,0 +1,29 @@
+accion;severidad;categoria;titulo;destino;evidencia;origenes
+A-01;P0;A;La separación matriz/división no está aplicada al lanzamiento;GitHub (CODEOWNERS + docs/GOBIERNO.md) y Drive (doc único);NOIACORE 1.0 se publica como belentani7/noiacore-site (persona) en noiacore-lab.vercel.app (cuenta Vercel del artista).;Drive:00_LEEME + Linear BEL-27 + RELATORIO GENERAL
+A-02;P0;A;70 repos con licencia propietaria y 18/20 permisivas neutralizadas;GitHub (CODEOWNERS + docs/GOBIERNO.md) y Drive (doc único);RELATORIO GENERAL · Plataforma BELENTANI 2027 (grupo 03).;RELATORIO GENERAL + Drive:03_SEGURIDAD
+A-03;P0;B;Despliegue en 'main' sin filtro de 'go / no go';GitHub (ramas protegidas, labels) y repo canónico;RELATORIO GENERAL, BEL-15 (44 ramas uape/*), BEL-16.;Linear + RELATORIO GENERAL
+A-04;P0;C;6 despliegues en ERROR en producción;Vercel (fix builds + dominios) y GitHub (canonical);Vercel deployments (state=ERROR) con reason exacto.;Vercel API
+A-05;P0;C;noiacore.com no despliega en su dominio;Vercel (fix builds + dominios) y GitHub (canonical);BEL-28, Drive:ENTREGA NOIACORE, Vercel domains.;Linear BEL-28 + Drive + Vercel
+A-06;P0;E;Clave DeepSeek expuesta en el historial de secure-t (commit 732eba5);Vercel/GitHub/entorno (rotación) + registro de secretos;BEL-14 (P0, prio 1).;Linear BEL-14
+A-07;P0;E;6+ secretos de Vercel marcados readable-secret;Vercel/GitHub/entorno (rotación) + registro de secretos;BEL-24 (P0, prio 1).;Linear BEL-24
+A-08;P0;F;La 'release' depende de evidencia que no se reproduce;CI reproducible (Actions o script) + Drive evidencia;audit-490545a.json, BEL-31.;Drive + Linear
+A-09;P0;G;El contexto maestro está duplicado en Drive (3 copias de la copia);Drive (única copia) + índice navegable;07/08_CHECKPOINT ×2, 08_CHECKPOINT_FIX_ALL, context.json → 404.;Drive
+A-10;P0;H;Expediente 148/2026 y deuda EPI sin cierre declarado;Solo humano: vía legal/personal separada;BEL-12, BEL-13.;Linear
+A-11;P1;A;No hay CODEOWNERS ni plantilla de PR/cambio;GitHub (CODEOWNERS + docs/GOBIERNO.md) y Drive (doc único);SENIOR-CONTEXT.md, BEL-27 (revisión PR #1 hecha a mano).;SENIOR-CONTEXT + Linear
+A-12;P1;B;Duplicados de repo: 2 desplegados 2 veces;GitHub (ramas protegidas, labels) y repo canónico;BEL-23 (Done, verificado 17 ms).;Linear BEL-23
+A-13;P1;B;Repos-canónicos sin clonar en el control de agentes;GitHub (ramas protegidas, labels) y repo canónico;git clone → 'could not read Username', /repos/belentani7/noiacore-lab → 404.;GitHub API + SENIOR-CONTEXT
+A-14;P1;C;canonical/og apuntan a dominios ajenos;Vercel (fix builds + dominios) y GitHub (canonical);BEL-25 (Done → opendesign-gules.vercel.app).;Linear BEL-25
+A-15;P1;C;44 GitHub Pages + 10 Vercel sin inventario de URL;Vercel (fix builds + dominios) y GitHub (canonical);RELATORIO GENERAL, Drive:02_DESPLIEGUES_Y_URLS.;RELATORIO GENERAL + Drive
+A-16;P1;D;2 proyectos Supabase, uno de ellos inactivo y recién restaurado;Supabase (verificar + esquema doc);list_projects + restore_project → SUCCESS.;Supabase API
+A-17;P1;E;Suministro de secretos sin inventario;Vercel/GitHub/entorno (rotación) + registro de secretos;BEL-26, BEL-17.;Linear
+A-18;P1;F;Rendimiento 4K declarado sin medición;CI reproducible (Actions o script) + Drive evidencia;BEL-30 (prio 4).;Linear BEL-30
+A-19;P1;G;74.895 ficheros sin índice navegable;Drive (única copia) + índice navegable;BELENTANI_WORKSPACE_2026-12-29_MANIFEST.json.;Drive + Workspace
+A-20;P1;G;Notion no es el hub;Drive (única copia) + índice navegable;notion.search.;Notion
+A-21;P1;H;Datos personales mezclados con producto en Drive;Solo humano: vía legal/personal separada;Drive: carpetas 1muJxbpfx..., BELENTANI — Archivo maestro.;Drive
+A-22;P1;I;Legacy en producción sin tracking ni valor;Drive (archivo muerto) + nota en inventario;BEL-22, BEL-21.;Linear
+A-23;P2;B;2 repos con PRs no fusionables;GitHub (ramas protegidas, labels) y repo canónico;08_CHECKPOINT_FIX_ALL_2027-01-01.;Drive checkpoint
+A-24;P2;C;Clonación masiva de plantilla en Vercel;Vercel (fix builds + dominios) y GitHub (canonical);Vercel list_projects (source=cli, mismo commit sha).;Vercel API
+A-25;P2;D;Catálogo de datos sin dueño declarado;Supabase (verificar + esquema doc);list_migrations secure T.;Supabase API
+A-26;P2;F;Metadatos musicales sin fuentes autorizadas;CI reproducible (Actions o script) + Drive evidencia;BEL-32 (prio 4).;Linear BEL-32
+A-27;P2;G;Drive sincroniza basura de repos;Drive (única copia) + índice navegable;BEL-11.;Linear BEL-11
+A-28;P2;I;Repo insignia vacío;Drive (archivo muerto) + nota en inventario;RELATORIO GENERAL.;RELATORIO GENERAL
