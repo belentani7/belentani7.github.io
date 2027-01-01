@@ -11,10 +11,10 @@ for (const path of pages) {
     const html = await readFile(new URL(path, root), 'utf8');
     assert.ok(PUBLIC_FILES.includes(path), `${path} must be in the actual deployment artifact`);
     for (const [label, pattern] of [
-      ['main landmark', /<main\\b/gi],
-      ['page title', /<h1\\b/gi],
-      ['site header', /<header\\b/gi],
-      ['site footer', /<footer\\b/gi],
+      ['main landmark', /<main\b/gi],
+      ['page title', /<h1\b/gi],
+      ['site header', /<header\b/gi],
+      ['site footer', /<footer\b/gi],
       ['skip link', /class="skip"/g],
       ['content target', /id="contenido"/g],
     ]) {
@@ -40,6 +40,6 @@ test('privacy and accessibility distinguish goals from unverified certifications
   const access = await readFile(new URL('accesibilidad.html', root), 'utf8');
   assert.match(privacy, /Google Fonts/);
   assert.match(privacy, /GitHub Pages/);
-  assert.match(access, /WCAG 2\\.2 AA/);
+  assert.ok(access.includes('WCAG 2.2 AA'));
   assert.match(access, /no se afirma una certificación/);
 });
