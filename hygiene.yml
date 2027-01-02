@@ -49,4 +49,4 @@ documentation:
     - English
     - Català
 
-cursor_rules_path: .cursor/rules/hygiene.mdc
+# Local editor rules are maintained outside the product repository.

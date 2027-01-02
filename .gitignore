@@ -1,4 +1,4 @@
-﻿# Generated OS metadata, Python bytecode, and HTML reports
+# Generated OS metadata, Python bytecode, and HTML reports
 ._*
 __MACOSX/
 Thumbs.db
@@ -23,3 +23,5 @@ __pycache__/
 venv/
 
 .vercel
+
+/.cursor/
