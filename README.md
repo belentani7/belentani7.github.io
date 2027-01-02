@@ -167,3 +167,6 @@ Contacto: **Belentani7studio@proton.me**
 <div align="center">
   <sub>▚ NOIACORE Λ · terminal glass galáctica alien · vivo ▙</sub>
 </div>
+
+
+[Arquitectura y alcance del sitio](plataforma/FICHA.md)

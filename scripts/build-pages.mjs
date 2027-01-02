@@ -13,6 +13,8 @@ export const PUBLIC_FILES = Object.freeze([
   'accesibilidad.html',
   'privacidad.html',
   'judas.html',
+  'galactica/index.html',
+  'estudio-alien/index.html',
   'aula/index.html',
   'aula/aula.css',
   'aula/aula.js',

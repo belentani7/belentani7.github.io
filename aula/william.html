@@ -6,10 +6,25 @@ body{margin:0 auto;padding:6vh 6%;max-width:48rem;font:1.16rem/1.65 system-ui;co
 header{font-weight:700;letter-spacing:.04em}b{display:inline-block;color:#204bc9;margin-right:1rem}
 @media(prefers-reduced-motion:no-preference){b{animation:intro .6s ease-out}@keyframes intro{from{opacity:0;transform:translateY(-8px)}}}
 h1{font:normal clamp(2.4rem,7vw,4rem)/1.07 Georgia}main{margin:6vh 0}aside{padding:1.5rem;border-left:5px solid #264fc3;background:white}
+a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #204bc9;outline-offset:4px}
+fieldset{min-width:0;border:0;padding:0;margin:1rem 0}label,button{display:block;padding:12px;cursor:pointer}button{background:#204bc9;color:white;border:0;border-radius:6px;font:inherit}output{display:block;font-weight:600;margin:.5rem 0}output span{display:none}fieldset:has(:checked) .retry,fieldset:has(#finish:checked) .correct{display:block}fieldset:has(#finish:checked) .retry{display:none}
 summary,a{cursor:pointer;color:#143ca9;font-weight:600;padding:12px 0}nav{display:grid}footer{font-size:.85rem}
 </style></head>
 <body><header><b aria-hidden="true">△</b>William School</header>
 <main><h1>Reading a timetable</h1><aside>The school library opens at 10:15. The first reading group starts 25 minutes later and lasts 40 minutes.</aside><p>When does the group finish? Show each step.</p>
+<form autocomplete="off">
+<fieldset>
+<legend>Choose the finishing time</legend>
+<label><input type="radio" name="time" value="10:40"> 10:40</label>
+<label><input type="radio" name="time" value="11:00"> 11:00</label>
+<label><input type="radio" name="time" value="11:20" id="finish"> 11:20</label>
+<output aria-live="polite">
+<span class="retry">Try again. Start at 10:40 and count two sets of 20 minutes.</span>
+<span class="correct">Correct! The group finishes at 11:20.</span>
+</output>
+</fieldset>
+<button type="reset">Try again</button>
+</form>
 <details><summary>Check your reasoning</summary><p>10:15 plus 25 minutes gives 10:40. Adding 20 minutes takes us to 11:00. Add the remaining 20 minutes to reach 11:20. Check by counting 65 minutes from opening.</p></details></main>
 <nav><a href="https://williamschool.vercel.app/">William Public School ↗</a><a href="https://www.belentani.es/aula/#catalogo">Aula Belentani · ES ↗</a></nav>
 <footer>Original lesson for personal use within the platform only. No redistribution or integration into other projects without permission.</footer></body></html>
