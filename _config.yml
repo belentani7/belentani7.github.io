@@ -1,0 +1,14 @@
+# Internal engineering and personal working files are not publication artifacts.
+# Retained in source history; excluded only from GitHub Pages.
+exclude:
+  - "AGENTS.md"
+  - "BIBLIA.md"
+  - "CAMBIOS.md"
+  - "CHANGELOG.md"
+  - "CODEOWNERS"
+  - "CONSOLIDACION.md"
+  - "REPO.md"
+  - "hygiene.yml"
+  - "Makefile"
+  - "scripts/*"
+  - "tests/*"
